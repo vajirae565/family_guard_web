@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Family Guard v2 - Master Admin Control Panel</title>
+  <style>
+    :root {
+      --primary: #4a148c;
+      --accent: #19b563;
+      --danger: #d32f2f;
+      --warn: #f57c00;
+      --info: #0277bd;
+      --bg: #f3f5f9;
+      --card: #ffffff;
+    }
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { margin: 0; background: var(--bg); color: #222; }
+    header {
+      background: var(--primary); color: #fff; padding: 14px 20px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    }
+    header h1 { margin: 0; font-size: 18px; }
+    .container { max-width: 1100px; margin: 18px auto; padding: 0 14px 40px; }
+    .card {
+      background: var(--card); border-radius: 12px; padding: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 16px;
+    }
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px;
+    }
+    .stat-box {
+      background: #f8f5fc; border: 1px solid #e1d5f2; border-radius: 10px;
+      padding: 12px; text-align: center;
+    }
+    .stat-box h2 { margin: 0; font-size: 22px; color: var(--primary); }
+    .stat-box p { margin: 4px 0 0; font-size: 12px; color: #555; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    input[type="text"], input[type="password"], input[type="number"], textarea, select {
+      width: 100%; padding: 9px 11px; border: 1px solid #ccc; border-radius: 8px; font-size: 14px;
+    }
+    button {
+      padding: 9px 14px; border: none; border-radius: 8px; font-weight: 600;
+      cursor: pointer; font-size: 13px; transition: 0.2s;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-green { background: var(--accent); color: #fff; }
+    .btn-warn { background: var(--warn); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-info { background: var(--info); color: #fff; }
+    .btn-outline { background: #fff; border: 1px solid #bbb; color: #333; }
+    button:hover { opacity: 0.92; }
+    .user-item {
+      border: 1px solid #e0e0e0; border-radius: 10px; padding: 12px; margin-bottom: 10px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      cursor: pointer; background: #fff;
+    }
+    .user-item:hover { border-color: var(--primary); background: #faf7ff; }
+    .badge {
+      padding: 3px 8px; border-radius: 12px; font-size: 11px; font-weight: bold;
+    }
+    .badge-active { background: #e8f5e9; color: #2e7d32; }
+    .badge-pending { background: #fff3e0; color: #ef6c00; }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.55);
+      display: none; justify-content: center; align-items: flex-start;
+      overflow-y: auto; padding: 20px 12px; z-index: 999;
+    }
+    .modal {
+      background: #fff; width: 100%; max-width: 780px; border-radius: 14px;
+      padding: 20px; box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+    }
+    .chk-row {
+      display: flex; align-items: center; gap: 10px; padding: 7px 0;
+      border-bottom: 1px solid #f0f0f0; font-size: 14px;
+    }
+    .chk-row input { width: 18px; height: 18px; }
+    .login-box {
+      max-width: 380px; margin: 90px auto; background: #fff; padding: 24px;
+      border-radius: 14px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); text-align: center;
+    }
+    .small { font-size: 12px; color: #666; }
+    details.danger-zone {
+      background: #fff5f5; border: 1px solid #ffcdd2; border-radius: 12px;
+      padding: 14px 16px; margin-top: 24px;
+    }
+    details.danger-zone summary {
+      cursor: pointer; font-weight: bold; color: #b71c1c; font-size: 14px;
+    }
+    .inspector-box {
+      background: #f0f7ff; border: 1px solid #b3e5fc; border-radius: 10px;
+      padding: 12px; margin: 12px 0;
+    }
+    .tab-bar { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; }
+    .tab-btn {
+      padding: 6px 10px; border-radius: 6px; font-size: 12px;
+      background: #e1f5fe; color: #01579b; border: 1px solid #81d4fa;
+    }
+    .tab-btn.active { background: #0277bd; color: #fff; }
+    .log-scroll {
+      max-height: 220px; overflow-y: auto; background: #fff;
+      border: 1px solid #ddd; border-radius: 8px; padding: 8px; font-size: 12px;
+    }
+    .log-line { padding: 5px 0; border-bottom: 1px solid #f2f2f2; }
+    .split-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px;
+      margin-top: 12px;
+    }
+    .phone-preview {
+      background: #1a1a2e; border-radius: 24px; padding: 12px; color: #222;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+    }
+    .phone-screen {
+      background: #f4f6f9; border-radius: 16px; overflow: hidden;
+    }
+    .phone-appbar {
+      background: #4a148c; color: #fff; padding: 12px 14px; font-weight: bold; font-size: 14px;
+    }
+    .phone-card {
+      background: #fff; margin: 10px; padding: 12px; border-radius: 10px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08); font-size: 13px;
+    }
+    .field-grp { margin-bottom: 9px; }
+    .field-grp label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 3px; color: #444; }
+    .slip-card {
+      border: 1px solid #cfd8dc; border-radius: 10px; padding: 10px; background: #fff;
+      margin-bottom: 10px; display: flex; gap: 12px; flex-wrap: wrap; align-items: center;
+    }
+    .slip-thumb {
+      width: 110px; height: 140px; object-fit: cover; border-radius: 8px;
+      border: 1px solid #ccc; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<div id="loginScreen" class="login-box">
+  <h2 style="color:var(--primary); margin-top:0;">Master Admin Login</h2>
+  <p class="small">Connected DB: familyzz11-default-rtdb</p>
+  <input type="password" id="adminPassInput" placeholder="Enter Admin Password (default: admin@123)" onkeydown="if(event.key==='Enter') attemptAdminLogin()" />
+  <br><br>
+  <button type="button" class="btn-primary" style="width:100%;" onclick="attemptAdminLogin()">Unlock Admin Panel</button>
+  <p id="loginErr" style="color:red; font-size:12px; margin-top:10px;"></p>
+</div>
+
+<div id="dashboardScreen" style="display:none;">
+  <header>
+    <h1>Master Admin Control Panel (v2 Clean)</h1>
+    <div class="row">
+      <button type="button" class="btn-info" onclick="openPayContactModal()">💳 Payment & Contact Settings</button>
+      <button type="button" class="btn-green" onclick="loadAllData()">Refresh Data</button>
+      <button type="button" class="btn-outline" onclick="logoutAdmin()">Logout</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="card">
+      <h3 style="margin-top:0;">System & Storage Summary</h3>
+      <div class="stats-grid">
+        <div class="stat-box"><h2 id="statTotal">0</h2><p>Total Users</p></div>
+        <div class="stat-box"><h2 id="statActive" style="color:var(--accent);">0</h2><p>Active Approved</p></div>
+        <div class="stat-box"><h2 id="statPending" style="color:var(--warn);">0</h2><p>Pending Approval</p></div>
+        <div class="stat-box"><h2 id="statStorage">0 KB</h2><p>Est. DB Storage</p></div>
+      </div>
+    </div>
+
+    <!-- Uploaded Payment Slips Inbox -->
+    <div class="card" id="slipsInboxCard" style="display:none; background:#eef7ff; border:1px solid #90caf9;">
+      <div class="row" style="justify-content:space-between;">
+        <h3 style="margin:0; color:#0d47a1;">🧾 Uploaded Payment Slips (<span id="slipsCount">0</span>)</h3>
+        <span class="small">Delete slips after verifying to keep database storage free</span>
+      </div>
+      <div id="slipsListContainer" style="margin-top:10px;"></div>
+    </div>
+
+    <div class="card" style="background:#fffdf5; border:1px solid #ffe082;">
+      <h3 style="margin-top:0; color:#e65100;">Broadcast Banner Notice to ALL Parents</h3>
+      <div class="row">
+        <div style="flex:1; min-width:240px;">
+          <input type="text" id="globalNoticeInput" placeholder="Write announcement banner for all Parent apps..." />
+        </div>
+        <button type="button" class="btn-warn" onclick="saveGlobalNotice()">Send to All</button>
+        <button type="button" class="btn-outline" onclick="clearGlobalNotice()">Clear</button>
+      </div>
+    </div>
+
+    <div class="card" id="devInboxCard" style="display:none; background:#f0faf7; border:1px solid #b2dfdb;">
+      <div class="row" style="justify-content:space-between;">
+        <h3 style="margin:0; color:#00695c;">Messages to Developer (<span id="devMsgCount">0</span>)</h3>
+        <button type="button" class="btn-outline" onclick="clearDevMessages()">Clear Inbox</button>
+      </div>
+      <div id="devMsgList" style="margin-top:10px;"></div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0;">Create New User Account</h3>
+      <div class="row">
+        <div style="flex:1; min-width:160px;"><input type="text" id="newUserName" placeholder="Unique Family/User Name *" /></div>
+        <div style="flex:1; min-width:160px;"><input type="text" id="newUserPhone" placeholder="Phone Number *" /></div>
+        <div style="flex:1; min-width:160px;"><input type="text" id="newUserEmail" placeholder="Email Address" /></div>
+        <button type="button" class="btn-primary" onclick="createNewUser()">+ Add User</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0;">Registered Users (Click any User to Open Control Board & Parent View)</h3>
+      <div class="row" style="margin-bottom:12px;">
+        <div style="flex:2; min-width:220px;">
+          <input type="text" id="searchInput" oninput="renderUsersList()" placeholder="Search by Name, Phone, or Email..." />
+        </div>
+        <div style="flex:1; min-width:140px;">
+          <select id="filterSelect" onchange="renderUsersList()">
+            <option value="ALL">Filter: All Users</option>
+            <option value="ACTIVE">Filter: Active Only</option>
+            <option value="PENDING">Filter: Pending Only</option>
+          </select>
+        </div>
+      </div>
+      <div id="usersListContainer">Loading users...</div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0;">Change Master Admin Password</h3>
+      <div class="row">
+        <div style="flex:1; min-width:200px;">
+          <input type="password" id="newAdminPassInput" placeholder="New Admin Password (min 4 chars)" />
+        </div>
+        <button type="button" class="btn-primary" onclick="updateAdminPassword()">Update Password</button>
+      </div>
+    </div>
+
+    <details class="danger-zone">
+      <summary>🔒 Danger Zone — Database Maintenance (Password Protected)</summary>
+      <p class="small" style="margin-top:10px; color:#b71c1c;">
+        <strong>Warning:</strong> Permanently deletes old legacy Firebase nodes (<code>families</code>, <code>admin_licenses</code>, <code>users_registry</code>). Enter Master Admin Password to confirm.
+      </p>
+      <div class="row" style="margin-top:8px;">
+        <div style="flex:1; min-width:200px;">
+          <input type="password" id="wipeConfirmPassInput" placeholder="Confirm Master Admin Password" />
+        </div>
+        <button type="button" class="btn-danger" onclick="wipeAllOldLegacyData()">Wipe Legacy Firebase Data</button>
+      </div>
+    </details>
+  </div>
+</div>
+
+<!-- Full-size Slip Image Viewer Modal -->
+<div id="slipZoomModal" class="modal-backdrop" onclick="this.style.display='none'">
+  <div class="modal" style="max-width:520px; text-align:center;" onclick="event.stopPropagation()">
+    <div class="row" style="justify-content:space-between; margin-bottom:10px;">
+      <strong id="slipZoomTitle">Payment Slip</strong>
+      <button type="button" class="btn-outline" onclick="document.getElementById('slipZoomModal').style.display='none'">Close ✕</button>
+    </div>
+    <img id="slipZoomImg" src="" style="max-width:100%; border-radius:8px; border:1px solid #ccc;" />
+  </div>
+</div>
+
+<!-- Payment & Contact Settings Modal with Live P App Preview -->
+<div id="payContactModal" class="modal-backdrop">
+  <div class="modal" style="max-width: 880px;">
+    <div class="row" style="justify-content:space-between; border-bottom:1px solid #eee; padding-bottom:10px;">
+      <h2 style="margin:0; color:var(--primary);">💳 Payment & Support Contact Settings</h2>
+      <button type="button" class="btn-outline" onclick="closePayContactModal()">Close ✕</button>
+    </div>
+
+    <div class="split-grid">
+      <div>
+        <h4 style="margin:6px 0 10px; color:#333;">1. Admin Support Contact Details</h4>
+        <div class="field-grp">
+          <label>Call to Admin Phone Number:</label>
+          <input type="text" id="cfgCallPhone" oninput="updatePAppPreview()" placeholder="0767987690" />
+        </div>
+        <div class="field-grp">
+          <label>WhatsApp Support Number:</label>
+          <input type="text" id="cfgWhatsappPhone" oninput="updatePAppPreview()" placeholder="0767987690" />
+        </div>
+        <div class="field-grp">
+          <label>Support Email Address:</label>
+          <input type="text" id="cfgEmail" oninput="updatePAppPreview()" placeholder="support@familyguard.lk" />
+        </div>
+        <div class="field-grp">
+          <label>WhatsApp Channel Link (Privacy-Safe Broadcast):</label>
+          <input type="text" id="cfgWaChannel" oninput="updatePAppPreview()" placeholder="https://whatsapp.com/channel/..." />
+        </div>
+
+        <h4 style="margin:14px 0 10px; color:#333;">2. Bank Account & Payment Details</h4>
+        <div class="field-grp">
+          <label>Bank Name:</label>
+          <input type="text" id="cfgBankName" oninput="updatePAppPreview()" placeholder="e.g. Bank of Ceylon (BOC)" />
+        </div>
+        <div class="field-grp">
+          <label>Account Holder Name:</label>
+          <input type="text" id="cfgAccName" oninput="updatePAppPreview()" placeholder="e.g. Vajira Roshan" />
+        </div>
+        <div class="field-grp">
+          <label>Account Number:</label>
+          <input type="text" id="cfgAccNumber" oninput="updatePAppPreview()" placeholder="e.g. 8001234567" />
+        </div>
+        <div class="field-grp">
+          <label>Bank Branch:</label>
+          <input type="text" id="cfgBranch" oninput="updatePAppPreview()" placeholder="e.g. Battaramulla" />
+        </div>
+        <div class="field-grp">
+          <label>Package Pricing & Payment Instructions:</label>
+          <textarea id="cfgPayNote" rows="3" oninput="updatePAppPreview()" placeholder="Basic Plan: Rs. 300/mo | Full Plan: Rs. 500/mo. Upload your slip below or send via WhatsApp."></textarea>
+        </div>
+
+        <button type="button" class="btn-green" style="width:100%; padding:12px; margin-top:6px;" onclick="savePayAndContact()">
+          Save & Publish to All Parent Apps
+        </button>
+      </div>
+
+      <div>
+        <h4 style="margin:6px 0 10px; color:#0277bd;">👁️ Live Preview (How P App Shows This to Users)</h4>
+        <div class="phone-preview">
+          <div class="phone-screen">
+            <div class="phone-appbar">Family Guard — Support & Billing</div>
+
+            <div class="phone-card">
+              <strong style="color:#4a148c; font-size:14px;">Bank Payment Details</strong>
+              <hr style="border:none; border-top:1px solid #eee; margin:6px 0;">
+              <div><strong>Bank:</strong> <span id="prevBank">-</span></div>
+              <div><strong>Account Name:</strong> <span id="prevAccName">-</span></div>
+              <div><strong>Account No:</strong> <span id="prevAccNo" style="color:#0277bd; font-weight:bold;">-</span></div>
+              <div><strong>Branch:</strong> <span id="prevBranch">-</span></div>
+              <div style="margin-top:8px; background:#fff8e1; padding:8px; border-radius:6px; font-size:12px; color:#5d4037;" id="prevPayNote">-</div>
+              <div style="margin-top:8px; background:#4a148c; color:#fff; padding:8px; border-radius:6px; text-align:center; font-weight:bold; font-size:12px;">
+                📤 Upload Payment Slip (Image)
+              </div>
+            </div>
+
+            <div class="phone-card">
+              <strong style="color:#4a148c; font-size:14px;">Contact Admin & Updates</strong>
+              <hr style="border:none; border-top:1px solid #eee; margin:6px 0;">
+              <div style="display:flex; flex-direction:column; gap:6px; margin-top:6px;">
+                <div style="background:#19b563; color:#fff; padding:8px; border-radius:6px; text-align:center; font-weight:bold;">
+                  📞 Call Admin: <span id="prevCall">0767987690</span>
+                </div>
+                <div style="background:#25D366; color:#fff; padding:8px; border-radius:6px; text-align:center; font-weight:bold;">
+                  💬 WhatsApp Admin: <span id="prevWa">0767987690</span>
+                </div>
+                <div style="background:#0277bd; color:#fff; padding:8px; border-radius:6px; text-align:center; font-weight:bold;">
+                  ✉️ Email: <span id="prevEmail">-</span>
+                </div>
+                <div id="prevChannelBox" style="background:#ede7f6; color:#4a148c; padding:8px; border-radius:6px; text-align:center; font-weight:bold; font-size:12px;">
+                  📢 Join Official WhatsApp Channel
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- User Control Board & Parent View Mirror Modal -->
+<div id="userBoardModal" class="modal-backdrop">
+  <div class="modal">
+    <div class="row" style="justify-content:space-between; border-bottom:1px solid #eee; padding-bottom:10px;">
+      <h2 style="margin:0; color:var(--primary);" id="boardTitle">User Board</h2>
+      <button type="button" class="btn-outline" onclick="closeUserBoard()">Close ✕</button>
+    </div>
+
+    <div id="boardMetaInfo" style="background:#f5f7fa; padding:10px; border-radius:8px; margin:12px 0; font-size:13px;"></div>
+
+    <div class="inspector-box">
+      <div class="row" style="justify-content:space-between;">
+        <strong style="color:#01579b;">👁️ Parent App Live View Inspector (For Troubleshooting)</strong>
+        <select id="inspectorChildSelect" style="width:auto; padding:5px 8px;" onchange="renderParentInspectorTab()"></select>
+      </div>
+      <div id="inspectorTelemetry" class="small" style="margin-top:6px; color:#222;">Checking child device data...</div>
+
+      <div class="tab-bar">
+        <button type="button" class="tab-btn active" id="tabBtnGps" onclick="switchInspectorTab('GPS')">GPS & History</button>
+        <button type="button" class="tab-btn" id="tabBtnAlerts" onclick="switchInspectorTab('ALERTS')">Alerts & Night</button>
+        <button type="button" class="tab-btn" id="tabBtnNotifs" onclick="switchInspectorTab('NOTIFS')">Notifications / WA</button>
+        <button type="button" class="tab-btn" id="tabBtnLogs" onclick="switchInspectorTab('LOGS')">Calls / SMS / Contacts</button>
+        <button type="button" class="tab-btn" id="tabBtnMic" onclick="switchInspectorTab('MIC')">Mic Audio</button>
+      </div>
+      <div id="inspectorTabContent" class="log-scroll">Select a child device to view data...</div>
+    </div>
+
+    <div class="chk-row" style="background:#e8f5e9; padding:10px; border-radius:8px;">
+      <input type="checkbox" id="chkIsActive" />
+      <label for="chkIsActive"><strong>APPROVE ACCOUNT (Enable Parent & Child Access)</strong></label>
+    </div>
+
+    <h4 style="margin:14px 0 6px;">Permitted Features (Unchecked = Hidden from Parent & Not Requested on Child):</h4>
+    <div class="chk-row"><input type="checkbox" id="chkGps" checked /><label for="chkGps">Live GPS Location, Speed & Safe Zones (Default)</label></div>
+    <div class="chk-row"><input type="checkbox" id="chkHistory" checked /><label for="chkHistory">7-Day Route History (Default)</label></div>
+    <div class="chk-row"><input type="checkbox" id="chkBoost" checked /><label for="chkBoost">90-Second Fast Data Boost (Default)</label></div>
+    <div class="chk-row"><input type="checkbox" id="chkNotifs" /><label for="chkNotifs">WhatsApp, Notifications & Night Alerts (NTF / NGT)</label></div>
+    <div class="chk-row"><input type="checkbox" id="chkLogs" /><label for="chkLogs">Calls, SMS & Contacts (CAL / SMS / CNT)</label></div>
+    <div class="chk-row"><input type="checkbox" id="chkMic" /><label for="chkMic">Live Mic Audio Stream (MIC)</label></div>
+
+    <div class="row" style="margin-top:14px;">
+      <div style="flex:1;">
+        <label class="small"><strong>Allowed Children Slots (1 - 5):</strong></label>
+        <input type="number" id="inpMaxChildren" min="1" max="5" value="1" />
+      </div>
+      <div style="flex:1;">
+        <label class="small"><strong>Valid Days (0 = Unlimited):</strong></label>
+        <input type="number" id="inpValidDays" min="0" value="30" />
+      </div>
+    </div>
+
+    <div style="margin-top:10px;">
+      <label class="small"><strong>Direct Message Banner to this User Only:</strong></label>
+      <input type="text" id="inpDirectNotice" placeholder="Personal message for this user..." />
+    </div>
+
+    <div style="margin-top:14px;">
+      <button type="button" class="btn-primary" style="width:100%; padding:12px;" onclick="saveUserBoard()">Save User Permissions & Limits</button>
+    </div>
+
+    <hr style="margin:16px 0; border:none; border-top:1px solid #eee;" />
+    <div id="boardReferralInfo" class="small" style="margin-bottom:8px; font-weight:bold;"></div>
+    <div class="row">
+      <button type="button" class="btn-green" onclick="grantReferralBonus(7)">+7 Free Referral Days</button>
+      <button type="button" class="btn-warn" onclick="resetUserPassword()">Reset Password to 5050</button>
+      <button type="button" class="btn-outline" style="color:#d84315;" onclick="clearUserChildData()">Clear Child Data</button>
+      <button type="button" class="btn-danger" onclick="deleteUserAccount()">Delete User</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  var DB_URL = "https://familyzz11-default-rtdb.firebaseio.com";
+  var ROOT = DB_URL + "/fg_v2";
+
+  var licensesMap = {};
+  var registryMap = {};
+  var devMessagesMap = {};
+  var paymentSlipsMap = {};
+  var selectedUserKey = "";
+  var currentChildrenData = {};
+  var activeInspectorTab = "GPS";
+  var payContactConfig = {
+    callPhone: "0767987690",
+    whatsappPhone: "0767987690",
+    email: "support@familyguard.lk",
+    whatsappChannelUrl: "",
+    bankName: "Bank of Ceylon (BOC)",
+    accountName: "Vajira Roshan",
+    accountNumber: "",
+    branch: "Battaramulla",
+    paymentNote: "Basic Plan: Rs. 300/month | Full Plan: Rs. 500/month. Upload your slip below or send via WhatsApp."
+  };
+
+  function sanitizeKey(raw) {
+    return raw.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "_");
+  }
+
+  function formatTime(ms) {
+    if (!ms || ms <= 0) return "Never";
+    var d = new Date(ms);
+    return d.toLocaleString();
+  }
+
+  async function getActiveAdminPass() {
+    try {
+      var res = await fetch(ROOT + "/admin_config/masterPassword.json");
+      if (!res.ok) return "admin@123";
+      var cloudPass = await res.json();
+      return (cloudPass && String(cloudPass).trim()) ? String(cloudPass).trim() : "admin@123";
+    } catch (e) {
+      return "admin@123";
+    }
+  }
+
+  async function attemptAdminLogin() {
+    var entered = document.getElementById("adminPassInput").value.trim();
+    var errEl = document.getElementById("loginErr");
+    errEl.style.color = "#4a148c";
+    errEl.textContent = "Checking password...";
+    var validPass = await getActiveAdminPass();
+    if (entered === validPass) {
+      errEl.textContent = "";
+      document.getElementById("loginScreen").style.display = "none";
+      document.getElementById("dashboardScreen").style.display = "block";
+      loadAllData();
+    } else {
+      errEl.style.color = "red";
+      errEl.textContent = "Invalid Admin Password!";
+    }
+  }
+
+  function logoutAdmin() {
+    document.getElementById("dashboardScreen").style.display = "none";
+    document.getElementById("loginScreen").style.display = "block";
+    document.getElementById("adminPassInput").value = "";
+  }
+
+  function openPayContactModal() {
+    document.getElementById("cfgCallPhone").value = payContactConfig.callPhone || "0767987690";
+    document.getElementById("cfgWhatsappPhone").value = payContactConfig.whatsappPhone || "0767987690";
+    document.getElementById("cfgEmail").value = payContactConfig.email || "";
+    document.getElementById("cfgWaChannel").value = payContactConfig.whatsappChannelUrl || "";
+    document.getElementById("cfgBankName").value = payContactConfig.bankName || "";
+    document.getElementById("cfgAccName").value = payContactConfig.accountName || "";
+    document.getElementById("cfgAccNumber").value = payContactConfig.accountNumber || "";
+    document.getElementById("cfgBranch").value = payContactConfig.branch || "";
+    document.getElementById("cfgPayNote").value = payContactConfig.paymentNote || "";
+    updatePAppPreview();
+    document.getElementById("payContactModal").style.display = "flex";
+  }
+
+  function closePayContactModal() {
+    document.getElementById("payContactModal").style.display = "none";
+  }
+
+  function updatePAppPreview() {
+    var call = document.getElementById("cfgCallPhone").value.trim() || "0767987690";
+    var wa = document.getElementById("cfgWhatsappPhone").value.trim() || "0767987690";
+    var email = document.getElementById("cfgEmail").value.trim() || "Not set";
+    var ch = document.getElementById("cfgWaChannel").value.trim();
+    var bank = document.getElementById("cfgBankName").value.trim() || "Not set";
+    var accName = document.getElementById("cfgAccName").value.trim() || "Not set";
+    var accNo = document.getElementById("cfgAccNumber").value.trim() || "Not set";
+    var branch = document.getElementById("cfgBranch").value.trim() || "Not set";
+    var note = document.getElementById("cfgPayNote").value.trim() || "Contact admin for payment instructions.";
+
+    document.getElementById("prevCall").textContent = call;
+    document.getElementById("prevWa").textContent = wa;
+    document.getElementById("prevEmail").textContent = email;
+    document.getElementById("prevBank").textContent = bank;
+    document.getElementById("prevAccName").textContent = accName;
+    document.getElementById("prevAccNo").textContent = accNo;
+    document.getElementById("prevBranch").textContent = branch;
+    document.getElementById("prevPayNote").textContent = note;
+    document.getElementById("prevChannelBox").style.display = ch ? "block" : "none";
+  }
+
+  async function savePayAndContact() {
+    payContactConfig = {
+      callPhone: document.getElementById("cfgCallPhone").value.trim() || "0767987690",
+      whatsappPhone: document.getElementById("cfgWhatsappPhone").value.trim() || "0767987690",
+      email: document.getElementById("cfgEmail").value.trim(),
+      whatsappChannelUrl: document.getElementById("cfgWaChannel").value.trim(),
+      bankName: document.getElementById("cfgBankName").value.trim(),
+      accountName: document.getElementById("cfgAccName").value.trim(),
+      accountNumber: document.getElementById("cfgAccNumber").value.trim(),
+      branch: document.getElementById("cfgBranch").value.trim(),
+      paymentNote: document.getElementById("cfgPayNote").value.trim(),
+      updatedAtMs: Date.now()
+    };
+
+    try {
+      await fetch(ROOT + "/admin_config/paymentAndContact.json", {
+        method: "PUT",
+        body: JSON.stringify(payContactConfig)
+      });
+      updatePAppPreview();
+      alert("Payment & Contact Details Saved! All Parent Apps will now display these details.");
+    } catch (e) {
+      alert("Error saving settings: " + e);
+    }
+  }
+
+  async function wipeAllOldLegacyData() {
+    var enteredPass = document.getElementById("wipeConfirmPassInput").value.trim();
+    if (!enteredPass) {
+      alert("Please enter your Master Admin Password to unlock this action.");
+      return;
+    }
+    var validPass = await getActiveAdminPass();
+    if (enteredPass !== validPass) {
+      alert("Incorrect Admin Password! Action blocked.");
+      return;
+    }
+    if (!confirm("FINAL WARNING: Delete ALL old legacy Firebase nodes (families, admin_licenses, users_registry)?")) return;
+
+    try {
+      await fetch(DB_URL + "/families.json", { method: "DELETE" });
+      await fetch(DB_URL + "/admin_licenses.json", { method: "DELETE" });
+      await fetch(DB_URL + "/users_registry.json", { method: "DELETE" });
+      await fetch(DB_URL + "/referrals_by_user.json", { method: "DELETE" });
+      await fetch(DB_URL + "/developer_messages.json", { method: "DELETE" });
+      await fetch(DB_URL + "/admin_config.json", { method: "DELETE" });
+      document.getElementById("wipeConfirmPassInput").value = "";
+      alert("Legacy Firebase data wiped successfully!");
+      loadAllData();
+    } catch (e) {
+      alert("Error wiping legacy data: " + e);
+    }
+  }
+
+  async function loadAllData() {
+    try {
+      var results = await Promise.all([
+        fetch(ROOT + "/licenses.json"),
+        fetch(ROOT + "/users.json"),
+        fetch(ROOT + "/admin_config/globalBannerNotice.json"),
+        fetch(ROOT + "/developer_messages.json"),
+        fetch(ROOT + "/families.json?shallow=true"),
+        fetch(ROOT + "/admin_config/paymentAndContact.json"),
+        fetch(ROOT + "/payment_slips.json")
+      ]);
+
+      licensesMap = (await results[0].json()) || {};
+      registryMap = (await results[1].json()) || {};
+      var globalMsg = await results[2].json();
+      devMessagesMap = (await results[3].json()) || {};
+      var famKeys = (await results[4].json()) || {};
+      var savedPayCfg = await results[5].json();
+      paymentSlipsMap = (await results[6].json()) || {};
+
+      if (savedPayCfg && typeof savedPayCfg === "object") {
+        payContactConfig = Object.assign(payContactConfig, savedPayCfg);
+      }
+
+      document.getElementById("globalNoticeInput").value = globalMsg || "";
+
+      var allKeys = Array.from(new Set(Object.keys(licensesMap).concat(Object.keys(registryMap))));
+      var activeCnt = 0, pendingCnt = 0;
+      allKeys.forEach(function(k) {
+        if (licensesMap[k] && licensesMap[k].isActive) activeCnt++;
+        else pendingCnt++;
+      });
+
+      var slipsBytes = JSON.stringify(paymentSlipsMap).length;
+      var estBytes = JSON.stringify(licensesMap).length + JSON.stringify(registryMap).length + slipsBytes + (Object.keys(famKeys).length * 36000);
+      document.getElementById("statTotal").textContent = allKeys.length;
+      document.getElementById("statActive").textContent = activeCnt;
+      document.getElementById("statPending").textContent = pendingCnt;
+      document.getElementById("statStorage").textContent = estBytes > 1048576
+        ? (estBytes / 1048576).toFixed(2) + " MB"
+        : (estBytes / 1024).toFixed(1) + " KB";
+
+      renderPaymentSlips();
+      renderDevMessages();
+      renderUsersList();
+    } catch (e) {
+      document.getElementById("usersListContainer").textContent = "Error loading Firebase data (Check Firebase Rules): " + e;
+    }
+  }
+
+  function renderPaymentSlips() {
+    var entries = Object.entries(paymentSlipsMap);
+    var card = document.getElementById("slipsInboxCard");
+    if (entries.length === 0) {
+      card.style.display = "none";
+      return;
+    }
+    card.style.display = "block";
+    document.getElementById("slipsCount").textContent = entries.length;
+    entries.sort(function(a, b) { return (b[1].timestampMs || 0) - (a[1].timestampMs || 0); });
+
+    document.getElementById("slipsListContainer").innerHTML = entries.map(function(pair) {
+      var slipId = pair[0];
+      var s = pair[1];
+      var imgSrc = s.imageBase64 ? ("data:image/jpeg;base64," + s.imageBase64) : "";
+      return '<div class="slip-card">' +
+        (imgSrc ? '<img class="slip-thumb" src="' + imgSrc + '" onclick="zoomSlip(\'' + slipId + '\')" title="Click to enlarge" />' : '') +
+        '<div style="flex:1; min-width:200px;">' +
+        '<strong>User: ' + (s.userKey || "Unknown") + '</strong> • Phone: ' + (s.phone || "N/A") + '<br>' +
+        '<span class="small">Uploaded: ' + formatTime(s.timestampMs) + '</span><br>' +
+        '<div style="margin:6px 0; font-size:13px;">Note: ' + (s.note || "Payment Receipt") + '</div>' +
+        '<div class="row">' +
+        '<button type="button" class="btn-primary" onclick="openUserBoard(\'' + s.userKey + '\')">Open User Board</button>' +
+        '<button type="button" class="btn-danger" onclick="deletePaymentSlip(\'' + slipId + '\')">Delete Slip (Free Space)</button>' +
+        '</div></div></div>';
+    }).join("");
+  }
+
+  function zoomSlip(slipId) {
+    var s = paymentSlipsMap[slipId];
+    if (!s || !s.imageBase64) return;
+    document.getElementById("slipZoomTitle").textContent = "Slip: " + (s.userKey || "") + " (" + formatTime(s.timestampMs) + ")";
+    document.getElementById("slipZoomImg").src = "data:image/jpeg;base64," + s.imageBase64;
+    document.getElementById("slipZoomModal").style.display = "flex";
+  }
+
+  async function deletePaymentSlip(slipId) {
+    if (!confirm("Delete this payment slip image to free database storage?")) return;
+    await fetch(ROOT + "/payment_slips/" + slipId + ".json", { method: "DELETE" });
+    loadAllData();
+  }
+
+  function renderDevMessages() {
+    var entries = Object.entries(devMessagesMap);
+    var card = document.getElementById("devInboxCard");
+    if (entries.length === 0) {
+      card.style.display = "none";
+      return;
+    }
+    card.style.display = "block";
+    document.getElementById("devMsgCount").textContent = entries.length;
+    entries.sort(function(a, b) { return (b[1].timestampMs || 0) - (a[1].timestampMs || 0); });
+    document.getElementById("devMsgList").innerHTML = entries.map(function(pair) {
+      var m = pair[1];
+      return '<div style="background:#fff; padding:8px 10px; border-radius:8px; margin-bottom:6px; border:1px solid #d0ece7;">' +
+        '<strong>' + (m.sender || "User") + '</strong> <span class="small">(' + formatTime(m.timestampMs) + ')</span><br>' +
+        '<span>' + (m.message || "") + '</span></div>';
+    }).join("");
+  }
+
+  async function clearDevMessages() {
+    if (!confirm("Clear all messages to developer?")) return;
+    await fetch(ROOT + "/developer_messages.json", { method: "DELETE" });
+    loadAllData();
+  }
+
+  async function saveGlobalNotice() {
+    var txt = document.getElementById("globalNoticeInput").value.trim();
+    await fetch(ROOT + "/admin_config/globalBannerNotice.json", {
+      method: "PUT", body: JSON.stringify(txt)
+    });
+    alert("Broadcast Banner Sent to ALL Parents!");
+  }
+
+  async function clearGlobalNotice() {
+    document.getElementById("globalNoticeInput").value = "";
+    await fetch(ROOT + "/admin_config/globalBannerNotice.json", {
+      method: "PUT", body: JSON.stringify("")
+    });
+    alert("Broadcast Banner Cleared.");
+  }
+
+  async function createNewUser() {
+    var nameKey = sanitizeKey(document.getElementById("newUserName").value);
+    var phone = document.getElementById("newUserPhone").value.replace(/[^0-9]/g, "").trim();
+    var email = document.getElementById("newUserEmail").value.trim();
+
+    if (!nameKey || phone.length < 9) {
+      alert("Please enter a Unique Name and valid Phone Number.");
+      return;
+    }
+    if (registryMap[nameKey] || licensesMap[nameKey]) {
+      alert('Name "' + nameKey + '" already exists! Add another part to make it unique.');
+      return;
+    }
+
+    var now = Date.now();
+    await fetch(ROOT + "/users/" + nameKey + ".json", {
+      method: "PUT",
+      body: JSON.stringify({
+        userKey: nameKey, phone: phone, email: email || "user@app.com",
+        registeredAtMs: now, lastLoginAtMs: 0
+      })
+    });
+    await fetch(ROOT + "/licenses/" + nameKey + ".json", {
+      method: "PUT",
+      body: JSON.stringify({
+        userKey: nameKey, isActive: false, maxChildren: 1,
+        allowGps: true, allowHistory: true, allowBoost: true,
+        allowNotifs: false, allowLogs: false, allowMic: false,
+        expiresAtMs: 0, userPassword: "5050", resetPinFlag: false,
+        directNotice: "", referralBonusCount: 0, updatedAtMs: now
+      })
+    });
+
+    document.getElementById("newUserName").value = "";
+    document.getElementById("newUserPhone").value = "";
+    document.getElementById("newUserEmail").value = "";
+    alert("User " + nameKey + " created!");
+    loadAllData();
+  }
+
+  function renderUsersList() {
+    var q = document.getElementById("searchInput").value.trim().toLowerCase();
+    var filter = document.getElementById("filterSelect").value;
+    var allKeys = Array.from(new Set(Object.keys(licensesMap).concat(Object.keys(registryMap)))).sort();
+
+    var filtered = allKeys.filter(function(k) {
+      var lic = licensesMap[k] || {};
+      var reg = registryMap[k] || {};
+      var isAct = !!lic.isActive;
+      if (filter === "ACTIVE" && !isAct) return false;
+      if (filter === "PENDING" && isAct) return false;
+      if (!q) return true;
+      return k.toLowerCase().includes(q) ||
+        String(reg.phone || "").toLowerCase().includes(q) ||
+        String(reg.email || "").toLowerCase().includes(q);
+    });
+
+    var container = document.getElementById("usersListContainer");
+    if (filtered.length === 0) {
+      container.innerHTML = "<p class='small'>No matching users found.</p>";
+      return;
+    }
+
+    container.innerHTML = filtered.map(function(k) {
+      var lic = licensesMap[k] || {};
+      var reg = registryMap[k] || {};
+      var isAct = !!lic.isActive;
+      var tags = [];
+      if (lic.allowGps !== false) tags.push("GPS");
+      if (lic.allowHistory !== false) tags.push("HIS");
+      if (lic.allowNotifs) tags.push("NTF");
+      if (lic.allowLogs) tags.push("LOGS");
+      if (lic.allowMic) tags.push("MIC");
+
+      return '<div class="user-item" onclick="openUserBoard(\'' + k + '\')">' +
+        '<div><strong>' + k + '</strong> • ' + (reg.phone || "No Phone") +
+        ' <span class="badge ' + (isAct ? 'badge-active' : 'badge-pending') + '">' + (isAct ? 'ACTIVE' : 'PENDING') + '</span><br>' +
+        '<span class="small">Email: ' + (reg.email || "N/A") + ' | Last Login: ' + formatTime(reg.lastLoginAtMs) + ' | Slots: ' + (lic.maxChildren || 1) + '</span><br>' +
+        '<span class="small" style="color:var(--primary); font-weight:600;">Enabled: ' + (tags.join(", ") || "None") + '</span></div>' +
+        '<div><strong>Open Board ➔</strong></div></div>';
+    }).join("");
+  }
+
+  function switchInspectorTab(tab) {
+    activeInspectorTab = tab;
+    ["Gps", "Alerts", "Notifs", "Logs", "Mic"].forEach(function(t) {
+      document.getElementById("tabBtn" + t).classList.toggle("active", t.toUpperCase() === tab);
+    });
+    renderParentInspectorTab();
+  }
+
+  function renderParentInspectorTab() {
+    var cid = document.getElementById("inspectorChildSelect").value;
+    var telemEl = document.getElementById("inspectorTelemetry");
+    var boxEl = document.getElementById("inspectorTabContent");
+
+    if (!cid || !currentChildrenData[cid]) {
+      telemEl.innerHTML = "<span style='color:#d32f2f;'>No child device connected yet.</span>";
+      boxEl.innerHTML = "No child data available.";
+      return;
+    }
+
+    var cObj = currentChildrenData[cid];
+    var st = cObj.status || {};
+    var live = cObj.live || {};
+    var now = Date.now();
+    var online = (now - (st.lastSeenMs || 0)) < 120000;
+
+    telemEl.innerHTML = "Status: " + (online ? "<strong style='color:green;'>ONLINE</strong>" : "Last seen " + formatTime(st.lastSeenMs)) +
+      " | Battery: <strong>" + (st.batteryPercent != null ? st.batteryPercent : "N/A") + "%</strong>" +
+      " | Net: <strong>" + (st.networkType || "Unknown") + "</strong>" +
+      " | GPS Switch: <strong>" + (st.gpsActive ? "ON" : "OFF") + "</strong>";
+
+    if (activeInspectorTab === "GPS") {
+      var histObj = cObj.history || {};
+      var pts = Object.values(histObj).sort(function(a, b) { return (b.timestampMs || 0) - (a.timestampMs || 0); });
+      var mapLink = (live.lat && live.lng)
+        ? '<a href="https://maps.google.com/?q=' + live.lat + ',' + live.lng + '" target="_blank" style="color:#0277bd;font-weight:bold;">Open Live Location on Google Maps ↗</a>'
+        : "No Live Fix yet";
+      boxEl.innerHTML = '<div style="margin-bottom:8px;"><strong>Live GPS:</strong> ' +
+        (live.lat ? (live.lat.toFixed(5) + ', ' + live.lng.toFixed(5) + ' (' + (live.speedKmh || 0).toFixed(1) + ' km/h)') : "N/A") +
+        ' — ' + mapLink + '<br><strong>7-Day History Points:</strong> ' + pts.length + ' points recorded</div>' +
+        (pts.slice(0, 20).map(function(p) {
+          return '<div class="log-line">📍 ' + formatTime(p.timestampMs) + ' • ' + (p.lat ? p.lat.toFixed(5) : 0) + ', ' + (p.lng ? p.lng.toFixed(5) : 0) + ' • ' + (p.speedKmh || 0).toFixed(1) + ' km/h</div>';
+        }).join("") || "No route points.");
+    } else if (activeInspectorTab === "ALERTS") {
+      var alerts = Object.values(cObj.alerts || {}).sort(function(a, b) { return (b.timestampMs || 0) - (a.timestampMs || 0); });
+      boxEl.innerHTML = alerts.slice(0, 30).map(function(a) {
+        return '<div class="log-line">' + (a.isNight ? "🌙" : "🚨") + ' ' + (a.message || "") + '</div>';
+      }).join("") || "No alerts recorded.";
+    } else if (activeInspectorTab === "NOTIFS") {
+      var notifs = Object.values(cObj.notifications || {}).sort(function(a, b) { return (b.syncedAtMs || 0) - (a.syncedAtMs || 0); });
+      boxEl.innerHTML = notifs.slice(0, 30).map(function(n) {
+        return '<div class="log-line">💬 ' + (n.text || "") + '</div>';
+      }).join("") || "No notifications/WhatsApp logs yet.";
+    } else if (activeInspectorTab === "LOGS") {
+      var logs = cObj.deviceLogs || {};
+      var calls = logs.calls || [];
+      var sms = logs.sms || [];
+      var contacts = logs.contacts || [];
+      boxEl.innerHTML = '<strong>Calls (' + calls.length + ') | SMS (' + sms.length + ') | Contacts (' + contacts.length + ')</strong><hr>' +
+        calls.slice(0, 10).map(function(x) { return '<div class="log-line">📞 ' + x + '</div>'; }).join("") +
+        sms.slice(0, 10).map(function(x) { return '<div class="log-line">✉️ ' + x + '</div>'; }).join("") +
+        contacts.slice(0, 10).map(function(x) { return '<div class="log-line">👤 ' + x + '</div>'; }).join("");
+    } else if (activeInspectorTab === "MIC") {
+      var m = cObj.lastMedia || {};
+      boxEl.innerHTML = m.status
+        ? '<div><strong>Last Mic Status:</strong> ' + m.status + ' (' + formatTime(m.timestampMs) + ')</div>'
+        : "No Mic audio capture recorded yet.";
+    }
+  }
+
+  async function openUserBoard(userKey) {
+    selectedUserKey = userKey;
+    var lic = licensesMap[userKey] || {};
+    var reg = registryMap[userKey] || {};
+
+    document.getElementById("boardTitle").textContent = "Control Board: " + userKey;
+    document.getElementById("boardMetaInfo").innerHTML =
+      "<strong>Phone (Username):</strong> " + (reg.phone || "N/A") + " | <strong>Email:</strong> " + (reg.email || "N/A") + "<br>" +
+      "<strong>Registered:</strong> " + formatTime(reg.registeredAtMs) + " | <strong>Last Login:</strong> " + formatTime(reg.lastLoginAtMs) + "<br>" +
+      "<strong>Referred By:</strong> " + (reg.referredBy || "None");
+
+    document.getElementById("chkIsActive").checked = !!lic.isActive;
+    document.getElementById("chkGps").checked = lic.allowGps !== false;
+    document.getElementById("chkHistory").checked = lic.allowHistory !== false;
+    document.getElementById("chkBoost").checked = lic.allowBoost !== false;
+    document.getElementById("chkNotifs").checked = !!lic.allowNotifs;
+    document.getElementById("chkLogs").checked = !!lic.allowLogs;
+    document.getElementById("chkMic").checked = !!lic.allowMic;
+    document.getElementById("inpMaxChildren").value = lic.maxChildren || 1;
+    document.getElementById("inpDirectNotice").value = lic.directNotice || "";
+
+    var exp = lic.expiresAtMs || 0;
+    var remDays = exp > 0 ? Math.max(0, Math.ceil((exp - Date.now()) / 86400000)) : 30;
+    document.getElementById("inpValidDays").value = exp === 0 && lic.isActive ? 0 : remDays;
+
+    document.getElementById("userBoardModal").style.display = "flex";
+    document.getElementById("inspectorTelemetry").textContent = "Loading live Parent View data...";
+    document.getElementById("inspectorTabContent").textContent = "Loading...";
+    document.getElementById("boardReferralInfo").textContent = "Loading referral info...";
+
+    try {
+      var resArr = await Promise.all([
+        fetch(ROOT + "/families/" + userKey + "/children.json"),
+        fetch(ROOT + "/referrals/" + userKey + ".json")
+      ]);
+      currentChildrenData = (await resArr[0].json()) || {};
+      var refData = (await resArr[1].json()) || {};
+
+      var sel = document.getElementById("inspectorChildSelect");
+      var cKeys = Object.keys(currentChildrenData);
+      if (cKeys.length === 0) {
+        sel.innerHTML = '<option value="">No Children</option>';
+      } else {
+        sel.innerHTML = cKeys.map(function(cid) {
+          var lbl = (currentChildrenData[cid] && currentChildrenData[cid].status && currentChildrenData[cid].status.deviceLabel) || cid;
+          return '<option value="' + cid + '">' + lbl + ' (' + cid + ')</option>';
+        }).join("");
+      }
+      renderParentInspectorTab();
+
+      var invited = Object.keys(refData);
+      document.getElementById("boardReferralInfo").textContent =
+        "Referrals Invited: " + invited.length + " (" + (invited.join(", ") || "None") + ") | Bonuses Granted: " + (lic.referralBonusCount || 0);
+    } catch (e) {}
+  }
+
+  function closeUserBoard() {
+    document.getElementById("userBoardModal").style.display = "none";
+  }
+
+  async function saveUserBoard() {
+    if (!selectedUserKey) return;
+    var days = parseInt(document.getElementById("inpValidDays").value, 10) || 0;
+    var expMs = days <= 0 ? 0 : Date.now() + (days * 86400000);
+    var maxCh = Math.min(5, Math.max(1, parseInt(document.getElementById("inpMaxChildren").value, 10) || 1));
+
+    var payload = {
+      userKey: selectedUserKey,
+      isActive: document.getElementById("chkIsActive").checked,
+      maxChildren: maxCh,
+      allowGps: document.getElementById("chkGps").checked,
+      allowHistory: document.getElementById("chkHistory").checked,
+      allowBoost: document.getElementById("chkBoost").checked,
+      allowNotifs: document.getElementById("chkNotifs").checked,
+      allowLogs: document.getElementById("chkLogs").checked,
+      allowMic: document.getElementById("chkMic").checked,
+      expiresAtMs: expMs,
+      directNotice: document.getElementById("inpDirectNotice").value.trim(),
+      updatedAtMs: Date.now()
+    };
+
+    await fetch(ROOT + "/licenses/" + selectedUserKey + ".json", {
+      method: "PATCH", body: JSON.stringify(payload)
+    });
+    alert("Permissions & Limits Saved for " + selectedUserKey + "!");
+    closeUserBoard();
+    loadAllData();
+  }
+
+  async function grantReferralBonus(bonusDays) {
+    if (!selectedUserKey) return;
+    var lic = licensesMap[selectedUserKey] || {};
+    var now = Date.now();
+    var base = (lic.expiresAtMs && lic.expiresAtMs > now) ? lic.expiresAtMs : now;
+    var newExp = base + (bonusDays * 86400000);
+    var newCnt = (lic.referralBonusCount || 0) + 1;
+
+    await fetch(ROOT + "/licenses/" + selectedUserKey + ".json", {
+      method: "PATCH",
+      body: JSON.stringify({
+        isActive: true,
+        expiresAtMs: newExp,
+        referralBonusCount: newCnt,
+        directNotice: "Referral Bonus: +" + bonusDays + " Free Days Added!",
+        updatedAtMs: now
+      })
+    });
+    alert("+" + bonusDays + " Free Days granted to " + selectedUserKey + "!");
+    closeUserBoard();
+    loadAllData();
+  }
+
+  async function resetUserPassword() {
+    if (!selectedUserKey) return;
+    await fetch(ROOT + "/licenses/" + selectedUserKey + ".json", {
+      method: "PATCH",
+      body: JSON.stringify({ userPassword: "5050", resetPinFlag: true })
+    });
+    alert("Password for " + selectedUserKey + " reset to 5050!");
+  }
+
+  async function clearUserChildData() {
+    if (!selectedUserKey) return;
+    if (!confirm("Clear all GPS history, alerts, and logs for " + selectedUserKey + "?")) return;
+    await fetch(ROOT + "/families/" + selectedUserKey + ".json", { method: "DELETE" });
+    alert("Child data cleared for " + selectedUserKey + ".");
+    openUserBoard(selectedUserKey);
+  }
+
+  async function deleteUserAccount() {
+    if (!selectedUserKey) return;
+    if (!confirm("Permanently DELETE user " + selectedUserKey + " and all data?")) return;
+    await fetch(ROOT + "/licenses/" + selectedUserKey + ".json", { method: "DELETE" });
+    await fetch(ROOT + "/users/" + selectedUserKey + ".json", { method: "DELETE" });
+    await fetch(ROOT + "/families/" + selectedUserKey + ".json", { method: "DELETE" });
+    alert("User " + selectedUserKey + " deleted.");
+    closeUserBoard();
+    loadAllData();
+  }
+
+  async function updateAdminPassword() {
+    var p = document.getElementById("newAdminPassInput").value.trim();
+    if (p.length < 4) { alert("Password must be at least 4 characters."); return; }
+    await fetch(ROOT + "/admin_config/masterPassword.json", {
+      method: "PUT", body: JSON.stringify(p)
+    });
+    document.getElementById("newAdminPassInput").value = "";
+    alert("Master Admin Password Updated!");
+  }
+</script>
+</body>
+</html>
