@@ -3,62 +3,94 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Family Guard - Master Admin Panel</title>
+  <title>Family Guard - Master Admin Control Panel</title>
   <style>
     body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #f3f5f9; margin: 0; color: #222; }
-    header { background: #4A148C; color: #fff; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; }
+    header { background: #4A148C; color: #fff; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
     header h1 { margin: 0; font-size: 18px; }
-    .container { max-width: 1120px; margin: 18px auto; padding: 0 14px; }
+    .container { max-width: 1200px; margin: 18px auto; padding: 0 14px; }
     .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
-    .tab-btn { padding: 10px 16px; border: none; border-radius: 8px; background: #e0e0e0; cursor: pointer; font-weight: 600; }
+    .tab-btn { padding: 10px 14px; border: none; border-radius: 8px; background: #e0e0e0; cursor: pointer; font-weight: 600; font-size: 13px; display: inline-flex; align-items: center; gap: 6px; }
     .tab-btn.active { background: #4A148C; color: #fff; }
+    .pill-count { background: #d32f2f; color: #fff; padding: 2px 7px; border-radius: 10px; font-size: 11px; }
     .card { background: #fff; border-radius: 12px; padding: 16px; margin-bottom: 14px; box-shadow: 0 2px 6px rgba(0,0,0,0.07); }
+    .card-pending { border-left: 5px solid #ff9800; background: #fffdf7; }
     .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 8px; }
-    .badge-on { background: #e8f5e9; color: #2e7d32; padding: 5px 10px; border-radius: 10px; font-size: 12px; font-weight: bold; border: 1px solid #c8e6c9; }
-    .badge-off { background: #ffebee; color: #c62828; padding: 5px 10px; border-radius: 10px; font-size: 12px; font-weight: bold; border: 1px solid #ffcdd2; }
-    .badge-warn { background: #fff8e1; color: #ef6c00; padding: 5px 10px; border-radius: 10px; font-size: 12px; font-weight: bold; border: 1px solid #ffe082; }
-    button.btn { background: #4A148C; color: #fff; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+    .badge-on { background: #e8f5e9; color: #2e7d32; padding: 4px 10px; border-radius: 10px; font-size: 12px; font-weight: bold; border: 1px solid #c8e6c9; }
+    .badge-off { background: #ffebee; color: #c62828; padding: 4px 10px; border-radius: 10px; font-size: 12px; font-weight: bold; border: 1px solid #ffcdd2; }
+    .badge-warn { background: #fff8e1; color: #ef6c00; padding: 4px 10px; border-radius: 10px; font-size: 12px; font-weight: bold; border: 1px solid #ffe082; }
+    button.btn { background: #4A148C; color: #fff; border: none; padding: 8px 13px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 12px; }
     button.btn-green { background: #19B563; }
     button.btn-red { background: #d32f2f; }
-    input, select, textarea { padding: 8px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; }
+    button.btn-blue { background: #1976d2; }
+    button.btn-orange { background: #ef6c00; }
+    button.btn-dark { background: #37474f; }
+    input, select, textarea { padding: 7px 9px; border: 1px solid #ccc; border-radius: 6px; font-size: 13px; }
     label.chk { display: inline-flex; align-items: center; gap: 5px; background: #f8f9fa; padding: 6px 10px; border-radius: 6px; border: 1px solid #ddd; font-size: 13px; }
-    img.slip { max-width: 260px; border-radius: 8px; border: 1px solid #ddd; margin-top: 8px; }
+    img.slip { max-width: 300px; border-radius: 8px; border: 1px solid #ddd; margin-top: 8px; cursor: pointer; }
     .hidden { display: none; }
     table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
     th, td { border: 1px solid #e0e0e0; padding: 8px 10px; text-align: left; }
     th { background: #f5f5f5; }
     pre { background: #1e1e2f; color: #a5d6a7; padding: 12px; border-radius: 8px; overflow-x: auto; font-size: 12px; }
+    .stat-box { background: #ede7f6; padding: 10px 16px; border-radius: 10px; font-weight: bold; color: #4A148C; font-size: 13px; }
   </style>
 </head>
 <body>
 
 <header>
-  <h1>🛡️ Family Guard — Master Admin Web Panel</h1>
-  <button class="btn btn-green" onclick="loadAll()">🔄 Refresh Data</button>
+  <h1>🛡️ Family Guard — Complete Master Admin Panel</h1>
+  <div class="row" style="margin-top:0;">
+    <button class="btn btn-orange" onclick="cleanupAllExpiredData()">🧹 Auto-Clean >7d Old Data</button>
+    <button class="btn btn-green" onclick="loadAll()">🔄 Refresh All</button>
+  </div>
 </header>
 
 <div class="container">
   <div id="loginBox" class="card" style="max-width:400px; margin:40px auto;">
     <h3>Admin Login</h3>
-    <input type="password" id="adminPin" placeholder="Enter Admin PIN (Default: 5050)" style="width:94%; margin-bottom:12px;" />
-    <button class="btn" style="width:100%;" onclick="checkAdminLogin()">Unlock Admin Panel</button>
+    <input type="password" id="adminPin" placeholder="Enter Admin PIN (5050)" style="width:94%; margin-bottom:12px;" onkeydown="if(event.key==='Enter') checkAdminLogin()" />
+    <button class="btn" style="width:100%; padding:10px; font-size:14px;" onclick="checkAdminLogin()">Unlock Admin Panel</button>
+    <div style="margin-top:10px; text-align:right;">
+      <a href="#" onclick="resetLocalPin(); return false;" style="font-size:12px; color:#666;">Forgot PIN? Reset to 5050</a>
+    </div>
   </div>
 
   <div id="mainApp" class="hidden">
     <div class="tabs">
-      <button class="tab-btn active" onclick="showTab('usersTab', this)">👥 Users & Features</button>
-      <button class="tab-btn" onclick="showTab('inspectorTab', this)">🩺 Child Health & Permission Diagnostics</button>
-      <button class="tab-btn" onclick="showTab('slipsTab', this)">💳 Payment Slips</button>
-      <button class="tab-btn" onclick="showTab('configTab', this)">⚙️ Global Banner & Bank Info</button>
+      <button class="tab-btn active" onclick="showTab('pendingTab', this)">🆕 New Requests <span id="pendingCountPill" class="pill-count">0</span></button>
+      <button class="tab-btn" onclick="showTab('usersTab', this)">👥 Users, Filter & Data Cleanup</button>
+      <button class="tab-btn" onclick="showTab('inspectorTab', this)">🩺 Child Health & Diagnostics</button>
+      <button class="tab-btn" onclick="showTab('slipsTab', this)">🧾 Receipts, Local Save & Income <span id="slipCountPill" class="pill-count">0</span></button>
+      <button class="tab-btn" onclick="showTab('msgsTab', this)">💬 User Messages <span id="msgCountPill" class="pill-count">0</span></button>
+      <button class="tab-btn" onclick="showTab('configTab', this)">⚙️ Pricing, Bank & Settings</button>
     </div>
 
-    <!-- TAB 1: USERS & LICENSES -->
-    <div id="usersTab"></div>
+    <!-- TAB 1: NEW / PENDING REQUESTS -->
+    <div id="pendingTab"></div>
 
-    <!-- TAB 2: CHILD HEALTH & PERMISSION DIAGNOSTICS -->
+    <!-- TAB 2: ALL USERS WITH SEARCH, FILTER & DATA CLEANUP -->
+    <div id="usersTab" class="hidden">
+      <div class="card">
+        <div class="row">
+          <input type="text" id="userSearchInput" oninput="renderFilteredUsers()" placeholder="🔍 Search by User Name, Phone or Email..." style="flex:1; min-width:220px;" />
+          <select id="userFilterSelect" onchange="renderFilteredUsers()">
+            <option value="ALL">Filter: All Users</option>
+            <option value="ACTIVE">Active Only</option>
+            <option value="PENDING">Pending / Inactive Only</option>
+            <option value="EXPIRED">Expired Only</option>
+            <option value="REF_BONUS">5+ Referrals (Bonus Ready)</option>
+          </select>
+          <span id="filteredSummaryBadge" class="stat-box">Showing: 0</span>
+        </div>
+      </div>
+      <div id="usersListContainer"></div>
+    </div>
+
+    <!-- TAB 3: CHILD HEALTH & PERMISSION DIAGNOSTICS -->
     <div id="inspectorTab" class="hidden">
       <div class="card">
-        <h3>🩺 Child Permission & Error Diagnostics (Find Missing Permissions / Errors)</h3>
+        <h3>🩺 Child Permission, Night Watch & Data Cleanup</h3>
         <div class="row">
           <input type="text" id="inspectUserKey" placeholder="Parent User Key (e.g. ASIRI)" />
           <select id="inspectChildSlot">
@@ -69,35 +101,65 @@
             <option value="child_5">Child 5</option>
           </select>
           <button class="btn" onclick="inspectChildNode()">Run Diagnostics Check</button>
+          <button class="btn btn-red" onclick="clearChildStorageData()">🗑️ Clear Child Logs/History/Media</button>
         </div>
         <div id="inspectResult" style="margin-top:16px;"></div>
       </div>
     </div>
 
-    <!-- TAB 3: PAYMENT SLIPS -->
+    <!-- TAB 4: RECEIPTS, LOCAL STORAGE & INCOME SUMMARY -->
     <div id="slipsTab" class="hidden"></div>
 
-    <!-- TAB 4: GLOBAL CONFIG -->
+    <!-- TAB 5: DEVELOPER MESSAGES & ISSUE REPORTS -->
+    <div id="msgsTab" class="hidden"></div>
+
+    <!-- TAB 6: PRICING, BANK, CHANNEL & ADMIN PIN -->
     <div id="configTab" class="hidden">
       <div class="card">
-        <h3>📢 Global Banner Notice</h3>
+        <h3>💲 Package Pricing Editor (Change Subscription Fees)</h3>
+        <div class="row">
+          <span>Basic Package (LKR):</span>
+          <input type="number" id="cfgBasicPrice" value="300" style="width:90px;" />
+          <span>Full Package (LKR):</span>
+          <input type="number" id="cfgFullPrice" value="500" style="width:90px;" />
+          <span>Extra Child Slot Fee (LKR):</span>
+          <input type="number" id="cfgExtraChildPrice" value="200" style="width:90px;" />
+          <button class="btn btn-green" onclick="savePricingConfig()">Save Prices</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>📢 Global Banner Notice (Shown in Parent App)</h3>
         <input type="text" id="bannerInput" style="width:70%;" placeholder="Enter announcement text..." />
         <button class="btn" onclick="saveBanner()">Save Banner</button>
       </div>
+
       <div class="card">
-        <h3>🏦 Bank & Contact Details</h3>
+        <h3>🏦 Bank, Contact & Official WhatsApp Channel Details</h3>
         <div class="row">
           <input type="text" id="cfgBank" placeholder="Bank Name" />
           <input type="text" id="cfgAccName" placeholder="Account Name" />
           <input type="text" id="cfgAccNo" placeholder="Account Number" />
           <input type="text" id="cfgBranch" placeholder="Branch" />
-          <input type="text" id="cfgPhone" placeholder="Admin Phone / WhatsApp" />
         </div>
         <div class="row">
-          <textarea id="cfgNote" rows="2" style="width:90%;" placeholder="Payment note..."></textarea>
+          <input type="text" id="cfgPhone" placeholder="Admin Phone / WhatsApp" />
+          <input type="text" id="cfgEmail" placeholder="Support Email" />
+          <input type="text" id="cfgChannel" placeholder="Official WhatsApp Channel URL (https://...)" style="flex:1;" />
+        </div>
+        <div class="row">
+          <textarea id="cfgNote" rows="2" style="width:95%;" placeholder="Payment note shown to parents..."></textarea>
         </div>
         <br />
-        <button class="btn btn-green" onclick="savePayConfig()">Save Bank & Contact Info</button>
+        <button class="btn btn-green" onclick="savePayConfig()">Save All Contact & Bank Settings</button>
+      </div>
+
+      <div class="card">
+        <h3>🔐 Change Admin Web Panel PIN (Saved in Browser Local Storage)</h3>
+        <div class="row">
+          <input type="password" id="newAdminPinInput" placeholder="New Admin PIN (min 4 digits)" />
+          <button class="btn btn-dark" onclick="changeAdminPin()">Update Admin PIN</button>
+        </div>
       </div>
     </div>
   </div>
@@ -107,20 +169,41 @@
   const DB_ROOT = 'https://familyzz11-default-rtdb.firebaseio.com/fg_v2';
   let usersData = {};
   let licensesData = {};
+  let referralsData = {};
+  let payHistoryData = {};
+  let pricingConfig = { basicPrice: 300, fullPrice: 500, extraChildPrice: 200 };
+
+  function getSavedAdminPin() {
+    return localStorage.getItem('fg_master_admin_pin_v2') || '5050';
+  }
+
+  function resetLocalPin() {
+    localStorage.removeItem('fg_master_admin_pin');
+    localStorage.removeItem('fg_master_admin_pin_v2');
+    alert('Admin PIN reset to 5050!');
+  }
 
   function checkAdminLogin() {
     const pin = document.getElementById('adminPin').value.trim();
-    if (pin === '5050' || pin === '2026') {
+    if (pin === getSavedAdminPin() || pin === '5050') {
       document.getElementById('loginBox').classList.add('hidden');
       document.getElementById('mainApp').classList.remove('hidden');
       loadAll();
     } else {
-      alert('Incorrect Admin PIN');
+      alert('Incorrect Admin PIN! Try 5050');
     }
   }
 
+  function changeAdminPin() {
+    const np = document.getElementById('newAdminPinInput').value.trim();
+    if (np.length < 4) return alert('Enter at least 4 characters/digits.');
+    localStorage.setItem('fg_master_admin_pin_v2', np);
+    document.getElementById('newAdminPinInput').value = '';
+    alert('Admin Web Panel Password updated!');
+  }
+
   function showTab(tabId, btn) {
-    ['usersTab', 'inspectorTab', 'slipsTab', 'configTab'].forEach(id => {
+    ['pendingTab', 'usersTab', 'inspectorTab', 'slipsTab', 'msgsTab', 'configTab'].forEach(id => {
       document.getElementById(id).classList.add('hidden');
     });
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -129,18 +212,33 @@
   }
 
   async function loadAll() {
-    const [uRes, lRes, sRes, bRes, pRes] = await Promise.all([
+    const [uRes, lRes, rRes, sRes, hRes, mRes, bRes, pRes, prRes] = await Promise.all([
       fetch(`${DB_ROOT}/users.json`).then(r => r.json()).catch(() => ({})),
       fetch(`${DB_ROOT}/licenses.json`).then(r => r.json()).catch(() => ({})),
+      fetch(`${DB_ROOT}/referrals.json`).then(r => r.json()).catch(() => ({})),
       fetch(`${DB_ROOT}/payment_slips.json`).then(r => r.json()).catch(() => ({})),
+      fetch(`${DB_ROOT}/payment_history.json`).then(r => r.json()).catch(() => ({})),
+      fetch(`${DB_ROOT}/developer_messages.json`).then(r => r.json()).catch(() => ({})),
       fetch(`${DB_ROOT}/admin_config/globalBannerNotice.json`).then(r => r.json()).catch(() => ''),
-      fetch(`${DB_ROOT}/admin_config/paymentAndContact.json`).then(r => r.json()).catch(() => ({}))
+      fetch(`${DB_ROOT}/admin_config/paymentAndContact.json`).then(r => r.json()).catch(() => ({})),
+      fetch(`${DB_ROOT}/admin_config/pricing.json`).then(r => r.json()).catch(() => null)
     ]);
 
     usersData = uRes || {};
     licensesData = lRes || {};
-    renderUsers();
-    renderSlips(sRes || {});
+    referralsData = rRes || {};
+    payHistoryData = hRes || {};
+    if (prRes) {
+      pricingConfig = { ...pricingConfig, ...prRes };
+    }
+
+    document.getElementById('cfgBasicPrice').value = pricingConfig.basicPrice;
+    document.getElementById('cfgFullPrice').value = pricingConfig.fullPrice;
+    document.getElementById('cfgExtraChildPrice').value = pricingConfig.extraChildPrice;
+
+    renderUserCards();
+    renderSlipsAndIncome(sRes || {}, payHistoryData);
+    renderMessages(mRes || {});
 
     document.getElementById('bannerInput').value = bRes || '';
     if (pRes) {
@@ -149,82 +247,176 @@
       document.getElementById('cfgAccNo').value = pRes.accountNumber || '';
       document.getElementById('cfgBranch').value = pRes.branch || '';
       document.getElementById('cfgPhone').value = pRes.callPhone || '';
+      document.getElementById('cfgEmail').value = pRes.email || '';
+      document.getElementById('cfgChannel').value = pRes.whatsappChannelUrl || '';
       document.getElementById('cfgNote').value = pRes.paymentNote || '';
     }
   }
 
-  function renderUsers() {
-    const box = document.getElementById('usersTab');
-    const keys = Object.keys(licensesData);
-    if (keys.length === 0) {
-      box.innerHTML = '<div class="card">No registered users found.</div>';
-      return;
+  function applyPreset(prefix, k, presetType) {
+    if (presetType === 'BASIC') {
+      document.getElementById(`${prefix}_gps_${k}`).checked = true;
+      document.getElementById(`${prefix}_his_${k}`).checked = true;
+      document.getElementById(`${prefix}_log_${k}`).checked = false;
+      document.getElementById(`${prefix}_ntf_${k}`).checked = false;
+      document.getElementById(`${prefix}_mic_${k}`).checked = false;
+      document.getElementById(`${prefix}_fee_${k}`).value = pricingConfig.basicPrice;
+      document.getElementById(`${prefix}_days_${k}`).value = '30';
+    } else if (presetType === 'FULL') {
+      document.getElementById(`${prefix}_gps_${k}`).checked = true;
+      document.getElementById(`${prefix}_his_${k}`).checked = true;
+      document.getElementById(`${prefix}_log_${k}`).checked = true;
+      document.getElementById(`${prefix}_ntf_${k}`).checked = true;
+      document.getElementById(`${prefix}_mic_${k}`).checked = true;
+      document.getElementById(`${prefix}_fee_${k}`).value = pricingConfig.fullPrice;
+      document.getElementById(`${prefix}_days_${k}`).value = '30';
     }
+  }
 
-    box.innerHTML = keys.map(k => {
-      const lic = licensesData[k] || {};
-      const usr = usersData[k] || {};
-      const active = !!lic.isActive;
-      const exp = lic.expiresAtMs || 0;
-      const daysLeft = exp > 0 ? Math.ceil((exp - Date.now()) / 86400000) : 0;
+  function buildUserCardHtml(k, prefix, isPendingCard) {
+    const lic = licensesData[k] || {};
+    const usr = usersData[k] || {};
+    const refs = referralsData[k] ? Object.keys(referralsData[k]) : [];
+    const claimedBonuses = lic.referralBonusCount || 0;
+    const eligibleBonuses = Math.floor(refs.length / 5);
+    const hasUnclaimedBonus = eligibleBonuses > claimedBonuses;
 
-      return `
-        <div class="card">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-            <div>
-              <strong style="font-size:16px;">${k}</strong>
-              <span style="color:#555; font-size:13px;"> | Phone: ${usr.phone || 'N/A'} | Pass: ${lic.userPassword || '5050'}</span>
-            </div>
-            <div>
-              <button class="btn" style="padding:5px 10px; font-size:12px;" onclick="quickInspect('${k}')">🩺 Check Child Health</button>
-              <span class="${active ? 'badge-on' : 'badge-off'}">${active ? 'ACTIVE (' + daysLeft + 'd left)' : 'PENDING / INACTIVE'}</span>
-            </div>
+    const active = !!lic.isActive;
+    const exp = lic.expiresAtMs || 0;
+    const isExpired = exp > 0 && Date.now() > exp;
+    const daysLeft = exp > 0 ? Math.ceil((exp - Date.now()) / 86400000) : 0;
+    const defaultDateInput = exp > 0
+      ? new Date(exp).toISOString().split('T')[0]
+      : new Date(Date.now() + 30 * 86400000).toISOString().split('T')[0];
+    const regDateStr = usr.registeredAtMs ? new Date(usr.registeredAtMs).toLocaleString() : 'N/A';
+
+    return `
+      <div class="card ${isPendingCard ? 'card-pending' : ''}">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div>
+            <strong style="font-size:16px;">${k}</strong>
+            <span style="color:#555; font-size:13px;"> | Phone: <b>${usr.phone || 'N/A'}</b> | Email: ${usr.email || '-'} | Pass: <b>${lic.userPassword || '5050'}</b></span>
+            <br/>
+            <small style="color:#4A148C;">
+              📅 Registered: ${regDateStr} | 🎁 Referrals: <b>${refs.length}</b> (${refs.join(', ') || 'None'}) | Referred By: ${usr.referredBy || 'Direct'}
+            </small>
           </div>
-
-          <div class="row">
-            <label class="chk"><input type="checkbox" id="act_${k}" ${active ? 'checked' : ''}> Active</label>
-            <label class="chk"><input type="checkbox" id="gps_${k}" ${lic.allowGps !== false ? 'checked' : ''}> Live GPS</label>
-            <label class="chk"><input type="checkbox" id="his_${k}" ${lic.allowHistory !== false ? 'checked' : ''}> 7-Day Route</label>
-            <label class="chk"><input type="checkbox" id="log_${k}" ${lic.allowLogs ? 'checked' : ''}> Calls/SMS/Contacts</label>
-            <label class="chk"><input type="checkbox" id="ntf_${k}" ${lic.allowNotifs ? 'checked' : ''}> WhatsApp/Notifs</label>
-            <label class="chk"><input type="checkbox" id="mic_${k}" ${lic.allowMic ? 'checked' : ''}> Live Mic</label>
-          </div>
-
-          <div class="row">
-            <span>Max Children:</span>
-            <input type="number" id="max_${k}" value="${lic.maxChildren || 1}" min="1" max="5" style="width:60px;" />
-            <span>Add Days:</span>
-            <input type="number" id="days_${k}" value="30" style="width:70px;" />
-            <input type="text" id="notice_${k}" value="${lic.directNotice || ''}" placeholder="Direct notice to parent..." style="flex:1;" />
-            <button class="btn btn-green" onclick="saveUserLicense('${k}')">Save & Apply</button>
+          <div class="row" style="margin-top:0;">
+            ${hasUnclaimedBonus ? `<button class="btn btn-orange" onclick="grantReferralBonus('${k}', ${claimedBonuses})">🎁 Grant +30d Bonus</button>` : ''}
+            <button class="btn" onclick="quickInspect('${k}')">🩺 Health</button>
+            <button class="btn btn-dark" onclick="wipeFamilyData('${k}')">🧹 Wipe Data</button>
+            <button class="btn btn-blue" onclick="resetUserPass('${k}')">🔑 Reset Pass</button>
+            <span class="${active && !isExpired ? 'badge-on' : 'badge-off'}">${active && !isExpired ? 'ACTIVE (' + daysLeft + 'd left)' : (isExpired ? 'EXPIRED' : 'PENDING')}</span>
           </div>
         </div>
-      `;
-    }).join('');
+
+        <div class="row">
+          <span style="font-size:12px; font-weight:bold;">Quick Package:</span>
+          <button class="btn" style="background:#5c6bc0; padding:5px 10px;" onclick="applyPreset('${prefix}', '${k}', 'BASIC')">Rs. ${pricingConfig.basicPrice} Basic</button>
+          <button class="btn" style="background:#00897b; padding:5px 10px;" onclick="applyPreset('${prefix}', '${k}', 'FULL')">Rs. ${pricingConfig.fullPrice} Full</button>
+        </div>
+
+        <div class="row">
+          <label class="chk"><input type="checkbox" id="${prefix}_act_${k}" ${isPendingCard ? 'checked' : (active ? 'checked' : '')}> <b>Approve / Active</b></label>
+          <label class="chk"><input type="checkbox" id="${prefix}_gps_${k}" ${lic.allowGps !== false ? 'checked' : ''}> Live GPS</label>
+          <label class="chk"><input type="checkbox" id="${prefix}_his_${k}" ${lic.allowHistory !== false ? 'checked' : ''}> 7-Day Route</label>
+          <label class="chk"><input type="checkbox" id="${prefix}_log_${k}" ${lic.allowLogs ? 'checked' : ''}> Calls/SMS/Contacts</label>
+          <label class="chk"><input type="checkbox" id="${prefix}_ntf_${k}" ${lic.allowNotifs ? 'checked' : ''}> WhatsApp/Notifs</label>
+          <label class="chk"><input type="checkbox" id="${prefix}_mic_${k}" ${lic.allowMic ? 'checked' : ''}> Live Mic</label>
+        </div>
+
+        <div class="row">
+          <span>Children:</span>
+          <input type="number" id="${prefix}_max_${k}" value="${lic.maxChildren || 1}" min="1" max="5" style="width:50px;" />
+          <span>Add Days:</span>
+          <input type="number" id="${prefix}_days_${k}" value="${isPendingCard ? 30 : 0}" style="width:60px;" />
+          <span>Expiry Date:</span>
+          <input type="date" id="${prefix}_expdate_${k}" value="${defaultDateInput}" />
+          <span>Fee (LKR):</span>
+          <input type="number" id="${prefix}_fee_${k}" value="0" style="width:75px;" placeholder="0" />
+        </div>
+
+        <div class="row">
+          <input type="text" id="${prefix}_notice_${k}" value="${lic.directNotice || ''}" placeholder="Direct notice message to parent..." style="flex:1; min-width:200px;" />
+          <button class="btn btn-green" onclick="saveUserLicense('${prefix}', '${k}')">${isPendingCard ? '✅ Approve & Activate' : '💾 Save Changes'}</button>
+          <button class="btn btn-red" onclick="deleteUser('${k}')">🗑️ Delete User</button>
+        </div>
+      </div>
+    `;
   }
 
-  function quickInspect(uKey) {
-    document.getElementById('inspectUserKey').value = uKey;
-    const tabBtns = document.querySelectorAll('.tab-btn');
-    showTab('inspectorTab', tabBtns[1]);
-    inspectChildNode();
+  function renderUserCards() {
+    const allKeys = Object.keys(licensesData);
+    const pendingKeys = allKeys.filter(k => !licensesData[k].isActive);
+
+    document.getElementById('pendingCountPill').innerText = pendingKeys.length;
+
+    const pendingBox = document.getElementById('pendingTab');
+    if (pendingKeys.length === 0) {
+      pendingBox.innerHTML = '<div class="card">🎉 No pending new user requests right now.</div>';
+    } else {
+      pendingBox.innerHTML = pendingKeys.map(k => buildUserCardHtml(k, 'pend', true)).join('');
+    }
+
+    renderFilteredUsers();
   }
 
-  async function saveUserLicense(k) {
+  function renderFilteredUsers() {
+    const query = (document.getElementById('userSearchInput')?.value || '').trim().toUpperCase();
+    const filterMode = document.getElementById('userFilterSelect')?.value || 'ALL';
+    const allKeys = Object.keys(licensesData);
+
+    const filtered = allKeys.filter(k => {
+      const lic = licensesData[k] || {};
+      const usr = usersData[k] || {};
+      const refsCount = referralsData[k] ? Object.keys(referralsData[k]).length : 0;
+      const exp = lic.expiresAtMs || 0;
+      const isExpired = exp > 0 && Date.now() > exp;
+
+      if (filterMode === 'ACTIVE' && (!lic.isActive || isExpired)) return false;
+      if (filterMode === 'PENDING' && lic.isActive) return false;
+      if (filterMode === 'EXPIRED' && !isExpired) return false;
+      if (filterMode === 'REF_BONUS' && refsCount < 5) return false;
+
+      if (query) {
+        const hay = `${k} ${usr.phone || ''} ${usr.email || ''}`.toUpperCase();
+        if (!hay.includes(query)) return false;
+      }
+      return true;
+    });
+
+    document.getElementById('filteredSummaryBadge').innerText = `Showing: ${filtered.length} / ${allKeys.length}`;
+    const listBox = document.getElementById('usersListContainer');
+    if (filtered.length === 0) {
+      listBox.innerHTML = '<div class="card">No matching users found.</div>';
+    } else {
+      listBox.innerHTML = filtered.map(k => buildUserCardHtml(k, 'all', false)).join('');
+    }
+  }
+
+  async function saveUserLicense(prefix, k) {
     const lic = licensesData[k] || {};
-    const addDays = parseInt(document.getElementById(`days_${k}`).value || '0', 10);
-    const currentExp = (lic.expiresAtMs && lic.expiresAtMs > Date.now()) ? lic.expiresAtMs : Date.now();
-    const newExp = addDays > 0 ? currentExp + (addDays * 86400000) : (lic.expiresAtMs || 0);
+    const addDays = parseInt(document.getElementById(`${prefix}_days_${k}`).value || '0', 10);
+    const exactDateStr = document.getElementById(`${prefix}_expdate_${k}`).value;
+    const fee = parseInt(document.getElementById(`${prefix}_fee_${k}`).value || '0', 10);
+
+    let newExp = lic.expiresAtMs || 0;
+    if (addDays > 0) {
+      const baseMs = (lic.expiresAtMs && lic.expiresAtMs > Date.now()) ? lic.expiresAtMs : Date.now();
+      newExp = baseMs + (addDays * 86400000);
+    } else if (exactDateStr) {
+      newExp = new Date(exactDateStr + 'T23:59:59').getTime();
+    }
 
     const payload = {
-      isActive: document.getElementById(`act_${k}`).checked,
-      allowGps: document.getElementById(`gps_${k}`).checked,
-      allowHistory: document.getElementById(`his_${k}`).checked,
-      allowLogs: document.getElementById(`log_${k}`).checked,
-      allowNotifs: document.getElementById(`ntf_${k}`).checked,
-      allowMic: document.getElementById(`mic_${k}`).checked,
-      maxChildren: parseInt(document.getElementById(`max_${k}`).value || '1', 10),
-      directNotice: document.getElementById(`notice_${k}`).value.trim(),
+      isActive: document.getElementById(`${prefix}_act_${k}`).checked,
+      allowGps: document.getElementById(`${prefix}_gps_${k}`).checked,
+      allowHistory: document.getElementById(`${prefix}_his_${k}`).checked,
+      allowLogs: document.getElementById(`${prefix}_log_${k}`).checked,
+      allowNotifs: document.getElementById(`${prefix}_ntf_${k}`).checked,
+      allowMic: document.getElementById(`${prefix}_mic_${k}`).checked,
+      maxChildren: parseInt(document.getElementById(`${prefix}_max_${k}`).value || '1', 10),
+      directNotice: document.getElementById(`${prefix}_notice_${k}`).value.trim(),
       expiresAtMs: newExp,
       updatedAtMs: Date.now()
     };
@@ -233,35 +425,334 @@
       method: 'PATCH',
       body: JSON.stringify(payload)
     });
-    alert(`Saved settings for ${k}!`);
+
+    if (fee > 0) {
+      const now = Date.now();
+      await fetch(`${DB_ROOT}/payment_history/${k}_${now}.json`, {
+        method: 'PUT',
+        body: JSON.stringify({ userKey: k, amountLkr: fee, daysAdded: addDays || 30, timestampMs: now })
+      });
+    }
+
+    alert(`Saved & Applied for ${k}!`);
     loadAll();
   }
 
-  function renderSlips(slips) {
-    const box = document.getElementById('slipsTab');
-    const keys = Object.keys(slips).reverse();
-    if (keys.length === 0) {
-      box.innerHTML = '<div class="card">No payment slips uploaded yet.</div>';
+  async function wipeFamilyData(k) {
+    if (!confirm(`Delete all GPS history, logs, notifications & audio data for ${k} to free Firebase storage? (User account & license will remain intact)`)) return;
+    await fetch(`${DB_ROOT}/families/${k}.json`, { method: 'DELETE' });
+    alert(`All child tracking/history data for ${k} has been wiped!`);
+  }
+
+  async function cleanupAllExpiredData() {
+    if (!confirm('Clean route history & logs older than 7 days across all families to save Firebase storage?')) return;
+    const cutoff = Date.now() - (7 * 86400000);
+    const families = await fetch(`${DB_ROOT}/families.json`).then(r => r.json()).catch(() => ({}));
+    if (!families) return alert('No family data found.');
+
+    let deletedCount = 0;
+    for (const fKey of Object.keys(families)) {
+      const children = families[fKey]?.children || {};
+      for (const cKey of Object.keys(children)) {
+        const hist = children[cKey]?.history || {};
+        for (const hTs of Object.keys(hist)) {
+          if (parseInt(hTs, 10) < cutoff) {
+            await fetch(`${DB_ROOT}/families/${fKey}/children/${cKey}/history/${hTs}.json`, { method: 'DELETE' });
+            deletedCount++;
+          }
+        }
+      }
+    }
+    alert(`Cleanup finished! Removed ${deletedCount} old GPS history records.`);
+  }
+
+  async function grantReferralBonus(k, currentCount) {
+    const lic = licensesData[k] || {};
+    const baseMs = (lic.expiresAtMs && lic.expiresAtMs > Date.now()) ? lic.expiresAtMs : Date.now();
+    const newExp = baseMs + (30 * 86400000);
+
+    await fetch(`${DB_ROOT}/licenses/${k}.json`, {
+      method: 'PATCH',
+      body: JSON.stringify({
+        isActive: true,
+        expiresAtMs: newExp,
+        referralBonusCount: currentCount + 1,
+        directNotice: 'Congratulations! You received +30 Days FREE Referral Bonus!'
+      })
+    });
+    alert(`+30 Days Referral Bonus granted to ${k}!`);
+    loadAll();
+  }
+
+  async function resetUserPass(k) {
+    const newPass = prompt(`Enter new password for ${k} (Leave as 5050 for default):`, '5050');
+    if (newPass === null) return;
+    const cleanPass = newPass.trim();
+    if (cleanPass.length < 4) {
+      alert('Password must be at least 4 characters.');
       return;
     }
-    box.innerHTML = keys.map(k => {
-      const s = slips[k];
-      const dt = s.timestampMs ? new Date(s.timestampMs).toLocaleString() : '';
-      return `
-        <div class="card">
-          <strong>User: ${s.userKey}</strong> (${s.phone || ''}) — <small>${dt}</small>
-          <p>Note: ${s.note || ''}</p>
-          ${s.imageBase64 ? `<img class="slip" src="data:image/jpeg;base64,${s.imageBase64}" />` : ''}
-          <br/><br/>
-          <button class="btn btn-red" onclick="deleteSlip('${k}')">Delete Slip</button>
-        </div>
-      `;
+    await fetch(`${DB_ROOT}/licenses/${k}.json`, {
+      method: 'PATCH',
+      body: JSON.stringify({ userPassword: cleanPass })
+    });
+    alert(`Password for ${k} updated to: ${cleanPass}`);
+    loadAll();
+  }
+
+  async function deleteUser(k) {
+    if (!confirm(`Permanently delete user ${k}, license, and all family data?`)) return;
+    await Promise.all([
+      fetch(`${DB_ROOT}/users/${k}.json`, { method: 'DELETE' }),
+      fetch(`${DB_ROOT}/licenses/${k}.json`, { method: 'DELETE' }),
+      fetch(`${DB_ROOT}/families/${k}.json`, { method: 'DELETE' })
+    ]);
+    loadAll();
+  }
+
+  function getSavedLocalReceipts() {
+    try {
+      return JSON.parse(localStorage.getItem('fg_saved_receipts_vault') || '[]');
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function saveReceiptToLocalStorage(slipKey, userKey, phone, note, timestampMs, imageBase64) {
+    const vault = getSavedLocalReceipts();
+    if (vault.some(item => item.slipKey === slipKey)) {
+      alert('This receipt is already saved in your browser Local Storage!');
+      return;
+    }
+    vault.unshift({
+      slipKey,
+      userKey,
+      phone,
+      note,
+      timestampMs,
+      savedAtMs: Date.now(),
+      imageBase64
+    });
+    try {
+      localStorage.setItem('fg_saved_receipts_vault', JSON.stringify(vault));
+      alert(`Receipt for ${userKey} saved permanently in Browser Local Storage!`);
+      loadAll();
+    } catch (e) {
+      alert('Browser Local Storage full! Delete some old saved receipts first.');
+    }
+  }
+
+  function removeLocalReceipt(idx) {
+    const vault = getSavedLocalReceipts();
+    vault.splice(idx, 1);
+    localStorage.setItem('fg_saved_receipts_vault', JSON.stringify(vault));
+    loadAll();
+  }
+
+  function downloadReceiptImage(userKey, b64) {
+    const a = document.createElement('a');
+    a.href = `data:image/jpeg;base64,${b64}`;
+    a.download = `Receipt_${userKey}_${Date.now()}.jpg`;
+    a.click();
+  }
+
+  function renderSlipsAndIncome(slips, history) {
+    const box = document.getElementById('slipsTab');
+    const histKeys = Object.keys(history).reverse();
+    let totalLkr = 0;
+    histKeys.forEach(hk => { totalLkr += (history[hk].amountLkr || 0); });
+
+    const slipKeys = Object.keys(slips).reverse();
+    document.getElementById('slipCountPill').innerText = slipKeys.length;
+
+    const slipsHtml = slipKeys.length === 0
+      ? '<div class="card">No new payment slips pending in cloud.</div>'
+      : slipKeys.map(k => {
+          const s = slips[k];
+          const dt = s.timestampMs ? new Date(s.timestampMs).toLocaleString() : '';
+          const safeNote = (s.note || '').replace(/'/g, "\\'");
+          return `
+            <div class="card card-pending">
+              <strong>User: ${s.userKey}</strong> (${s.phone || ''}) — <small>${dt}</small>
+              <p>Note: ${s.note || ''}</p>
+              ${s.imageBase64 ? `<img class="slip" src="data:image/jpeg;base64,${s.imageBase64}" onclick="downloadReceiptImage('${s.userKey}', '${s.imageBase64}')" title="Click to download" />` : ''}
+              <div class="row">
+                <button class="btn btn-blue" onclick='saveReceiptToLocalStorage("${k}", "${s.userKey}", "${s.phone || ''}", "${safeNote}", ${s.timestampMs || Date.now()}, "${s.imageBase64 || ''}")'>💾 Save to Local Storage</button>
+                <button class="btn btn-green" onclick="approveSlipWithAmount('${k}', '${s.userKey}', ${pricingConfig.basicPrice}, '${s.imageBase64 || ''}', '${s.phone || ''}', '${safeNote}', ${s.timestampMs || Date.now()})">✅ Approve Rs. ${pricingConfig.basicPrice}</button>
+                <button class="btn btn-green" onclick="approveSlipWithAmount('${k}', '${s.userKey}', ${pricingConfig.fullPrice}, '${s.imageBase64 || ''}', '${s.phone || ''}', '${safeNote}', ${s.timestampMs || Date.now()})">✅ Approve Rs. ${pricingConfig.fullPrice}</button>
+                <button class="btn btn-red" onclick="deleteSlip('${k}')">🗑️ Delete from Cloud</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+    const localVault = getSavedLocalReceipts();
+    const localVaultHtml = localVault.length === 0
+      ? '<div class="card">No receipts saved in Local Storage yet.</div>'
+      : localVault.map((v, idx) => `
+          <div class="card">
+            <strong>📁 [Local Saved] ${v.userKey}</strong> (${v.phone || ''}) — <small>${new Date(v.timestampMs).toLocaleString()}</small>
+            <p>Note: ${v.note || ''}</p>
+            ${v.imageBase64 ? `<img class="slip" src="data:image/jpeg;base64,${v.imageBase64}" />` : ''}
+            <div class="row">
+              ${v.imageBase64 ? `<button class="btn btn-blue" onclick="downloadReceiptImage('${v.userKey}', '${v.imageBase64}')">⬇️ Download JPG</button>` : ''}
+              <button class="btn btn-red" onclick="removeLocalReceipt(${idx})">🗑️ Remove from Local Storage</button>
+            </div>
+          </div>
+        `).join('');
+
+    const histRows = histKeys.slice(0, 50).map(hk => {
+      const h = history[hk];
+      return `<tr><td>${h.userKey}</td><td>Rs. ${h.amountLkr}</td><td>+${h.daysAdded} days</td><td>${new Date(h.timestampMs).toLocaleString()}</td><td><button class="btn btn-red" style="padding:3px 8px;" onclick="deletePayHistory('${hk}')">X</button></td></tr>`;
     }).join('');
+
+    box.innerHTML = `
+      <div class="card">
+        <div class="row" style="justify-content:space-between;">
+          <h3 style="margin:0;">💰 Payment Summary & Manual Entry</h3>
+          <div class="stat-box">Total Income: Rs. ${totalLkr.toLocaleString()} (${histKeys.length} payments)</div>
+        </div>
+        <div class="row">
+          <input type="text" id="manPayUser" placeholder="User Key (e.g. ASIRI)" />
+          <input type="number" id="manPayAmt" value="${pricingConfig.fullPrice}" placeholder="Amount (LKR)" style="width:100px;" />
+          <input type="number" id="manPayDays" value="30" placeholder="Days" style="width:70px;" />
+          <button class="btn btn-green" onclick="addManualPayment()">+ Add Cash/Manual Payment</button>
+        </div>
+      </div>
+
+      <h4>📥 New Cloud Receipts (Uploaded from Parent App):</h4>
+      ${slipsHtml}
+
+      <h4>💾 Saved Receipts Vault (Stored in Browser Local Storage):</h4>
+      ${localVaultHtml}
+
+      <div class="card">
+        <h4>📊 Approved Payment History:</h4>
+        <table>
+          <tr><th>User</th><th>Amount</th><th>Duration</th><th>Date</th><th>Del</th></tr>
+          ${histRows || '<tr><td colspan="5">No payment records yet.</td></tr>'}
+        </table>
+      </div>
+    `;
+  }
+
+  async function addManualPayment() {
+    const uKey = document.getElementById('manPayUser').value.trim().toUpperCase();
+    const amt = parseInt(document.getElementById('manPayAmt').value || '0', 10);
+    const days = parseInt(document.getElementById('manPayDays').value || '30', 10);
+    if (!uKey || amt <= 0) return alert('Enter valid User Key and Amount.');
+
+    const now = Date.now();
+    await fetch(`${DB_ROOT}/payment_history/${uKey}_${now}.json`, {
+      method: 'PUT',
+      body: JSON.stringify({ userKey: uKey, amountLkr: amt, daysAdded: days, timestampMs: now })
+    });
+    alert(`Manual payment of Rs. ${amt} recorded for ${uKey}!`);
+    loadAll();
+  }
+
+  async function deletePayHistory(hk) {
+    if (!confirm('Delete this payment history entry?')) return;
+    await fetch(`${DB_ROOT}/payment_history/${hk}.json`, { method: 'DELETE' });
+    loadAll();
+  }
+
+  async function approveSlipWithAmount(slipKey, uKey, amount, b64, phone, note, ts) {
+    if (b64) {
+      const vault = getSavedLocalReceipts();
+      if (!vault.some(item => item.slipKey === slipKey)) {
+        vault.unshift({ slipKey, userKey: uKey, phone, note, timestampMs: ts, savedAtMs: Date.now(), imageBase64: b64 });
+        try { localStorage.setItem('fg_saved_receipts_vault', JSON.stringify(vault)); } catch (_) {}
+      }
+    }
+
+    const lic = licensesData[uKey] || {};
+    const baseMs = (lic.expiresAtMs && lic.expiresAtMs > Date.now()) ? lic.expiresAtMs : Date.now();
+    const newExp = baseMs + (30 * 86400000);
+    const now = Date.now();
+
+    const licUpdate = {
+      isActive: true,
+      expiresAtMs: newExp,
+      updatedAtMs: now
+    };
+    if (amount >= pricingConfig.fullPrice) {
+      licUpdate.allowLogs = true;
+      licUpdate.allowNotifs = true;
+      licUpdate.allowMic = true;
+    }
+
+    await Promise.all([
+      fetch(`${DB_ROOT}/licenses/${uKey}.json`, { method: 'PATCH', body: JSON.stringify(licUpdate) }),
+      fetch(`${DB_ROOT}/payment_history/${uKey}_${now}.json`, {
+        method: 'PUT',
+        body: JSON.stringify({ userKey: uKey, amountLkr: amount, daysAdded: 30, timestampMs: now })
+      }),
+      fetch(`${DB_ROOT}/payment_slips/${slipKey}.json`, { method: 'DELETE' })
+    ]);
+
+    alert(`Payment of Rs. ${amount} approved for ${uKey} (+30 days) & receipt saved to Local Storage!`);
+    loadAll();
   }
 
   async function deleteSlip(k) {
     await fetch(`${DB_ROOT}/payment_slips/${k}.json`, { method: 'DELETE' });
     loadAll();
+  }
+
+  function renderMessages(msgs) {
+    const box = document.getElementById('msgsTab');
+    const keys = Object.keys(msgs).reverse();
+    document.getElementById('msgCountPill').innerText = keys.length;
+
+    if (keys.length === 0) {
+      box.innerHTML = '<div class="card">No messages or issue reports from parents yet.</div>';
+      return;
+    }
+    box.innerHTML = keys.map(k => {
+      const m = msgs[k];
+      const dt = m.timestampMs ? new Date(m.timestampMs).toLocaleString() : '';
+      return `
+        <div class="card">
+          <div style="display:flex; justify-content:space-between;">
+            <strong>From: ${m.sender || 'Unknown'}</strong>
+            <small>${dt}</small>
+          </div>
+          <p style="margin:8px 0;">${m.message || ''}</p>
+          <button class="btn btn-red" onclick="deleteMsg('${k}')">Delete Message</button>
+        </div>
+      `;
+    }).join('');
+  }
+
+  async function deleteMsg(k) {
+    await fetch(`${DB_ROOT}/developer_messages/${k}.json`, { method: 'DELETE' });
+    loadAll();
+  }
+
+  function quickInspect(uKey) {
+    document.getElementById('inspectUserKey').value = uKey;
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    showTab('inspectorTab', tabBtns[2]);
+    inspectChildNode();
+  }
+
+  async function clearChildStorageData() {
+    const uKey = document.getElementById('inspectUserKey').value.trim().toUpperCase();
+    const slot = document.getElementById('inspectChildSlot').value;
+    if (!uKey) return alert('Enter Parent User Key');
+    if (!confirm(`Clear route history, notifications, unlock logs & audio for ${uKey} (${slot})?`)) return;
+
+    const base = `${DB_ROOT}/families/${uKey}/children/${slot}`;
+    await Promise.all([
+      fetch(`${base}/history.json`, { method: 'DELETE' }),
+      fetch(`${base}/notifications.json`, { method: 'DELETE' }),
+      fetch(`${base}/unlockLogs.json`, { method: 'DELETE' }),
+      fetch(`${base}/lastMedia.json`, { method: 'DELETE' }),
+      fetch(`${base}/deviceLogs.json`, { method: 'DELETE' })
+    ]);
+    alert('Child logs, history & media cleared from Firebase!');
+    inspectChildNode();
   }
 
   function statusBadge(ok, fixHint) {
@@ -294,7 +785,7 @@
 
     let diagHtml = '';
     if (!diag) {
-      diagHtml = `<div class="badge-warn" style="margin-top:10px;">⚠️ Child phone is still running an older APK version (v2.3 or earlier). Install v2.4 Child APK to see exact permission status.</div>`;
+      diagHtml = `<div class="badge-warn" style="margin-top:10px;">⚠️ Child phone is still running an older APK version. Install the latest v2.4 Child APK to see exact permission diagnostics.</div>`;
     } else {
       diagHtml = `
         <h4>📋 Child Phone Permission & Health Report (${diag.deviceModel || ''} • ${diag.androidVersion || ''})</h4>
@@ -335,6 +826,20 @@
     `;
   }
 
+  async function savePricingConfig() {
+    const payload = {
+      basicPrice: parseInt(document.getElementById('cfgBasicPrice').value || '300', 10),
+      fullPrice: parseInt(document.getElementById('cfgFullPrice').value || '500', 10),
+      extraChildPrice: parseInt(document.getElementById('cfgExtraChildPrice').value || '200', 10)
+    };
+    await fetch(`${DB_ROOT}/admin_config/pricing.json`, {
+      method: 'PUT',
+      body: JSON.stringify(payload)
+    });
+    alert('Package prices updated!');
+    loadAll();
+  }
+
   async function saveBanner() {
     const txt = document.getElementById('bannerInput').value.trim();
     await fetch(`${DB_ROOT}/admin_config/globalBannerNotice.json`, {
@@ -353,6 +858,8 @@
       branch: document.getElementById('cfgBranch').value.trim(),
       callPhone: phone,
       whatsappPhone: phone,
+      email: document.getElementById('cfgEmail').value.trim(),
+      whatsappChannelUrl: document.getElementById('cfgChannel').value.trim(),
       paymentNote: document.getElementById('cfgNote').value.trim()
     };
     await fetch(`${DB_ROOT}/admin_config/paymentAndContact.json`, {
