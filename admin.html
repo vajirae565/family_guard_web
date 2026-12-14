@@ -3,22 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Family Guard - Master Admin Control Panel</title>
+  <title>Family Guard - AI Super Master Admin Panel</title>
   <style>
     body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #f3f5f9; margin: 0; color: #222; }
     header { background: #4A148C; color: #fff; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
     header h1 { margin: 0; font-size: 18px; }
-    .container { max-width: 1200px; margin: 18px auto; padding: 0 14px; }
+    .container { max-width: 1220px; margin: 18px auto; padding: 0 14px; }
     .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
     .tab-btn { padding: 10px 14px; border: none; border-radius: 8px; background: #e0e0e0; cursor: pointer; font-weight: 600; font-size: 13px; display: inline-flex; align-items: center; gap: 6px; }
     .tab-btn.active { background: #4A148C; color: #fff; }
     .pill-count { background: #d32f2f; color: #fff; padding: 2px 7px; border-radius: 10px; font-size: 11px; }
     .card { background: #fff; border-radius: 12px; padding: 16px; margin-bottom: 14px; box-shadow: 0 2px 6px rgba(0,0,0,0.07); }
     .card-pending { border-left: 5px solid #ff9800; background: #fffdf7; }
+    .card-ai { border-left: 5px solid #6a1b9a; background: #faf5ff; }
     .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 8px; }
     .badge-on { background: #e8f5e9; color: #2e7d32; padding: 4px 10px; border-radius: 10px; font-size: 12px; font-weight: bold; border: 1px solid #c8e6c9; }
     .badge-off { background: #ffebee; color: #c62828; padding: 4px 10px; border-radius: 10px; font-size: 12px; font-weight: bold; border: 1px solid #ffcdd2; }
     .badge-warn { background: #fff8e1; color: #ef6c00; padding: 4px 10px; border-radius: 10px; font-size: 12px; font-weight: bold; border: 1px solid #ffe082; }
+    .badge-ai { background: #f3e5f5; color: #6a1b9a; padding: 4px 10px; border-radius: 10px; font-size: 12px; font-weight: bold; border: 1px solid #ce93d8; }
     button.btn { background: #4A148C; color: #fff; border: none; padding: 8px 13px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 12px; }
     button.btn-green { background: #19B563; }
     button.btn-red { background: #d32f2f; }
@@ -39,8 +41,9 @@
 <body>
 
 <header>
-  <h1>🛡️ Family Guard — Complete Master Admin Panel</h1>
+  <h1>🛡️ Family Guard — AI Super Master Admin Panel</h1>
   <div class="row" style="margin-top:0;">
+    <button class="btn btn-blue" onclick="runAiFleetAudit()">🤖 AI System Health Audit</button>
     <button class="btn btn-orange" onclick="cleanupAllExpiredData()">🧹 Auto-Clean >7d Old Data</button>
     <button class="btn btn-green" onclick="loadAll()">🔄 Refresh All</button>
   </div>
@@ -57,10 +60,12 @@
   </div>
 
   <div id="mainApp" class="hidden">
+    <div id="aiAuditBox" class="card card-ai hidden"></div>
+
     <div class="tabs">
       <button class="tab-btn active" onclick="showTab('pendingTab', this)">🆕 New Requests <span id="pendingCountPill" class="pill-count">0</span></button>
       <button class="tab-btn" onclick="showTab('usersTab', this)">👥 Users, Filter & Data Cleanup</button>
-      <button class="tab-btn" onclick="showTab('inspectorTab', this)">🩺 Child Health & Diagnostics</button>
+      <button class="tab-btn" onclick="showTab('inspectorTab', this)">🩺 Child Health, Timestamps & AI Alerts</button>
       <button class="tab-btn" onclick="showTab('slipsTab', this)">🧾 Receipts, Local Save & Income <span id="slipCountPill" class="pill-count">0</span></button>
       <button class="tab-btn" onclick="showTab('msgsTab', this)">💬 User Messages <span id="msgCountPill" class="pill-count">0</span></button>
       <button class="tab-btn" onclick="showTab('configTab', this)">⚙️ Pricing, Bank & Settings</button>
@@ -87,10 +92,10 @@
       <div id="usersListContainer"></div>
     </div>
 
-    <!-- TAB 3: CHILD HEALTH & PERMISSION DIAGNOSTICS -->
+    <!-- TAB 3: CHILD HEALTH, EXACT TIMESTAMPS & AI ALERTS -->
     <div id="inspectorTab" class="hidden">
       <div class="card">
-        <h3>🩺 Child Permission, Night Watch & Data Cleanup</h3>
+        <h3>🩺 Child Permission, Offline Vault, Exact Timestamps & AI Alerts</h3>
         <div class="row">
           <input type="text" id="inspectUserKey" placeholder="Parent User Key (e.g. ASIRI)" />
           <select id="inspectChildSlot">
@@ -101,7 +106,8 @@
             <option value="child_5">Child 5</option>
           </select>
           <button class="btn" onclick="inspectChildNode()">Run Diagnostics Check</button>
-          <button class="btn btn-red" onclick="clearChildStorageData()">🗑️ Clear Child Logs/History/Media</button>
+          <button class="btn btn-blue" onclick="sendForceSyncCommand()">📡 Force Child Sync Now</button>
+          <button class="btn btn-red" onclick="clearChildStorageData()">🗑️ Clear Child Logs/History</button>
         </div>
         <div id="inspectResult" style="margin-top:16px;"></div>
       </div>
@@ -211,6 +217,18 @@
     btn.classList.add('active');
   }
 
+  function formatRelativeTime(ms) {
+    if (!ms || ms <= 0) return 'Never';
+    const diffSec = Math.floor((Date.now() - ms) / 1000);
+    const exact = new Date(ms).toLocaleString();
+    if (diffSec < 60) return `${exact} (${diffSec}s ago)`;
+    const diffMin = Math.floor(diffSec / 60);
+    if (diffMin < 60) return `${exact} (${diffMin}m ago)`;
+    const diffHr = Math.floor(diffMin / 60);
+    if (diffHr < 24) return `${exact} (${diffHr}h ago)`;
+    return `${exact} (${Math.floor(diffHr / 24)}d ago)`;
+  }
+
   async function loadAll() {
     const [uRes, lRes, rRes, sRes, hRes, mRes, bRes, pRes, prRes] = await Promise.all([
       fetch(`${DB_ROOT}/users.json`).then(r => r.json()).catch(() => ({})),
@@ -253,13 +271,65 @@
     }
   }
 
+  async function runAiFleetAudit() {
+    const box = document.getElementById('aiAuditBox');
+    box.classList.remove('hidden');
+    box.innerHTML = '<strong>🤖 AI System Health Auditor scanning all families & devices...</strong>';
+
+    const families = await fetch(`${DB_ROOT}/families.json`).then(r => r.json()).catch(() => ({}));
+    const findings = [];
+    let totalDevices = 0;
+    let onlineDevices = 0;
+
+    if (families) {
+      for (const uKey of Object.keys(families)) {
+        const children = families[uKey]?.children || {};
+        for (const cKey of Object.keys(children)) {
+          totalDevices++;
+          const c = children[cKey] || {};
+          const st = c.status || {};
+          const diag = c.diagnostics || {};
+          const isOnline = st.lastSeenMs && (Date.now() - st.lastSeenMs) < 120000;
+          if (isOnline) onlineDevices++;
+
+          const issues = [];
+          if (!isOnline) issues.push(`Offline since ${formatRelativeTime(st.lastSeenMs)}`);
+          if ((st.batteryPercent || 100) <= 20) issues.push(`Low Battery (${st.batteryPercent}%)`);
+          if (diag.permBgLocation === false) issues.push('Bg Location OFF');
+          if (diag.permSms === false) issues.push('SMS Permission OFF');
+          if (diag.permNotifListener === false) issues.push('WhatsApp Listener OFF');
+          if ((st.offlineQueueCount || 0) > 0) issues.push(`${st.offlineQueueCount} Offline items queued`);
+          if (diag.lastError) issues.push(`Error: ${diag.lastError}`);
+
+          findings.push(`
+            <div class="row" style="justify-content:space-between; border-bottom:1px solid #eee; padding:6px 0;">
+              <div>
+                <strong>${uKey} (${cKey} • ${st.deviceLabel || ''})</strong>
+                <span class="badge-ai">v${st.appVersion || diag.appVersion || 'old'}</span>
+                <br/><small>${issues.length === 0 ? '✅ All systems healthy & syncing normally.' : '⚠️ ' + issues.join(' | ')}</small>
+              </div>
+              <button class="btn" onclick="quickInspectSlot('${uKey}', '${cKey}')">Inspect</button>
+            </div>
+          `);
+        }
+      }
+    }
+
+    box.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3 style="margin:0; color:#4A148C;">🤖 AI Fleet Diagnostic Summary (${onlineDevices}/${totalDevices} Devices Online)</h3>
+        <button class="btn btn-dark" onclick="document.getElementById('aiAuditBox').classList.add('hidden')">Close</button>
+      </div>
+      <div style="margin-top:10px;">${findings.length > 0 ? findings.join('') : 'No child devices registered yet.'}</div>
+    `;
+  }
+
   function applyPreset(prefix, k, presetType) {
     if (presetType === 'BASIC') {
       document.getElementById(`${prefix}_gps_${k}`).checked = true;
       document.getElementById(`${prefix}_his_${k}`).checked = true;
       document.getElementById(`${prefix}_log_${k}`).checked = false;
       document.getElementById(`${prefix}_ntf_${k}`).checked = false;
-      document.getElementById(`${prefix}_mic_${k}`).checked = false;
       document.getElementById(`${prefix}_fee_${k}`).value = pricingConfig.basicPrice;
       document.getElementById(`${prefix}_days_${k}`).value = '30';
     } else if (presetType === 'FULL') {
@@ -267,7 +337,6 @@
       document.getElementById(`${prefix}_his_${k}`).checked = true;
       document.getElementById(`${prefix}_log_${k}`).checked = true;
       document.getElementById(`${prefix}_ntf_${k}`).checked = true;
-      document.getElementById(`${prefix}_mic_${k}`).checked = true;
       document.getElementById(`${prefix}_fee_${k}`).value = pricingConfig.fullPrice;
       document.getElementById(`${prefix}_days_${k}`).value = '30';
     }
@@ -321,8 +390,7 @@
           <label class="chk"><input type="checkbox" id="${prefix}_gps_${k}" ${lic.allowGps !== false ? 'checked' : ''}> Live GPS</label>
           <label class="chk"><input type="checkbox" id="${prefix}_his_${k}" ${lic.allowHistory !== false ? 'checked' : ''}> 7-Day Route</label>
           <label class="chk"><input type="checkbox" id="${prefix}_log_${k}" ${lic.allowLogs ? 'checked' : ''}> Calls/SMS/Contacts</label>
-          <label class="chk"><input type="checkbox" id="${prefix}_ntf_${k}" ${lic.allowNotifs ? 'checked' : ''}> WhatsApp/Notifs</label>
-          <label class="chk"><input type="checkbox" id="${prefix}_mic_${k}" ${lic.allowMic ? 'checked' : ''}> Live Mic</label>
+          <label class="chk"><input type="checkbox" id="${prefix}_ntf_${k}" ${lic.allowNotifs ? 'checked' : ''}> WhatsApp/Notifs & AI Alerts</label>
         </div>
 
         <div class="row">
@@ -414,7 +482,7 @@
       allowHistory: document.getElementById(`${prefix}_his_${k}`).checked,
       allowLogs: document.getElementById(`${prefix}_log_${k}`).checked,
       allowNotifs: document.getElementById(`${prefix}_ntf_${k}`).checked,
-      allowMic: document.getElementById(`${prefix}_mic_${k}`).checked,
+      allowMic: false,
       maxChildren: parseInt(document.getElementById(`${prefix}_max_${k}`).value || '1', 10),
       directNotice: document.getElementById(`${prefix}_notice_${k}`).value.trim(),
       expiresAtMs: newExp,
@@ -439,13 +507,13 @@
   }
 
   async function wipeFamilyData(k) {
-    if (!confirm(`Delete all GPS history, logs, notifications & audio data for ${k} to free Firebase storage? (User account & license will remain intact)`)) return;
+    if (!confirm(`Delete all GPS history, logs, notifications & alerts for ${k} to free Firebase storage?`)) return;
     await fetch(`${DB_ROOT}/families/${k}.json`, { method: 'DELETE' });
     alert(`All child tracking/history data for ${k} has been wiped!`);
   }
 
   async function cleanupAllExpiredData() {
-    if (!confirm('Clean route history & logs older than 7 days across all families to save Firebase storage?')) return;
+    if (!confirm('Clean route history & alerts older than 7 days across all families to save Firebase storage?')) return;
     const cutoff = Date.now() - (7 * 86400000);
     const families = await fetch(`${DB_ROOT}/families.json`).then(r => r.json()).catch(() => ({}));
     if (!families) return alert('No family data found.');
@@ -679,7 +747,6 @@
     if (amount >= pricingConfig.fullPrice) {
       licUpdate.allowLogs = true;
       licUpdate.allowNotifs = true;
-      licUpdate.allowMic = true;
     }
 
     await Promise.all([
@@ -731,27 +798,43 @@
   }
 
   function quickInspect(uKey) {
+    quickInspectSlot(uKey, 'child_1');
+  }
+
+  function quickInspectSlot(uKey, slot) {
     document.getElementById('inspectUserKey').value = uKey;
+    document.getElementById('inspectChildSlot').value = slot;
     const tabBtns = document.querySelectorAll('.tab-btn');
     showTab('inspectorTab', tabBtns[2]);
     inspectChildNode();
+  }
+
+  async function sendForceSyncCommand() {
+    const uKey = document.getElementById('inspectUserKey').value.trim().toUpperCase();
+    const slot = document.getElementById('inspectChildSlot').value;
+    if (!uKey) return alert('Enter Parent User Key');
+    await fetch(`${DB_ROOT}/families/${uKey}/children/${slot}/syncCommand.json`, {
+      method: 'PUT',
+      body: JSON.stringify({ requestedAtMs: Date.now(), requestedBy: 'ADMIN' })
+    });
+    alert(`Force-Sync signal sent to ${uKey} (${slot})! Wait 15-20s and click Run Diagnostics Check.`);
   }
 
   async function clearChildStorageData() {
     const uKey = document.getElementById('inspectUserKey').value.trim().toUpperCase();
     const slot = document.getElementById('inspectChildSlot').value;
     if (!uKey) return alert('Enter Parent User Key');
-    if (!confirm(`Clear route history, notifications, unlock logs & audio for ${uKey} (${slot})?`)) return;
+    if (!confirm(`Clear route history, notifications, unlock logs & alerts for ${uKey} (${slot})?`)) return;
 
     const base = `${DB_ROOT}/families/${uKey}/children/${slot}`;
     await Promise.all([
       fetch(`${base}/history.json`, { method: 'DELETE' }),
       fetch(`${base}/notifications.json`, { method: 'DELETE' }),
       fetch(`${base}/unlockLogs.json`, { method: 'DELETE' }),
-      fetch(`${base}/lastMedia.json`, { method: 'DELETE' }),
+      fetch(`${base}/alerts.json`, { method: 'DELETE' }),
       fetch(`${base}/deviceLogs.json`, { method: 'DELETE' })
     ]);
-    alert('Child logs, history & media cleared from Firebase!');
+    alert('Child logs, history & alerts cleared from Firebase!');
     inspectChildNode();
   }
 
@@ -774,32 +857,35 @@
 
     const st = data.status || {};
     const diag = data.diagnostics || null;
-    const lastSeen = st.lastSeenMs ? new Date(st.lastSeenMs).toLocaleString() : 'Never';
     const isOnline = st.lastSeenMs && (Date.now() - st.lastSeenMs) < 120000;
+    const appVer = (diag && diag.appVersion) ? diag.appVersion : (st.appVersion || 'Older APK');
+    const offlineQ = st.offlineQueueCount ?? (diag ? diag.offlineQueueCount : 0) ?? 0;
 
     const callsCount = data.deviceLogs && data.deviceLogs.calls ? data.deviceLogs.calls.length : 0;
     const smsCount = data.deviceLogs && data.deviceLogs.sms ? data.deviceLogs.sms.length : 0;
     const contactsCount = data.deviceLogs && data.deviceLogs.contacts ? data.deviceLogs.contacts.length : 0;
     const notifsCount = data.notifications ? Object.keys(data.notifications).length : 0;
     const unlocksCount = data.unlockLogs ? Object.keys(data.unlockLogs).length : 0;
+    const alertsMap = data.alerts || {};
+    const alertsCount = Object.keys(alertsMap).length;
 
     let diagHtml = '';
     if (!diag) {
-      diagHtml = `<div class="badge-warn" style="margin-top:10px;">⚠️ Child phone is still running an older APK version. Install the latest v2.4 Child APK to see exact permission diagnostics.</div>`;
+      diagHtml = `<div class="badge-warn" style="margin-top:10px;">⚠️ Child phone is still running an older APK version. Install Super Child APK v4.0.</div>`;
     } else {
       diagHtml = `
-        <h4>📋 Child Phone Permission & Health Report (${diag.deviceModel || ''} • ${diag.androidVersion || ''})</h4>
+        <h4>📋 Child Phone Permission & Engine Report (${diag.deviceModel || ''} • ${diag.androidVersion || ''})</h4>
         <table>
-          <tr><th>Permission / Feature</th><th>Status & Fix Guide</th></tr>
-          <tr><td>Native Kotlin Bridge</td><td>${statusBadge(diag.nativeBridgeConnected, 'Reinstall v2.4 Child APK')}</td></tr>
-          <tr><td>Fine Location (Live GPS)</td><td>${statusBadge(diag.permLocation, 'Tap Allow on Location in Child App')}</td></tr>
-          <tr><td>Background Location (All the time)</td><td>${statusBadge(diag.permBgLocation, 'Settings > Apps > System Service > Permissions > Location > Allow all the time')}</td></tr>
+          <tr><th>Permission / System Feature</th><th>Status & Fix Guide</th></tr>
+          <tr><td>App Version & Native Engine</td><td><span class="badge-ai">v${appVer}</span> ${statusBadge(diag.nativeBridgeConnected, 'Install v4.0 APK')}</td></tr>
+          <tr><td>Background KeepAlive Service</td><td>${statusBadge(diag.backgroundServiceActive, 'Open Child App > Enable Autostart > Tap Activate')}</td></tr>
+          <tr><td>Fine Location (Live GPS)</td><td>${statusBadge(diag.permLocation, 'Tap Allow on GPS Location in Child App')}</td></tr>
+          <tr><td>Background Location (All the time)</td><td>${statusBadge(diag.permBgLocation, 'Permissions > Location > Allow all the time')}</td></tr>
           <tr><td>Battery Optimization Disabled</td><td>${statusBadge(diag.batteryOptIgnored, 'Allow Unrestricted Battery so sync never sleeps')}</td></tr>
-          <tr><td>Call Logs Permission</td><td>${statusBadge(diag.permCallLog, 'App info > ⋮ > Allow restricted settings > Permissions > Call logs > Allow')}</td></tr>
-          <tr><td>SMS Permission</td><td>${statusBadge(diag.permSms, 'App info > ⋮ > Allow restricted settings > Permissions > SMS > Allow')}</td></tr>
+          <tr><td>Call Logs Permission</td><td>${statusBadge(diag.permCallLog, 'App info > ⋮ > Allow restricted settings > Call logs > Allow')}</td></tr>
+          <tr><td>SMS Permission</td><td>${statusBadge(diag.permSms, 'Xiaomi: Other permissions > Read SMS > Always allow')}</td></tr>
           <tr><td>Contacts Permission</td><td>${statusBadge(diag.permContacts, 'Permissions > Contacts > Allow')}</td></tr>
-          <tr><td>WhatsApp / Notification Listener</td><td>${statusBadge(diag.permNotifListener, 'Settings > Notification access > Turn ON System Service')}</td></tr>
-          <tr><td>Microphone (Live Mic)</td><td>${statusBadge(diag.permMic, 'Permissions > Microphone > Allow')}</td></tr>
+          <tr><td>WhatsApp / Notification Listener</td><td>${statusBadge(diag.permNotifListener, 'Notification access > Turn ON System Service')}</td></tr>
           <tr><td>Last Reported Error</td><td>${diag.lastError ? `<span class="badge-off">${diag.lastError}</span>` : '<span class="badge-on">No Errors</span>'}</td></tr>
         </table>
       `;
@@ -807,18 +893,30 @@
 
     out.innerHTML = `
       <div class="row">
-        <span class="${isOnline ? 'badge-on' : 'badge-off'}">${isOnline ? '🟢 ONLINE' : '⚪ OFFLINE'} (Last Seen: ${lastSeen})</span>
-        <span class="badge-on">🔋 Battery: ${st.batteryPercent ?? 'N/A'}%</span>
+        <span class="${isOnline ? 'badge-on' : 'badge-off'}">${isOnline ? '🟢 ONLINE' : '⚪ OFFLINE'}</span>
+        <span class="badge-ai">📦 v${appVer}</span>
+        <span class="badge-ai">🏃 ${st.activityState || 'STATIONARY'}</span>
+        <span class="badge-warn">💾 Offline Vault Queued: ${offlineQ}</span>
+        <span class="badge-on">🔋 ${st.batteryPercent ?? 'N/A'}% (${st.networkType || ''})</span>
+      </div>
+      <div class="card" style="background:#f8f9fa; margin-top:10px; padding:10px;">
+        <strong>🕒 Exact Sync Timestamps:</strong><br/>
+        • <b>Last Online Heartbeat:</b> ${formatRelativeTime(st.lastSeenMs)}<br/>
+        • <b>Last GPS Location Captured:</b> ${formatRelativeTime(st.lastGpsMs || (diag && diag.lastGpsMs))}<br/>
+        • <b>Last Logs/Data Synced:</b> ${formatRelativeTime(st.lastDataSyncMs || (diag && diag.lastDataSyncMs))}
+      </div>
+      <div class="row">
         <span class="badge-on">📞 Calls: ${callsCount}</span>
         <span class="badge-on">💬 SMS: ${smsCount}</span>
         <span class="badge-on">👤 Contacts: ${contactsCount}</span>
         <span class="badge-on">🔔 WhatsApp/Notifs: ${notifsCount}</span>
-        <span class="badge-on">🔓 Night Unlocks: ${unlocksCount}</span>
+        <span class="badge-on">🔓 Unlocks: ${unlocksCount}</span>
+        <span class="badge-off">🚨 AI Alerts: ${alertsCount}</span>
       </div>
       ${diagHtml}
-      <h4>🌙 Night Watch & Recent Synced Records:</h4>
+      <h4>🚨 Edge AI Alerts & Recent Synced Records:</h4>
       <pre>${JSON.stringify({
-        nightConfig: data.nightConfig || 'Not configured yet',
+        aiAlerts: Object.values(alertsMap).slice(-5),
         unlockLogs: data.unlockLogs || {},
         sampleCalls: (data.deviceLogs && data.deviceLogs.calls) ? data.deviceLogs.calls.slice(0, 3) : [],
         sampleSms: (data.deviceLogs && data.deviceLogs.sms) ? data.deviceLogs.sms.slice(0, 3) : []
