@@ -3,969 +3,1148 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Family Guard - AI Super Master Admin Panel</title>
+  <meta name="theme-color" content="#071B44" />
+  <title>Family Guard — Master Admin Panel v5.4</title>
   <style>
-    body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #f3f5f9; margin: 0; color: #222; }
-    header { background: #4A148C; color: #fff; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-    header h1 { margin: 0; font-size: 18px; }
-    .container { max-width: 1220px; margin: 18px auto; padding: 0 14px; }
-    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
-    .tab-btn { padding: 10px 14px; border: none; border-radius: 8px; background: #e0e0e0; cursor: pointer; font-weight: 600; font-size: 13px; display: inline-flex; align-items: center; gap: 6px; }
-    .tab-btn.active { background: #4A148C; color: #fff; }
-    .pill-count { background: #d32f2f; color: #fff; padding: 2px 7px; border-radius: 10px; font-size: 11px; }
-    .card { background: #fff; border-radius: 12px; padding: 16px; margin-bottom: 14px; box-shadow: 0 2px 6px rgba(0,0,0,0.07); }
-    .card-pending { border-left: 5px solid #ff9800; background: #fffdf7; }
-    .card-ai { border-left: 5px solid #6a1b9a; background: #faf5ff; }
-    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 8px; }
-    .badge-on { background: #e8f5e9; color: #2e7d32; padding: 4px 10px; border-radius: 10px; font-size: 12px; font-weight: bold; border: 1px solid #c8e6c9; }
-    .badge-off { background: #ffebee; color: #c62828; padding: 4px 10px; border-radius: 10px; font-size: 12px; font-weight: bold; border: 1px solid #ffcdd2; }
-    .badge-warn { background: #fff8e1; color: #ef6c00; padding: 4px 10px; border-radius: 10px; font-size: 12px; font-weight: bold; border: 1px solid #ffe082; }
-    .badge-ai { background: #f3e5f5; color: #6a1b9a; padding: 4px 10px; border-radius: 10px; font-size: 12px; font-weight: bold; border: 1px solid #ce93d8; }
-    button.btn { background: #4A148C; color: #fff; border: none; padding: 8px 13px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 12px; }
-    button.btn-green { background: #19B563; }
-    button.btn-red { background: #d32f2f; }
-    button.btn-blue { background: #1976d2; }
-    button.btn-orange { background: #ef6c00; }
-    button.btn-dark { background: #37474f; }
-    input, select, textarea { padding: 7px 9px; border: 1px solid #ccc; border-radius: 6px; font-size: 13px; }
-    label.chk { display: inline-flex; align-items: center; gap: 5px; background: #f8f9fa; padding: 6px 10px; border-radius: 6px; border: 1px solid #ddd; font-size: 13px; }
-    img.slip { max-width: 300px; border-radius: 8px; border: 1px solid #ddd; margin-top: 8px; cursor: pointer; }
-    .hidden { display: none; }
-    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
-    th, td { border: 1px solid #e0e0e0; padding: 8px 10px; text-align: left; }
-    th { background: #f5f5f5; }
-    pre { background: #1e1e2f; color: #a5d6a7; padding: 12px; border-radius: 8px; overflow-x: auto; font-size: 12px; }
-    .stat-box { background: #ede7f6; padding: 10px 16px; border-radius: 10px; font-weight: bold; color: #4A148C; font-size: 13px; }
+    :root {
+      --bg-dark: #061638;
+      --bg-mid: #0D3578;
+      --bg-light: #1565C0;
+      --card-bg: rgba(16, 48, 108, 0.76);
+      --border: rgba(255, 255, 255, 0.18);
+      --accent: #29B6F6;
+      --green: #00E676;
+      --red: #FF5252;
+      --amber: #FFD740;
+      --text: #FFFFFF;
+      --muted: #B8D0F5;
+    }
+    * { box-sizing: border-box; font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--text);
+      background: linear-gradient(160deg, var(--bg-dark) 0%, var(--bg-mid) 52%, var(--bg-light) 100%);
+      background-attachment: fixed;
+    }
+    .hidden { display: none !important; }
+
+    /* Login & Recovery Gate */
+    .login-wrap {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px;
+    }
+    .login-card {
+      width: 100%; max-width: 430px;
+      background: linear-gradient(145deg, rgba(255,255,255,0.98), rgba(232,243,255,0.98));
+      color: #0D2B63; border-radius: 26px; padding: 28px;
+      box-shadow: 0 24px 50px rgba(0,0,0,0.45); text-align: center;
+    }
+    .shield-icon {
+      width: 72px; height: 72px; margin: 0 auto 14px; border-radius: 50%;
+      background: linear-gradient(135deg, #42A5F5, #0D47A1);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 34px; color: #fff; box-shadow: 0 10px 24px rgba(13,71,161,0.45);
+    }
+    .login-card h1 { margin: 0 0 4px; font-size: 22px; }
+    .login-card p { margin: 0 0 18px; font-size: 13px; color: #546E7A; }
+    .input {
+      width: 100%; padding: 12px 14px; border-radius: 12px;
+      border: 1.5px solid #CFD8DC; font-size: 14px; outline: none; margin-bottom: 11px;
+    }
+    .input:focus { border-color: #1565C0; }
+    .input-dark {
+      background: rgba(255,255,255,0.12); color: #fff;
+      border: 1px solid var(--border); padding: 9px 12px;
+      border-radius: 10px; font-size: 13px; outline: none;
+    }
+    .input-dark option { background: #0D2B63; color: #fff; }
+    .input-dark::placeholder { color: var(--muted); }
+    .link-btn {
+      background: none; border: none; color: #1565C0; font-weight: 700;
+      font-size: 13px; cursor: pointer; margin-top: 12px; text-decoration: underline;
+    }
+    .hint-box {
+      background: #E3F2FD; color: #0D47A1; border-radius: 10px;
+      padding: 8px 10px; font-size: 12px; font-weight: 600; margin-bottom: 12px; text-align: left;
+    }
+
+    /* Glossy 3D Buttons */
+    .btn {
+      border: none; border-radius: 12px; padding: 10px 15px;
+      font-weight: 700; font-size: 12.5px; cursor: pointer; color: #fff;
+      background: linear-gradient(135deg, #1E88E5, #0D47A1);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.28), inset 0 1px 1px rgba(255,255,255,0.4);
+      transition: transform 0.12s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-green { background: linear-gradient(135deg, #00C853, #1B5E20); }
+    .btn-red { background: linear-gradient(135deg, #F44336, #B71C1C); }
+    .btn-amber { background: linear-gradient(135deg, #FFB300, #E65100); }
+    .btn-purple { background: linear-gradient(135deg, #8E2DE2, #4A00E0); }
+    .btn-outline { background: rgba(255,255,255,0.12); border: 1px solid var(--border); box-shadow: none; }
+    .btn-sm { padding: 6px 10px; font-size: 11.5px; border-radius: 9px; }
+
+    /* Top Bar */
+    .topbar {
+      background: rgba(7, 27, 68, 0.94); backdrop-filter: blur(10px);
+      padding: 14px 20px; display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: space-between; gap: 10px;
+      border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 50;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-title { font-size: 17px; font-weight: 800; }
+    .brand-sub { font-size: 11px; color: var(--muted); }
+
+    .container { max-width: 1240px; margin: 0 auto; padding: 18px 16px 60px; }
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px; margin-bottom: 18px;
+    }
+    .stat-tile {
+      position: relative; overflow: hidden; border-radius: 20px; padding: 16px;
+      box-shadow: 0 10px 22px rgba(0,0,0,0.32); border: 1px solid rgba(255,255,255,0.28);
+    }
+    .stat-tile::before {
+      content: ''; position: absolute; top: -20px; left: -20px; right: 20px; height: 48px;
+      background: rgba(255,255,255,0.18); border-radius: 30px;
+    }
+    .stat-val { font-size: 26px; font-weight: 800; margin-top: 6px; }
+    .stat-lbl { font-size: 12px; opacity: 0.92; font-weight: 600; }
+    .g-blue { background: linear-gradient(135deg, #00B4DB, #0083B0); }
+    .g-green { background: linear-gradient(135deg, #11998E, #2E7D32); }
+    .g-purple { background: linear-gradient(135deg, #8E2DE2, #4A00E0); }
+    .g-orange { background: linear-gradient(135deg, #FF8008, #D84315); }
+    .g-red { background: linear-gradient(135deg, #E53935, #8E0000); }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .tab-btn {
+      padding: 10px 15px; border-radius: 14px; border: 1px solid var(--border);
+      background: rgba(255,255,255,0.08); color: var(--muted);
+      font-weight: 700; font-size: 12.5px; cursor: pointer;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #29B6F6, #0288D1);
+      color: #061638; border-color: transparent;
+      box-shadow: 0 6px 14px rgba(41,182,246,0.35);
+    }
+
+    .card {
+      background: var(--card-bg); backdrop-filter: blur(12px);
+      border: 1px solid var(--border); border-radius: 20px;
+      padding: 18px; margin-bottom: 16px; box-shadow: 0 12px 26px rgba(0,0,0,0.28);
+    }
+    .card-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 10px; margin-bottom: 12px; padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    .badge {
+      display: inline-block; padding: 4px 10px; border-radius: 20px;
+      font-size: 11px; font-weight: 800;
+    }
+    .b-green { background: #00C853; color: #052611; }
+    .b-amber { background: #FFD740; color: #3E2723; }
+    .b-red { background: #FF5252; color: #fff; }
+    .b-blue { background: #29B6F6; color: #061638; }
+
+    .feat-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      gap: 8px; margin: 12px 0;
+    }
+    .feat-item {
+      display: flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px; padding: 8px 10px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .feat-item input { width: 17px; height: 17px; accent-color: #00E676; cursor: pointer; }
+
+    .row-flex { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .sub-box { background: rgba(0,0,0,0.24); border-radius: 14px; padding: 12px; margin-top: 10px; }
+    .log-row {
+      padding: 10px 12px; border-radius: 12px;
+      background: rgba(255,255,255,0.07); margin-bottom: 8px;
+      font-size: 13px; border-left: 4px solid var(--accent);
+    }
+    .log-err { border-left-color: var(--red); background: rgba(255,82,82,0.14); }
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; z-index: 999;
+      background: #00E676; color: #042411; font-weight: 800;
+      padding: 12px 18px; border-radius: 14px; box-shadow: 0 10px 24px rgba(0,0,0,0.4);
+    }
   </style>
 </head>
 <body>
 
-<header>
-  <h1>🛡️ Family Guard — AI Super Master Admin Panel</h1>
-  <div class="row" style="margin-top:0;">
-    <button class="btn btn-blue" onclick="runAiFleetAudit()">🤖 AI System Health Audit</button>
-    <button class="btn btn-orange" onclick="cleanupAllExpiredData()">🧹 Auto-Clean >7d Old Data</button>
-    <button class="btn btn-green" onclick="loadAll()">🔄 Refresh All</button>
-  </div>
-</header>
+  <!-- LOGIN & RECOVERY SCREEN -->
+  <div id="loginScreen" class="login-wrap">
+    <div class="login-card">
+      <div class="shield-icon">🛡️</div>
+      <h1>Family Guard Admin</h1>
+      <p id="loginSubtitle">Master Control Panel v5.4 • Local & Web Ready</p>
 
-<div class="container">
-  <div id="loginBox" class="card" style="max-width:400px; margin:40px auto;">
-    <h3>Admin Login</h3>
-    <input type="password" id="adminPin" placeholder="Enter Admin PIN (5050)" style="width:94%; margin-bottom:12px;" onkeydown="if(event.key==='Enter') checkAdminLogin()" />
-    <button class="btn" style="width:100%; padding:10px; font-size:14px;" onclick="checkAdminLogin()">Unlock Admin Panel</button>
-    <div style="margin-top:10px; text-align:right;">
-      <a href="#" onclick="resetLocalPin(); return false;" style="font-size:12px; color:#666;">Forgot PIN? Reset to 5050</a>
+      <!-- Normal Login View -->
+      <div id="loginBox">
+        <input id="adminPassInput" type="password" class="input" placeholder="Enter Admin Password"
+               onkeydown="if(event.key==='Enter') handleAdminLogin()" />
+        <button class="btn" style="width:100%; padding:13px;" onclick="handleAdminLogin()">UNLOCK ADMIN PANEL</button>
+        <div>
+          <button class="link-btn" onclick="openRecoveryView()">Forgot Password? / Reset Now</button>
+        </div>
+      </div>
+
+      <!-- Password Recovery / Reset View -->
+      <div id="recoveryBox" class="hidden">
+        <div id="recoveryHintBox" class="hint-box"></div>
+        <input id="recCodeInput" type="text" class="input" placeholder="Enter Recovery Code" />
+        <input id="recNewPassInput" type="password" class="input" placeholder="New Admin Password (min 4 chars)" />
+        <input id="recNewCodeInput" type="text" class="input" placeholder="Set Personal Recovery Code (for future)" />
+        <input id="recNewHintInput" type="text" class="input" placeholder="Recovery Hint (e.g. My favorite number)" />
+        <button class="btn btn-green" style="width:100%; padding:13px;" onclick="handlePasswordRecovery()">RESET PASSWORD & UNLOCK</button>
+        <div>
+          <button class="link-btn" onclick="closeRecoveryView()">← Back to Login</button>
+        </div>
+      </div>
+
+      <p id="loginMsg" style="color:#D32F2F; font-weight:600; margin-top:12px; margin-bottom:0;"></p>
     </div>
   </div>
 
-  <div id="mainApp" class="hidden">
-    <div id="aiAuditBox" class="card card-ai hidden"></div>
-
-    <div class="tabs">
-      <button class="tab-btn active" onclick="showTab('pendingTab', this)">🆕 New Requests <span id="pendingCountPill" class="pill-count">0</span></button>
-      <button class="tab-btn" onclick="showTab('usersTab', this)">👥 Users, Filter & Data Cleanup</button>
-      <button class="tab-btn" onclick="showTab('inspectorTab', this)">🩺 Child Health, Timestamps & AI Alerts</button>
-      <button class="tab-btn" onclick="showTab('slipsTab', this)">🧾 Receipts, Local Save & Income <span id="slipCountPill" class="pill-count">0</span></button>
-      <button class="tab-btn" onclick="showTab('msgsTab', this)">💬 User Messages <span id="msgCountPill" class="pill-count">0</span></button>
-      <button class="tab-btn" onclick="showTab('configTab', this)">⚙️ Pricing, Bank & Settings</button>
+  <!-- MAIN ADMIN DASHBOARD -->
+  <div id="appScreen" class="hidden">
+    <div class="topbar">
+      <div class="brand">
+        <div style="font-size:26px;">🛡️</div>
+        <div>
+          <div class="brand-title">Family Guard — Master Admin v5.4</div>
+          <div class="brand-sub">Feature Toggles • User Limits • Expiry Block • Password Resets • +7d Referrals</div>
+        </div>
+      </div>
+      <div class="row-flex">
+        <button class="btn btn-sm" onclick="loadAllData()">↻ Refresh</button>
+        <button class="btn btn-sm btn-red" onclick="logoutAdmin()">Logout</button>
+      </div>
     </div>
 
-    <!-- TAB 1: NEW / PENDING REQUESTS -->
-    <div id="pendingTab"></div>
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-tile g-blue">
+          <div class="stat-lbl">Parent Users</div>
+          <div class="stat-val" id="statParents">0</div>
+        </div>
+        <div class="stat-tile g-green">
+          <div class="stat-lbl">Online Child Devices</div>
+          <div class="stat-val" id="statOnline">0 / 0</div>
+        </div>
+        <div class="stat-tile g-purple">
+          <div class="stat-lbl">Pending Deletions</div>
+          <div class="stat-val" id="statDelReqs">0</div>
+        </div>
+        <div class="stat-tile g-orange">
+          <div class="stat-lbl">Expired / Blocked</div>
+          <div class="stat-val" id="statBlocked">0</div>
+        </div>
+        <div class="stat-tile g-red">
+          <div class="stat-lbl">Active Error Reports</div>
+          <div class="stat-val" id="statErrors">0</div>
+        </div>
+      </div>
 
-    <!-- TAB 2: ALL USERS WITH SEARCH, FILTER & DATA CLEANUP -->
-    <div id="usersTab" class="hidden">
-      <div class="card">
-        <div class="row">
-          <input type="text" id="userSearchInput" oninput="renderFilteredUsers()" placeholder="🔍 Search by User Name, Phone or Email..." style="flex:1; min-width:220px;" />
-          <select id="userFilterSelect" onchange="renderFilteredUsers()">
-            <option value="ALL">Filter: All Users</option>
-            <option value="ACTIVE">Active Only</option>
-            <option value="PENDING">Pending / Inactive Only</option>
-            <option value="EXPIRED">Expired Only</option>
-            <option value="REF_BONUS">5+ Referrals (Bonus Ready)</option>
+      <div class="tabs">
+        <button class="tab-btn active" id="tabBtnUsers" onclick="switchTab('users')">👥 Users, Limits & Resets</button>
+        <button class="tab-btn" id="tabBtnPromos" onclick="switchTab('promos')">🎁 Promotions & +7d Referrals</button>
+        <button class="tab-btn" id="tabBtnErrors" onclick="switchTab('errors')">🛠️ Child & Parent Error Logs</button>
+        <button class="tab-btn" id="tabBtnDeletions" onclick="switchTab('deletions')">🗑️ Deletion Approvals</button>
+        <button class="tab-btn" id="tabBtnSettings" onclick="switchTab('settings')">⚙️ Admin & Recovery Settings</button>
+      </div>
+
+      <!-- TAB 1: USERS, FEATURES, LIMITS & PASSWORD RESETS -->
+      <div id="tabUsers">
+        <div class="row-flex" style="margin-bottom:14px;">
+          <input id="userSearch" class="input-dark" style="flex:1; min-width:200px;" placeholder="Search Parent User Name..." oninput="renderUsers()" />
+          <input id="newUserKey" class="input-dark" style="width:180px;" placeholder="New Parent Key (e.g. ASIRI)" />
+          <input id="newUserRef" class="input-dark" style="width:180px;" placeholder="Referrer User (Optional)" />
+          <select id="newUserLimit" class="input-dark" style="width:155px;">
+            <option value="0">Limit: Unlimited</option>
+            <option value="1">Limit: 1 Child</option>
+            <option value="2">Limit: 2 Children</option>
+            <option value="3">Limit: 3 Children</option>
+            <option value="5">Limit: 5 Children</option>
           </select>
-          <span id="filteredSummaryBadge" class="stat-box">Showing: 0</span>
+          <button class="btn btn-green btn-sm" onclick="createParentSlot()">+ Add User</button>
         </div>
-      </div>
-      <div id="usersListContainer"></div>
-    </div>
-
-    <!-- TAB 3: CHILD HEALTH, EXACT TIMESTAMPS & AI ALERTS -->
-    <div id="inspectorTab" class="hidden">
-      <div class="card">
-        <h3>🩺 Child Permission, Offline Vault, Exact Timestamps & AI Alerts</h3>
-        <div class="row">
-          <input type="text" id="inspectUserKey" placeholder="Parent User Key (e.g. ASIRI)" />
-          <select id="inspectChildSlot">
-            <option value="child_1">Child 1</option>
-            <option value="child_2">Child 2</option>
-            <option value="child_3">Child 3</option>
-            <option value="child_4">Child 4</option>
-            <option value="child_5">Child 5</option>
-          </select>
-          <button class="btn" onclick="inspectChildNode()">Run Diagnostics Check</button>
-          <button class="btn btn-blue" onclick="sendForceSyncCommand()">📡 Force Child Sync Now</button>
-          <button class="btn btn-red" onclick="clearChildStorageData()">🗑️ Clear Child Logs/History</button>
-        </div>
-        <div id="inspectResult" style="margin-top:16px;"></div>
-      </div>
-    </div>
-
-    <!-- TAB 4: RECEIPTS, LOCAL STORAGE & INCOME SUMMARY -->
-    <div id="slipsTab" class="hidden"></div>
-
-    <!-- TAB 5: DEVELOPER MESSAGES & ISSUE REPORTS -->
-    <div id="msgsTab" class="hidden"></div>
-
-    <!-- TAB 6: PRICING, BANK, CHANNEL & ADMIN PIN -->
-    <div id="configTab" class="hidden">
-      <div class="card">
-        <h3>💲 Package Pricing Editor (Change Subscription Fees)</h3>
-        <div class="row">
-          <span>Basic Package (LKR):</span>
-          <input type="number" id="cfgBasicPrice" value="300" style="width:90px;" />
-          <span>Full Package (LKR):</span>
-          <input type="number" id="cfgFullPrice" value="500" style="width:90px;" />
-          <span>Extra Child Slot Fee (LKR):</span>
-          <input type="number" id="cfgExtraChildPrice" value="200" style="width:90px;" />
-          <button class="btn btn-green" onclick="savePricingConfig()">Save Prices</button>
-        </div>
+        <div id="usersList"></div>
       </div>
 
-      <div class="card">
-        <h3>📢 Global Banner Notice (Shown in Parent App)</h3>
-        <input type="text" id="bannerInput" style="width:70%;" placeholder="Enter announcement text..." />
-        <button class="btn" onclick="saveBanner()">Save Banner</button>
-      </div>
-
-      <div class="card">
-        <h3>🏦 Bank, Contact & Official WhatsApp Channel Details</h3>
-        <div class="row">
-          <input type="text" id="cfgBank" placeholder="Bank Name" />
-          <input type="text" id="cfgAccName" placeholder="Account Name" />
-          <input type="text" id="cfgAccNo" placeholder="Account Number" />
-          <input type="text" id="cfgBranch" placeholder="Branch" />
-        </div>
-        <div class="row">
-          <input type="text" id="cfgPhone" placeholder="Admin Phone / WhatsApp" />
-          <input type="text" id="cfgEmail" placeholder="Support Email" />
-          <input type="text" id="cfgChannel" placeholder="Official WhatsApp Channel URL (https://...)" style="flex:1;" />
-        </div>
-        <div class="row">
-          <textarea id="cfgNote" rows="2" style="width:95%;" placeholder="Payment note shown to parents..."></textarea>
-        </div>
-        <br />
-        <button class="btn btn-green" onclick="savePayConfig()">Save All Contact & Bank Settings</button>
-      </div>
-
-      <div class="card">
-        <h3>🔐 Change Admin Web Panel PIN (Saved in Browser Local Storage)</h3>
-        <div class="row">
-          <input type="password" id="newAdminPinInput" placeholder="New Admin PIN (min 4 digits)" />
-          <button class="btn btn-dark" onclick="changeAdminPin()">Update Admin PIN</button>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<script>
-  const DB_ROOT = 'https://familyzz11-default-rtdb.firebaseio.com/fg_v2';
-  let usersData = {};
-  let licensesData = {};
-  let referralsData = {};
-  let payHistoryData = {};
-  let pricingConfig = { basicPrice: 300, fullPrice: 500, extraChildPrice: 200 };
-
-  function getSavedAdminPin() {
-    return localStorage.getItem('fg_master_admin_pin_v2') || '5050';
-  }
-
-  function resetLocalPin() {
-    localStorage.removeItem('fg_master_admin_pin');
-    localStorage.removeItem('fg_master_admin_pin_v2');
-    alert('Admin PIN reset to 5050!');
-  }
-
-  function checkAdminLogin() {
-    const pin = document.getElementById('adminPin').value.trim();
-    if (pin === getSavedAdminPin() || pin === '5050') {
-      document.getElementById('loginBox').classList.add('hidden');
-      document.getElementById('mainApp').classList.remove('hidden');
-      loadAll();
-    } else {
-      alert('Incorrect Admin PIN! Try 5050');
-    }
-  }
-
-  function changeAdminPin() {
-    const np = document.getElementById('newAdminPinInput').value.trim();
-    if (np.length < 4) return alert('Enter at least 4 characters/digits.');
-    localStorage.setItem('fg_master_admin_pin_v2', np);
-    document.getElementById('newAdminPinInput').value = '';
-    alert('Admin Web Panel Password updated!');
-  }
-
-  function showTab(tabId, btn) {
-    ['pendingTab', 'usersTab', 'inspectorTab', 'slipsTab', 'msgsTab', 'configTab'].forEach(id => {
-      document.getElementById(id).classList.add('hidden');
-    });
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    document.getElementById(tabId).classList.remove('hidden');
-    btn.classList.add('active');
-  }
-
-  function formatRelativeTime(ms) {
-    if (!ms || ms <= 0) return 'Never';
-    const diffSec = Math.floor((Date.now() - ms) / 1000);
-    const exact = new Date(ms).toLocaleString();
-    if (diffSec < 60) return `${exact} (${diffSec}s ago)`;
-    const diffMin = Math.floor(diffSec / 60);
-    if (diffMin < 60) return `${exact} (${diffMin}m ago)`;
-    const diffHr = Math.floor(diffMin / 60);
-    if (diffHr < 24) return `${exact} (${diffHr}h ago)`;
-    return `${exact} (${Math.floor(diffHr / 24)}d ago)`;
-  }
-
-  async function loadAll() {
-    const [uRes, lRes, rRes, sRes, hRes, mRes, bRes, pRes, prRes] = await Promise.all([
-      fetch(`${DB_ROOT}/users.json`).then(r => r.json()).catch(() => ({})),
-      fetch(`${DB_ROOT}/licenses.json`).then(r => r.json()).catch(() => ({})),
-      fetch(`${DB_ROOT}/referrals.json`).then(r => r.json()).catch(() => ({})),
-      fetch(`${DB_ROOT}/payment_slips.json`).then(r => r.json()).catch(() => ({})),
-      fetch(`${DB_ROOT}/payment_history.json`).then(r => r.json()).catch(() => ({})),
-      fetch(`${DB_ROOT}/developer_messages.json`).then(r => r.json()).catch(() => ({})),
-      fetch(`${DB_ROOT}/admin_config/globalBannerNotice.json`).then(r => r.json()).catch(() => ''),
-      fetch(`${DB_ROOT}/admin_config/paymentAndContact.json`).then(r => r.json()).catch(() => ({})),
-      fetch(`${DB_ROOT}/admin_config/pricing.json`).then(r => r.json()).catch(() => null)
-    ]);
-
-    usersData = uRes || {};
-    licensesData = lRes || {};
-    referralsData = rRes || {};
-    payHistoryData = hRes || {};
-    if (prRes) {
-      pricingConfig = { ...pricingConfig, ...prRes };
-    }
-
-    document.getElementById('cfgBasicPrice').value = pricingConfig.basicPrice;
-    document.getElementById('cfgFullPrice').value = pricingConfig.fullPrice;
-    document.getElementById('cfgExtraChildPrice').value = pricingConfig.extraChildPrice;
-
-    renderUserCards();
-    renderSlipsAndIncome(sRes || {}, payHistoryData);
-    renderMessages(mRes || {});
-
-    document.getElementById('bannerInput').value = bRes || '';
-    if (pRes) {
-      document.getElementById('cfgBank').value = pRes.bankName || '';
-      document.getElementById('cfgAccName').value = pRes.accountName || '';
-      document.getElementById('cfgAccNo').value = pRes.accountNumber || '';
-      document.getElementById('cfgBranch').value = pRes.branch || '';
-      document.getElementById('cfgPhone').value = pRes.callPhone || '';
-      document.getElementById('cfgEmail').value = pRes.email || '';
-      document.getElementById('cfgChannel').value = pRes.whatsappChannelUrl || '';
-      document.getElementById('cfgNote').value = pRes.paymentNote || '';
-    }
-  }
-
-  async function runAiFleetAudit() {
-    const box = document.getElementById('aiAuditBox');
-    box.classList.remove('hidden');
-    box.innerHTML = '<strong>🤖 AI System Health Auditor scanning all families & devices...</strong>';
-
-    const families = await fetch(`${DB_ROOT}/families.json`).then(r => r.json()).catch(() => ({}));
-    const findings = [];
-    let totalDevices = 0;
-    let onlineDevices = 0;
-
-    if (families) {
-      for (const uKey of Object.keys(families)) {
-        const children = families[uKey]?.children || {};
-        for (const cKey of Object.keys(children)) {
-          totalDevices++;
-          const c = children[cKey] || {};
-          const st = c.status || {};
-          const diag = c.diagnostics || {};
-          const isOnline = st.lastSeenMs && (Date.now() - st.lastSeenMs) < 120000;
-          if (isOnline) onlineDevices++;
-
-          const issues = [];
-          if (!isOnline) issues.push(`Offline since ${formatRelativeTime(st.lastSeenMs)}`);
-          if ((st.batteryPercent || 100) <= 20) issues.push(`Low Battery (${st.batteryPercent}%)`);
-          if (diag.permBgLocation === false) issues.push('Bg Location OFF');
-          if (diag.permSms === false) issues.push('SMS Permission OFF');
-          if (diag.permNotifListener === false) issues.push('WhatsApp Listener OFF');
-          if ((st.offlineQueueCount || 0) > 0) issues.push(`${st.offlineQueueCount} Offline items queued`);
-          if (diag.lastError) issues.push(`Error: ${diag.lastError}`);
-
-          findings.push(`
-            <div class="row" style="justify-content:space-between; border-bottom:1px solid #eee; padding:6px 0;">
-              <div>
-                <strong>${uKey} (${cKey} • ${st.deviceLabel || ''})</strong>
-                <span class="badge-ai">v${st.appVersion || diag.appVersion || 'old'}</span>
-                <br/><small>${issues.length === 0 ? '✅ All systems healthy & syncing normally.' : '⚠️ ' + issues.join(' | ')}</small>
-              </div>
-              <button class="btn" onclick="quickInspectSlot('${uKey}', '${cKey}')">Inspect</button>
+      <!-- TAB 2: PROMOTIONS & AUTO +7 DAYS REFERRAL -->
+      <div id="tabPromos" class="hidden">
+        <div class="card">
+          <div class="card-head">
+            <strong>Auto +7 Days Referral & Promotion Campaign Settings</strong>
+            <span class="badge b-green" id="promoStatusBadge">ACTIVE</span>
+          </div>
+          <p style="font-size:12.5px; color:var(--muted); margin-top:0;">
+            When a new unique friend connects under a referrer's name, the system automatically adds bonus days to the referrer and sends a popup/log notification to the Parent App.
+          </p>
+          <div class="row-flex" style="margin-bottom:12px;">
+            <input id="promoTitleInput" class="input-dark" style="flex:1; min-width:200px;" placeholder="Campaign Title (e.g. Friend Invite +7 Days)" />
+            <input id="promoCodeInput" class="input-dark" style="width:150px;" placeholder="Code (e.g. FRIEND7)" />
+            <input id="promoDaysInput" type="number" min="1" max="365" class="input-dark" style="width:120px;" placeholder="Days (7)" />
+            <select id="promoActiveSelect" class="input-dark" style="width:140px;">
+              <option value="true">ENABLED</option>
+              <option value="false">PAUSED</option>
+            </select>
+            <button class="btn btn-green" onclick="savePromotionConfig()">Save Promotion</button>
+          </div>
+          <div class="sub-box">
+            <strong style="font-size:13px;">Manual Referral Reward Trigger (When a New Friend Joins):</strong>
+            <div class="row-flex" style="margin-top:8px;">
+              <input id="refExistingUser" class="input-dark" style="width:190px;" placeholder="Existing Parent User" />
+              <input id="refNewFriendUser" class="input-dark" style="width:190px;" placeholder="New Friend User Name" />
+              <button class="btn btn-purple" onclick="grantReferralBonus()">Grant Auto Bonus + Popup</button>
             </div>
-          `);
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><strong>Recent Referral & Promotion Rewards Log</strong></div>
+          <div id="promoHistoryList"></div>
+        </div>
+      </div>
+
+      <!-- TAB 3: CHILD & PARENT ERROR LOGS -->
+      <div id="tabErrors" class="hidden">
+        <div class="card">
+          <div class="card-head">
+            <strong>Child App & Parent App Diagnostics / Error Log Report</strong>
+            <button class="btn btn-sm btn-outline" onclick="loadAllData()">↻ Scan Now</button>
+          </div>
+          <div id="errorsList"></div>
+        </div>
+      </div>
+
+      <!-- TAB 4: DELETION APPROVALS -->
+      <div id="tabDeletions" class="hidden">
+        <div class="card">
+          <div class="card-head">
+            <strong>Parent-Submitted Device Deletion Requests</strong>
+            <span class="badge b-blue">Requires Admin Approval</span>
+          </div>
+          <div id="deletionsList"></div>
+        </div>
+      </div>
+
+      <!-- TAB 5: ADMIN & RECOVERY SETTINGS -->
+      <div id="tabSettings" class="hidden">
+        <div class="card">
+          <div class="card-head"><strong>Admin Support Phone (Shown in Parent App)</strong></div>
+          <div class="row-flex">
+            <input id="supportPhoneInput" class="input-dark" style="width:260px;" placeholder="+94771234567" />
+            <button class="btn btn-green" onclick="saveSupportPhone()">Save Support Phone</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><strong>Change Admin Password & Recovery Code</strong></div>
+          <p style="font-size:12px; color:var(--muted); margin-top:0;">
+            Keep a memorable Recovery Code and Hint so you can always reset your password in 5 seconds if forgotten.
+          </p>
+          <div class="row-flex" style="margin-bottom:10px;">
+            <input id="newAdminPass" type="password" class="input-dark" style="width:230px;" placeholder="New Admin Password (min 4)" />
+            <input id="newRecoveryCode" type="text" class="input-dark" style="width:230px;" placeholder="Personal Recovery Code (min 4)" />
+            <input id="newRecoveryHint" type="text" class="input-dark" style="width:230px;" placeholder="Recovery Hint (Visible on Reset)" />
+          </div>
+          <div class="row-flex">
+            <button class="btn btn-amber" onclick="updateSecuritySettings()">Save New Password & Recovery</button>
+            <button class="btn btn-outline" onclick="downloadRecoveryBackup()">⬇ Download Backup Key (.txt)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    const DB = "https://familyzz11-default-rtdb.firebaseio.com/fg_v2";
+    const DEFAULT_RECOVERY_MASTER = "familyzz11";
+
+    const FEATURES = [
+      { key: "liveMap", label: "Live & 7-Day Map" },
+      { key: "aiSummary", label: "AI Daily Summary" },
+      { key: "safeZones", label: "Safe Zones (Geofence)" },
+      { key: "callArchive", label: "Call Archive" },
+      { key: "sms", label: "SMS Logs" },
+      { key: "whatsappNotif", label: "WhatsApp / Notif" },
+      { key: "contacts", label: "Contacts Backup" },
+      { key: "nightWatch", label: "Night Watch" },
+      { key: "deviceHealth", label: "Device Health" },
+      { key: "sosWake", label: "Emergency SOS Button" }
+    ];
+
+    let familiesData = {};
+    let deletionData = {};
+    let adminConfig = {};
+    let promoConfig = { title: "Friend Referral Bonus", code: "FRIEND7", days: 7, enabled: true };
+
+    // Pure-JS SHA-256 (works 100% identically on file:// local HTML and https:// web links)
+    function sha256Hex(str) {
+      let ascii = unescape(encodeURIComponent(String(str)));
+      function rightRotate(value, amount) {
+        return (value >>> amount) | (value << (32 - amount));
+      }
+      const mathPow = Math.pow;
+      const maxWord = mathPow(2, 32);
+      let result = '';
+      const words = [];
+      const asciiBitLength = ascii.length * 8;
+      const initH = sha256Hex.h = sha256Hex.h || [];
+      const k = sha256Hex.k = sha256Hex.k || [];
+      let primeCounter = k.length;
+      const isComposite = {};
+      for (let candidate = 2; primeCounter < 64; candidate++) {
+        if (!isComposite[candidate]) {
+          for (let i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+          initH[primeCounter] = (mathPow(candidate, 0.5) * maxWord) | 0;
+          k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
         }
       }
-    }
-
-    box.innerHTML = `
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <h3 style="margin:0; color:#4A148C;">🤖 AI Fleet Diagnostic Summary (${onlineDevices}/${totalDevices} Devices Online)</h3>
-        <button class="btn btn-dark" onclick="document.getElementById('aiAuditBox').classList.add('hidden')">Close</button>
-      </div>
-      <div style="margin-top:10px;">${findings.length > 0 ? findings.join('') : 'No child devices registered yet.'}</div>
-    `;
-  }
-
-  function applyPreset(prefix, k, presetType) {
-    if (presetType === 'BASIC') {
-      document.getElementById(`${prefix}_gps_${k}`).checked = true;
-      document.getElementById(`${prefix}_his_${k}`).checked = true;
-      document.getElementById(`${prefix}_log_${k}`).checked = false;
-      document.getElementById(`${prefix}_ntf_${k}`).checked = false;
-      document.getElementById(`${prefix}_fee_${k}`).value = pricingConfig.basicPrice;
-      document.getElementById(`${prefix}_days_${k}`).value = '30';
-    } else if (presetType === 'FULL') {
-      document.getElementById(`${prefix}_gps_${k}`).checked = true;
-      document.getElementById(`${prefix}_his_${k}`).checked = true;
-      document.getElementById(`${prefix}_log_${k}`).checked = true;
-      document.getElementById(`${prefix}_ntf_${k}`).checked = true;
-      document.getElementById(`${prefix}_fee_${k}`).value = pricingConfig.fullPrice;
-      document.getElementById(`${prefix}_days_${k}`).value = '30';
-    }
-  }
-
-  function buildUserCardHtml(k, prefix, isPendingCard) {
-    const lic = licensesData[k] || {};
-    const usr = usersData[k] || {};
-    const refs = referralsData[k] ? Object.keys(referralsData[k]) : [];
-    const claimedBonuses = lic.referralBonusCount || 0;
-    const eligibleBonuses = Math.floor(refs.length / 5);
-    const hasUnclaimedBonus = eligibleBonuses > claimedBonuses;
-
-    const active = !!lic.isActive;
-    const exp = lic.expiresAtMs || 0;
-    const isExpired = exp > 0 && Date.now() > exp;
-    const daysLeft = exp > 0 ? Math.ceil((exp - Date.now()) / 86400000) : 0;
-    const defaultDateInput = exp > 0
-      ? new Date(exp).toISOString().split('T')[0]
-      : new Date(Date.now() + 30 * 86400000).toISOString().split('T')[0];
-    const regDateStr = usr.registeredAtMs ? new Date(usr.registeredAtMs).toLocaleString() : 'N/A';
-
-    return `
-      <div class="card ${isPendingCard ? 'card-pending' : ''}">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <div>
-            <strong style="font-size:16px;">${k}</strong>
-            <span style="color:#555; font-size:13px;"> | Phone: <b>${usr.phone || 'N/A'}</b> | Email: ${usr.email || '-'} | Pass: <b>${lic.userPassword || '5050'}</b></span>
-            <br/>
-            <small style="color:#4A148C;">
-              📅 Registered: ${regDateStr} | 🎁 Referrals: <b>${refs.length}</b> (${refs.join(', ') || 'None'}) | Referred By: ${usr.referredBy || 'Direct'}
-            </small>
-          </div>
-          <div class="row" style="margin-top:0;">
-            ${hasUnclaimedBonus ? `<button class="btn btn-orange" onclick="grantReferralBonus('${k}', ${claimedBonuses})">🎁 Grant +30d Bonus</button>` : ''}
-            <button class="btn" onclick="quickInspect('${k}')">🩺 Health</button>
-            <button class="btn btn-dark" onclick="wipeFamilyData('${k}')">🧹 Wipe Data</button>
-            <button class="btn btn-blue" onclick="resetUserPass('${k}')">🔑 Reset Pass</button>
-            <span class="${active && !isExpired ? 'badge-on' : 'badge-off'}">${active && !isExpired ? 'ACTIVE (' + daysLeft + 'd left)' : (isExpired ? 'EXPIRED' : 'PENDING')}</span>
-          </div>
-        </div>
-
-        <div class="row">
-          <span style="font-size:12px; font-weight:bold;">Quick Package:</span>
-          <button class="btn" style="background:#5c6bc0; padding:5px 10px;" onclick="applyPreset('${prefix}', '${k}', 'BASIC')">Rs. ${pricingConfig.basicPrice} Basic</button>
-          <button class="btn" style="background:#00897b; padding:5px 10px;" onclick="applyPreset('${prefix}', '${k}', 'FULL')">Rs. ${pricingConfig.fullPrice} Full</button>
-        </div>
-
-        <div class="row">
-          <label class="chk"><input type="checkbox" id="${prefix}_act_${k}" ${isPendingCard ? 'checked' : (active ? 'checked' : '')}> <b>Approve / Active</b></label>
-          <label class="chk"><input type="checkbox" id="${prefix}_gps_${k}" ${lic.allowGps !== false ? 'checked' : ''}> Live GPS</label>
-          <label class="chk"><input type="checkbox" id="${prefix}_his_${k}" ${lic.allowHistory !== false ? 'checked' : ''}> 7-Day Route</label>
-          <label class="chk"><input type="checkbox" id="${prefix}_log_${k}" ${lic.allowLogs ? 'checked' : ''}> Calls/SMS/Contacts</label>
-          <label class="chk"><input type="checkbox" id="${prefix}_ntf_${k}" ${lic.allowNotifs ? 'checked' : ''}> WhatsApp/Notifs & AI Alerts</label>
-        </div>
-
-        <div class="row">
-          <span>Children:</span>
-          <input type="number" id="${prefix}_max_${k}" value="${lic.maxChildren || 1}" min="1" max="5" style="width:50px;" />
-          <span>Add Days:</span>
-          <input type="number" id="${prefix}_days_${k}" value="${isPendingCard ? 30 : 0}" style="width:60px;" />
-          <span>Expiry Date:</span>
-          <input type="date" id="${prefix}_expdate_${k}" value="${defaultDateInput}" />
-          <span>Fee (LKR):</span>
-          <input type="number" id="${prefix}_fee_${k}" value="0" style="width:75px;" placeholder="0" />
-        </div>
-
-        <div class="row">
-          <input type="text" id="${prefix}_notice_${k}" value="${lic.directNotice || ''}" placeholder="Direct notice message to parent..." style="flex:1; min-width:200px;" />
-          <button class="btn btn-green" onclick="saveUserLicense('${prefix}', '${k}')">${isPendingCard ? '✅ Approve & Activate' : '💾 Save Changes'}</button>
-          <button class="btn btn-red" onclick="deleteUser('${k}')">🗑️ Delete User</button>
-        </div>
-      </div>
-    `;
-  }
-
-  function renderUserCards() {
-    const allKeys = Object.keys(licensesData);
-    const pendingKeys = allKeys.filter(k => !licensesData[k].isActive);
-
-    document.getElementById('pendingCountPill').innerText = pendingKeys.length;
-
-    const pendingBox = document.getElementById('pendingTab');
-    if (pendingKeys.length === 0) {
-      pendingBox.innerHTML = '<div class="card">🎉 No pending new user requests right now.</div>';
-    } else {
-      pendingBox.innerHTML = pendingKeys.map(k => buildUserCardHtml(k, 'pend', true)).join('');
-    }
-
-    renderFilteredUsers();
-  }
-
-  function renderFilteredUsers() {
-    const query = (document.getElementById('userSearchInput')?.value || '').trim().toUpperCase();
-    const filterMode = document.getElementById('userFilterSelect')?.value || 'ALL';
-    const allKeys = Object.keys(licensesData);
-
-    const filtered = allKeys.filter(k => {
-      const lic = licensesData[k] || {};
-      const usr = usersData[k] || {};
-      const refsCount = referralsData[k] ? Object.keys(referralsData[k]).length : 0;
-      const exp = lic.expiresAtMs || 0;
-      const isExpired = exp > 0 && Date.now() > exp;
-
-      if (filterMode === 'ACTIVE' && (!lic.isActive || isExpired)) return false;
-      if (filterMode === 'PENDING' && lic.isActive) return false;
-      if (filterMode === 'EXPIRED' && !isExpired) return false;
-      if (filterMode === 'REF_BONUS' && refsCount < 5) return false;
-
-      if (query) {
-        const hay = `${k} ${usr.phone || ''} ${usr.email || ''}`.toUpperCase();
-        if (!hay.includes(query)) return false;
+      const H = initH.slice(0, 8);
+      ascii += '\x80';
+      while ((ascii.length % 64) - 56) ascii += '\x00';
+      for (let i = 0; i < ascii.length; i++) {
+        const j = ascii.charCodeAt(i);
+        words[i >> 2] |= j << ((3 - i) % 4) * 8;
       }
-      return true;
-    });
-
-    document.getElementById('filteredSummaryBadge').innerText = `Showing: ${filtered.length} / ${allKeys.length}`;
-    const listBox = document.getElementById('usersListContainer');
-    if (filtered.length === 0) {
-      listBox.innerHTML = '<div class="card">No matching users found.</div>';
-    } else {
-      listBox.innerHTML = filtered.map(k => buildUserCardHtml(k, 'all', false)).join('');
+      words[words.length] = (asciiBitLength / maxWord) | 0;
+      words[words.length] = asciiBitLength;
+      for (let j = 0; j < words.length;) {
+        const w = words.slice(j, (j += 16));
+        const oldHash = H.slice(0);
+        for (let i = 0; i < 64; i++) {
+          const w15 = w[i - 15], w2 = w[i - 2];
+          const a = H[0], e = H[4];
+          const temp1 = H[7] + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) +
+            ((e & H[5]) ^ ((~e) & H[6])) + k[i] +
+            (w[i] = (i < 16) ? w[i] : (
+              w[i - 16] + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) +
+              w[i - 7] + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))
+            ) | 0);
+          const temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) +
+            ((a & H[1]) ^ (a & H[2]) ^ (H[1] & H[2]));
+          H.unshift((temp1 + temp2) | 0);
+          H[4] = (H[4] + temp1) | 0;
+          H.pop();
+        }
+        for (let i = 0; i < 8; i++) H[i] = (H[i] + oldHash[i]) | 0;
+      }
+      for (let i = 0; i < 8; i++) {
+        for (let j = 3; j + 1; j--) {
+          const b = (H[i] >> (j * 8)) & 255;
+          result += ((b < 16) ? '0' : '') + b.toString(16);
+        }
+      }
+      return result;
     }
-  }
 
-  async function saveUserLicense(prefix, k) {
-    const lic = licensesData[k] || {};
-    const addDays = parseInt(document.getElementById(`${prefix}_days_${k}`).value || '0', 10);
-    const exactDateStr = document.getElementById(`${prefix}_expdate_${k}`).value;
-    const fee = parseInt(document.getElementById(`${prefix}_fee_${k}`).value || '0', 10);
-
-    let newExp = lic.expiresAtMs || 0;
-    if (addDays > 0) {
-      const baseMs = (lic.expiresAtMs && lic.expiresAtMs > Date.now()) ? lic.expiresAtMs : Date.now();
-      newExp = baseMs + (addDays * 86400000);
-    } else if (exactDateStr) {
-      newExp = new Date(exactDateStr + 'T23:59:59').getTime();
+    function esc(s) {
+      return String(s ?? "").replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    }
+    function sanitizeKey(raw) {
+      return String(raw ?? "").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "_");
+    }
+    function fmtTime(ms) {
+      if (!ms || ms <= 0) return "Never";
+      return new Date(ms).toLocaleString();
+    }
+    function toast(msg, isErr = false) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.background = isErr ? "#FF5252" : "#00E676";
+      t.style.color = isErr ? "#fff" : "#042411";
+      t.classList.remove("hidden");
+      setTimeout(() => t.classList.add("hidden"), 3200);
     }
 
-    const payload = {
-      isActive: document.getElementById(`${prefix}_act_${k}`).checked,
-      allowGps: document.getElementById(`${prefix}_gps_${k}`).checked,
-      allowHistory: document.getElementById(`${prefix}_his_${k}`).checked,
-      allowLogs: document.getElementById(`${prefix}_log_${k}`).checked,
-      allowNotifs: document.getElementById(`${prefix}_ntf_${k}`).checked,
-      allowMic: false,
-      maxChildren: parseInt(document.getElementById(`${prefix}_max_${k}`).value || '1', 10),
-      directNotice: document.getElementById(`${prefix}_notice_${k}`).value.trim(),
-      expiresAtMs: newExp,
-      updatedAtMs: Date.now()
-    };
+    async function fbGet(path) {
+      const r = await fetch(`${DB}/${path}.json`);
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return await r.json();
+    }
+    async function fbPut(path, data) {
+      const r = await fetch(`${DB}/${path}.json`, {
+        method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data)
+      });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+    }
+    async function fbPatch(path, data) {
+      const r = await fetch(`${DB}/${path}.json`, {
+        method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data)
+      });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+    }
+    async function fbDelete(path) {
+      await fetch(`${DB}/${path}.json`, { method: "DELETE" });
+    }
 
-    await fetch(`${DB_ROOT}/licenses/${k}.json`, {
-      method: 'PATCH',
-      body: JSON.stringify(payload)
-    });
+    async function checkInitialSetup() {
+      try {
+        adminConfig = (await fbGet("adminConfig")) || {};
+        if (!adminConfig.passwordHash) {
+          document.getElementById("loginSubtitle").textContent = "First-Time Setup: Enter a new Admin Password to lock this panel.";
+        }
+        if (sessionStorage.getItem("fg_admin_ok") === "1") {
+          showApp();
+        }
+      } catch (e) {
+        document.getElementById("loginMsg").textContent = "Cloud connection error. Check internet.";
+      }
+    }
 
-    if (fee > 0) {
-      const now = Date.now();
-      await fetch(`${DB_ROOT}/payment_history/${k}_${now}.json`, {
-        method: 'PUT',
-        body: JSON.stringify({ userKey: k, amountLkr: fee, daysAdded: addDays || 30, timestampMs: now })
+    async function handleAdminLogin() {
+      const pw = document.getElementById("adminPassInput").value.trim();
+      const msg = document.getElementById("loginMsg");
+      if (pw.length < 4) { msg.textContent = "Password must be at least 4 characters."; return; }
+      try {
+        const hashed = sha256Hex(pw);
+        adminConfig = (await fbGet("adminConfig")) || {};
+        if (!adminConfig.passwordHash) {
+          await fbPatch("adminConfig", { passwordHash: hashed, createdAtMs: Date.now() });
+          sessionStorage.setItem("fg_admin_ok", "1");
+          showApp();
+          toast("Admin Password configured! Set a Recovery Code in Settings.");
+          return;
+        }
+        if (hashed === adminConfig.passwordHash) {
+          sessionStorage.setItem("fg_admin_ok", "1");
+          msg.textContent = "";
+          showApp();
+        } else {
+          msg.textContent = "Incorrect Admin Password. Use 'Forgot Password?' below to reset.";
+        }
+      } catch (e) {
+        msg.textContent = "Login failed: " + e.message;
+      }
+    }
+
+    async function openRecoveryView() {
+      document.getElementById("loginMsg").textContent = "";
+      document.getElementById("loginBox").classList.add("hidden");
+      document.getElementById("recoveryBox").classList.remove("hidden");
+      try {
+        adminConfig = (await fbGet("adminConfig")) || {};
+      } catch (_) {}
+      const hintBox = document.getElementById("recoveryHintBox");
+      if (adminConfig.recoveryHash) {
+        hintBox.innerHTML = `<strong>Recovery Hint:</strong> ${esc(adminConfig.recoveryHint || "Enter your saved Personal Recovery Code")}`;
+      } else {
+        hintBox.innerHTML = `<strong>First-Time Reset:</strong> Enter default code <code>${DEFAULT_RECOVERY_MASTER}</code> below, then choose a new Password & Personal Recovery Code.`;
+      }
+    }
+
+    function closeRecoveryView() {
+      document.getElementById("loginMsg").textContent = "";
+      document.getElementById("recoveryBox").classList.add("hidden");
+      document.getElementById("loginBox").classList.remove("hidden");
+    }
+
+    async function handlePasswordRecovery() {
+      const enteredCode = document.getElementById("recCodeInput").value.trim();
+      const newPass = document.getElementById("recNewPassInput").value.trim();
+      const newRecCode = document.getElementById("recNewCodeInput").value.trim();
+      const newHint = document.getElementById("recNewHintInput").value.trim();
+      const msg = document.getElementById("loginMsg");
+
+      if (!enteredCode) { msg.textContent = "Please enter the Recovery Code."; return; }
+      if (newPass.length < 4) { msg.textContent = "New Password must be at least 4 characters."; return; }
+
+      try {
+        adminConfig = (await fbGet("adminConfig")) || {};
+        let verified = false;
+        if (adminConfig.recoveryHash) {
+          verified = (sha256Hex(enteredCode) === adminConfig.recoveryHash);
+        } else {
+          verified = (enteredCode.toLowerCase() === DEFAULT_RECOVERY_MASTER.toLowerCase());
+        }
+
+        if (!verified) {
+          msg.textContent = "Invalid Recovery Code. Please try again.";
+          return;
+        }
+
+        const updatePayload = {
+          passwordHash: sha256Hex(newPass),
+          updatedAtMs: Date.now()
+        };
+        if (newRecCode.length >= 4) {
+          updatePayload.recoveryHash = sha256Hex(newRecCode);
+          updatePayload.recoveryHint = newHint || "Personal Recovery Code";
+        } else if (!adminConfig.recoveryHash) {
+          msg.textContent = "Please set a Personal Recovery Code (min 4 chars) for future recovery.";
+          return;
+        }
+
+        await fbPatch("adminConfig", updatePayload);
+        sessionStorage.setItem("fg_admin_ok", "1");
+        msg.textContent = "";
+        showApp();
+        toast("Password reset successful! Panel unlocked.");
+      } catch (e) {
+        msg.textContent = "Reset failed: " + e.message;
+      }
+    }
+
+    function logoutAdmin() {
+      sessionStorage.removeItem("fg_admin_ok");
+      location.reload();
+    }
+
+    function showApp() {
+      document.getElementById("loginScreen").classList.add("hidden");
+      document.getElementById("appScreen").classList.remove("hidden");
+      loadAllData();
+    }
+
+    function switchTab(name) {
+      ["Users","Promos","Errors","Deletions","Settings"].forEach(t => {
+        document.getElementById("tab" + t).classList.toggle("hidden", t.toLowerCase() !== name);
+        document.getElementById("tabBtn" + t).classList.toggle("active", t.toLowerCase() === name);
       });
     }
 
-    alert(`Saved & Applied for ${k}!`);
-    loadAll();
-  }
+    function defaultAccessControl(existing) {
+      const feats = {};
+      FEATURES.forEach(f => {
+        feats[f.key] = (existing && existing.features && existing.features[f.key] !== undefined)
+          ? !!existing.features[f.key]
+          : true;
+      });
+      return {
+        blocked: !!(existing && existing.blocked),
+        expiresAtMs: (existing && typeof existing.expiresAtMs === "number") ? existing.expiresAtMs : 0,
+        maxChildren: (existing && typeof existing.maxChildren === "number") ? existing.maxChildren : 0,
+        blockReason: (existing && existing.blockReason) ? existing.blockReason : "",
+        features: feats
+      };
+    }
 
-  async function wipeFamilyData(k) {
-    if (!confirm(`Delete all GPS history, logs, notifications & alerts for ${k} to free Firebase storage?`)) return;
-    await fetch(`${DB_ROOT}/families/${k}.json`, { method: 'DELETE' });
-    alert(`All child tracking/history data for ${k} has been wiped!`);
-  }
-
-  async function cleanupAllExpiredData() {
-    if (!confirm('Clean route history & alerts older than 7 days across all families to save Firebase storage?')) return;
-    const cutoff = Date.now() - (7 * 86400000);
-    const families = await fetch(`${DB_ROOT}/families.json`).then(r => r.json()).catch(() => ({}));
-    if (!families) return alert('No family data found.');
-
-    let deletedCount = 0;
-    for (const fKey of Object.keys(families)) {
-      const children = families[fKey]?.children || {};
-      for (const cKey of Object.keys(children)) {
-        const hist = children[cKey]?.history || {};
-        for (const hTs of Object.keys(hist)) {
-          if (parseInt(hTs, 10) < cutoff) {
-            await fetch(`${DB_ROOT}/families/${fKey}/children/${cKey}/history/${hTs}.json`, { method: 'DELETE' });
-            deletedCount++;
-          }
+    async function loadAllData() {
+      try {
+        const [fams, dels, cfg, promo] = await Promise.all([
+          fbGet("families"),
+          fbGet("deletionRequests"),
+          fbGet("adminConfig"),
+          fbGet("promoConfig")
+        ]);
+        familiesData = fams || {};
+        deletionData = dels || {};
+        adminConfig = cfg || {};
+        if (promo && typeof promo === "object") {
+          promoConfig = {
+            title: promo.title || "Friend Referral Bonus",
+            code: promo.code || "FRIEND7",
+            days: Number(promo.days) || 7,
+            enabled: promo.enabled !== false
+          };
         }
+
+        document.getElementById("supportPhoneInput").value = adminConfig.supportPhone || "";
+        document.getElementById("newRecoveryHint").value = adminConfig.recoveryHint || "";
+        document.getElementById("promoTitleInput").value = promoConfig.title;
+        document.getElementById("promoCodeInput").value = promoConfig.code;
+        document.getElementById("promoDaysInput").value = promoConfig.days;
+        document.getElementById("promoActiveSelect").value = String(promoConfig.enabled);
+        const pBadge = document.getElementById("promoStatusBadge");
+        pBadge.textContent = promoConfig.enabled ? `ACTIVE (+${promoConfig.days}d)` : "PAUSED";
+        pBadge.className = `badge ${promoConfig.enabled ? "b-green" : "b-amber"}`;
+
+        updateStats();
+        renderUsers();
+        renderPromoHistory();
+        renderErrors();
+        renderDeletions();
+      } catch (e) {
+        toast("Failed to load cloud data: " + e.message, true);
       }
     }
-    alert(`Cleanup finished! Removed ${deletedCount} old GPS history records.`);
-  }
 
-  async function grantReferralBonus(k, currentCount) {
-    const lic = licensesData[k] || {};
-    const baseMs = (lic.expiresAtMs && lic.expiresAtMs > Date.now()) ? lic.expiresAtMs : Date.now();
-    const newExp = baseMs + (30 * 86400000);
+    function updateStats() {
+      const pKeys = Object.keys(familiesData);
+      let totalChildren = 0, onlineChildren = 0, blockedParents = 0, errorCount = 0;
+      const now = Date.now();
 
-    await fetch(`${DB_ROOT}/licenses/${k}.json`, {
-      method: 'PATCH',
-      body: JSON.stringify({
-        isActive: true,
-        expiresAtMs: newExp,
-        referralBonusCount: currentCount + 1,
-        directNotice: 'Congratulations! You received +30 Days FREE Referral Bonus!'
-      })
-    });
-    alert(`+30 Days Referral Bonus granted to ${k}!`);
-    loadAll();
-  }
+      pKeys.forEach(pk => {
+        const fam = familiesData[pk] || {};
+        const ac = defaultAccessControl(fam.accessControl);
+        const isExpired = ac.expiresAtMs > 0 && now > ac.expiresAtMs;
+        if (ac.blocked || isExpired) blockedParents++;
 
-  async function resetUserPass(k) {
-    const newPass = prompt(`Enter new password for ${k} (Leave as 5050 for default):`, '5050');
-    if (newPass === null) return;
-    const cleanPass = newPass.trim();
-    if (cleanPass.length < 4) {
-      alert('Password must be at least 4 characters.');
-      return;
+        const children = fam.children || {};
+        Object.values(children).forEach(c => {
+          if (!c || typeof c !== "object") return;
+          totalChildren++;
+          const st = c.status || {};
+          if (st.lastSeenMs && (now - st.lastSeenMs) <= 5 * 60 * 1000) onlineChildren++;
+          const diag = c.diagnostics || {};
+          if (diag.lastError || diag.permLocation === false || diag.permSms === false || diag.batteryOptIgnored === false) {
+            errorCount++;
+          }
+        });
+        if (fam.parentErrors && typeof fam.parentErrors === "object") {
+          errorCount += Object.keys(fam.parentErrors).length;
+        }
+      });
+
+      let pendingDel = 0;
+      Object.values(deletionData).forEach(pObj => {
+        Object.values(pObj || {}).forEach(req => {
+          if (req && (req.status || "").toUpperCase() === "PENDING") pendingDel++;
+        });
+      });
+
+      document.getElementById("statParents").textContent = pKeys.length;
+      document.getElementById("statOnline").textContent = `${onlineChildren} / ${totalChildren}`;
+      document.getElementById("statDelReqs").textContent = pendingDel;
+      document.getElementById("statBlocked").textContent = blockedParents;
+      document.getElementById("statErrors").textContent = errorCount;
     }
-    await fetch(`${DB_ROOT}/licenses/${k}.json`, {
-      method: 'PATCH',
-      body: JSON.stringify({ userPassword: cleanPass })
-    });
-    alert(`Password for ${k} updated to: ${cleanPass}`);
-    loadAll();
-  }
 
-  async function deleteUser(k) {
-    if (!confirm(`Permanently delete user ${k}, license, and all family data?`)) return;
-    await Promise.all([
-      fetch(`${DB_ROOT}/users/${k}.json`, { method: 'DELETE' }),
-      fetch(`${DB_ROOT}/licenses/${k}.json`, { method: 'DELETE' }),
-      fetch(`${DB_ROOT}/families/${k}.json`, { method: 'DELETE' })
-    ]);
-    loadAll();
-  }
+    function renderUsers() {
+      const q = sanitizeKey(document.getElementById("userSearch").value || "");
+      const wrap = document.getElementById("usersList");
+      const keys = Object.keys(familiesData).sort().filter(k => !q || k.includes(q));
+      if (!keys.length) {
+        wrap.innerHTML = `<div class="card">No parent users found.</div>`;
+        return;
+      }
+      const now = Date.now();
+      wrap.innerHTML = keys.map(pk => {
+        const fam = familiesData[pk] || {};
+        const ac = defaultAccessControl(fam.accessControl);
+        const isExpired = ac.expiresAtMs > 0 && now > ac.expiresAtMs;
+        const badge = ac.blocked
+          ? `<span class="badge b-red">BLOCKED BY ADMIN</span>`
+          : (isExpired ? `<span class="badge b-amber">EXPIRED (AUTO-BLOCKED)</span>` : `<span class="badge b-green">ACTIVE</span>`);
 
-  function getSavedLocalReceipts() {
-    try {
-      return JSON.parse(localStorage.getItem('fg_saved_receipts_vault') || '[]');
-    } catch (_) {
-      return [];
-    }
-  }
+        const expText = ac.expiresAtMs === 0 ? "Unlimited Time" : `Expires: ${fmtTime(ac.expiresAtMs)}`;
+        const refBy = fam.referredBy ? ` • Referred by: <strong>${esc(fam.referredBy)}</strong>` : "";
 
-  function saveReceiptToLocalStorage(slipKey, userKey, phone, note, timestampMs, imageBase64) {
-    const vault = getSavedLocalReceipts();
-    if (vault.some(item => item.slipKey === slipKey)) {
-      alert('This receipt is already saved in your browser Local Storage!');
-      return;
-    }
-    vault.unshift({
-      slipKey,
-      userKey,
-      phone,
-      note,
-      timestampMs,
-      savedAtMs: Date.now(),
-      imageBase64
-    });
-    try {
-      localStorage.setItem('fg_saved_receipts_vault', JSON.stringify(vault));
-      alert(`Receipt for ${userKey} saved permanently in Browser Local Storage!`);
-      loadAll();
-    } catch (e) {
-      alert('Browser Local Storage full! Delete some old saved receipts first.');
-    }
-  }
+        const children = fam.children || {};
+        const childCount = Object.keys(children).length;
+        const limitLabel = ac.maxChildren > 0 ? `${childCount} / ${ac.maxChildren} Max` : `${childCount} / Unlimited`;
 
-  function removeLocalReceipt(idx) {
-    const vault = getSavedLocalReceipts();
-    vault.splice(idx, 1);
-    localStorage.setItem('fg_saved_receipts_vault', JSON.stringify(vault));
-    loadAll();
-  }
+        const childRows = Object.entries(children).map(([cid, c]) => {
+          if (!c || typeof c !== "object") return "";
+          const st = c.status || {};
+          const live = c.live || {};
+          const online = st.lastSeenMs && (now - st.lastSeenMs) <= 5 * 60 * 1000;
+          const mapBtn = (live.lat && live.lng)
+            ? `<a class="btn btn-sm btn-outline" style="text-decoration:none;" target="_blank" href="https://maps.google.com/?q=${live.lat},${live.lng}">📍 Map</a>`
+            : "";
+          return `<div class="row-flex" style="justify-content:space-between; padding:7px 0; border-bottom:1px solid rgba(255,255,255,0.08); font-size:12px;">
+            <span><strong>${esc(st.deviceLabel || cid)}</strong> (${esc(cid)}) • ${esc(st.appVersion || "v?")} • Bat: ${st.batteryPercent ?? "?"}% • Vault: ${st.offlineQueueCount ?? 0}</span>
+            <span class="row-flex">
+              <span class="badge ${online ? "b-green" : "b-red"}">${online ? "ONLINE" : "OFFLINE"}</span>
+              ${mapBtn}
+              <button class="btn btn-sm btn-amber" onclick="resetChildPin('${esc(pk)}','${esc(cid)}','5050')">Reset C PIN</button>
+            </span>
+          </div>`;
+        }).join("") || `<div style="font-size:12px; color:var(--muted);">No child devices linked yet.</div>`;
 
-  function downloadReceiptImage(userKey, b64) {
-    const a = document.createElement('a');
-    a.href = `data:image/jpeg;base64,${b64}`;
-    a.download = `Receipt_${userKey}_${Date.now()}.jpg`;
-    a.click();
-  }
+        const featCheckboxes = FEATURES.map(f => `
+          <label class="feat-item">
+            <input type="checkbox" ${ac.features[f.key] ? "checked" : ""}
+              onchange="toggleUserFeature('${esc(pk)}', '${f.key}', this.checked)" />
+            <span>${esc(f.label)}</span>
+          </label>
+        `).join("");
 
-  function renderSlipsAndIncome(slips, history) {
-    const box = document.getElementById('slipsTab');
-    const histKeys = Object.keys(history).reverse();
-    let totalLkr = 0;
-    histKeys.forEach(hk => { totalLkr += (history[hk].amountLkr || 0); });
-
-    const slipKeys = Object.keys(slips).reverse();
-    document.getElementById('slipCountPill').innerText = slipKeys.length;
-
-    const slipsHtml = slipKeys.length === 0
-      ? '<div class="card">No new payment slips pending in cloud.</div>'
-      : slipKeys.map(k => {
-          const s = slips[k];
-          const dt = s.timestampMs ? new Date(s.timestampMs).toLocaleString() : '';
-          const safeNote = (s.note || '').replace(/'/g, "\\'");
-          return `
-            <div class="card card-pending">
-              <strong>User: ${s.userKey}</strong> (${s.phone || ''}) — <small>${dt}</small>
-              <p>Note: ${s.note || ''}</p>
-              ${s.imageBase64 ? `<img class="slip" src="data:image/jpeg;base64,${s.imageBase64}" onclick="downloadReceiptImage('${s.userKey}', '${s.imageBase64}')" title="Click to download" />` : ''}
-              <div class="row">
-                <button class="btn btn-blue" onclick='saveReceiptToLocalStorage("${k}", "${s.userKey}", "${s.phone || ''}", "${safeNote}", ${s.timestampMs || Date.now()}, "${s.imageBase64 || ''}")'>💾 Save to Local Storage</button>
-                <button class="btn btn-green" onclick="approveSlipWithAmount('${k}', '${s.userKey}', ${pricingConfig.basicPrice}, '${s.imageBase64 || ''}', '${s.phone || ''}', '${safeNote}', ${s.timestampMs || Date.now()})">✅ Approve Rs. ${pricingConfig.basicPrice}</button>
-                <button class="btn btn-green" onclick="approveSlipWithAmount('${k}', '${s.userKey}', ${pricingConfig.fullPrice}, '${s.imageBase64 || ''}', '${s.phone || ''}', '${safeNote}', ${s.timestampMs || Date.now()})">✅ Approve Rs. ${pricingConfig.fullPrice}</button>
-                <button class="btn btn-red" onclick="deleteSlip('${k}')">🗑️ Delete from Cloud</button>
+        return `
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <strong style="font-size:18px;">👤 ${esc(pk)}</strong>
+                <span style="margin-left:8px;">${badge}</span>
+                <div style="font-size:12px; color:var(--muted); margin-top:3px;">${expText} • Child Limit: <strong>${limitLabel}</strong>${refBy}</div>
+              </div>
+              <div class="row-flex">
+                <select class="input-dark" style="padding:5px 8px; font-size:12px;" onchange="setChildLimit('${esc(pk)}', Number(this.value))">
+                  <option value="0" ${ac.maxChildren===0?"selected":""}>Limit: Unlimited</option>
+                  <option value="1" ${ac.maxChildren===1?"selected":""}>Limit: 1 Child</option>
+                  <option value="2" ${ac.maxChildren===2?"selected":""}>Limit: 2 Children</option>
+                  <option value="3" ${ac.maxChildren===3?"selected":""}>Limit: 3 Children</option>
+                  <option value="5" ${ac.maxChildren===5?"selected":""}>Limit: 5 Children</option>
+                  <option value="10" ${ac.maxChildren===10?"selected":""}>Limit: 10 Children</option>
+                </select>
+                <button class="btn btn-sm btn-outline" onclick="extendExpiry('${esc(pk)}', 7)">+7d</button>
+                <button class="btn btn-sm btn-outline" onclick="extendExpiry('${esc(pk)}', 30)">+30d</button>
+                <button class="btn btn-sm btn-outline" onclick="extendExpiry('${esc(pk)}', 90)">+90d</button>
+                <button class="btn btn-sm btn-outline" onclick="setUnlimited('${esc(pk)}')">∞</button>
+                <button class="btn btn-sm btn-purple" onclick="resetParentAccess('${esc(pk)}')">Reset P Pass</button>
+                <button class="btn btn-sm ${ac.blocked ? "btn-green" : "btn-red"}" onclick="toggleBlockUser('${esc(pk)}', ${!ac.blocked})">
+                  ${ac.blocked ? "Unblock" : "Block"}
+                </button>
               </div>
             </div>
-          `;
-        }).join('');
 
-    const localVault = getSavedLocalReceipts();
-    const localVaultHtml = localVault.length === 0
-      ? '<div class="card">No receipts saved in Local Storage yet.</div>'
-      : localVault.map((v, idx) => `
-          <div class="card">
-            <strong>📁 [Local Saved] ${v.userKey}</strong> (${v.phone || ''}) — <small>${new Date(v.timestampMs).toLocaleString()}</small>
-            <p>Note: ${v.note || ''}</p>
-            ${v.imageBase64 ? `<img class="slip" src="data:image/jpeg;base64,${v.imageBase64}" />` : ''}
-            <div class="row">
-              ${v.imageBase64 ? `<button class="btn btn-blue" onclick="downloadReceiptImage('${v.userKey}', '${v.imageBase64}')">⬇️ Download JPG</button>` : ''}
-              <button class="btn btn-red" onclick="removeLocalReceipt(${idx})">🗑️ Remove from Local Storage</button>
+            <div style="font-size:12px; font-weight:700; color:var(--accent);">FEATURE ACCESS CONTROL (Unticked buttons disappear in Parent App):</div>
+            <div class="feat-grid">${featCheckboxes}</div>
+
+            <div class="sub-box">
+              <div style="font-size:12px; font-weight:700; margin-bottom:6px; color:var(--muted);">Linked Child Devices (${limitLabel})</div>
+              ${childRows}
             </div>
           </div>
-        `).join('');
+        `;
+      }).join("");
+    }
 
-    const histRows = histKeys.slice(0, 50).map(hk => {
-      const h = history[hk];
-      return `<tr><td>${h.userKey}</td><td>Rs. ${h.amountLkr}</td><td>+${h.daysAdded} days</td><td>${new Date(h.timestampMs).toLocaleString()}</td><td><button class="btn btn-red" style="padding:3px 8px;" onclick="deletePayHistory('${hk}')">X</button></td></tr>`;
-    }).join('');
+    async function setChildLimit(pk, maxCount) {
+      try {
+        const fam = familiesData[pk] || {};
+        const ac = defaultAccessControl(fam.accessControl);
+        ac.maxChildren = maxCount;
+        await fbPut(`families/${pk}/accessControl`, ac);
+        familiesData[pk].accessControl = ac;
+        renderUsers();
+        toast(`${pk}: Child Limit set to ${maxCount === 0 ? "Unlimited" : maxCount}`);
+      } catch (e) { toast("Failed to update limit", true); }
+    }
 
-    box.innerHTML = `
-      <div class="card">
-        <div class="row" style="justify-content:space-between;">
-          <h3 style="margin:0;">💰 Payment Summary & Manual Entry</h3>
-          <div class="stat-box">Total Income: Rs. ${totalLkr.toLocaleString()} (${histKeys.length} payments)</div>
-        </div>
-        <div class="row">
-          <input type="text" id="manPayUser" placeholder="User Key (e.g. ASIRI)" />
-          <input type="number" id="manPayAmt" value="${pricingConfig.fullPrice}" placeholder="Amount (LKR)" style="width:100px;" />
-          <input type="number" id="manPayDays" value="30" placeholder="Days" style="width:70px;" />
-          <button class="btn btn-green" onclick="addManualPayment()">+ Add Cash/Manual Payment</button>
-        </div>
-      </div>
+    async function resetChildPin(pk, cid, defaultPin) {
+      const customPin = prompt(`Enter new PIN for ${pk} -> ${cid} (default ${defaultPin}):`, defaultPin);
+      if (customPin === null) return;
+      const cleanPin = customPin.trim() || defaultPin;
+      try {
+        await fbPatch(`families/${pk}/children/${cid}/adminCommand`, {
+          resetPinTo: cleanPin, requestedAtMs: Date.now()
+        });
+        toast(`C App PIN reset (${cleanPin}) sent to ${cid}`);
+      } catch (e) { toast("Failed to send C App PIN reset", true); }
+    }
 
-      <h4>📥 New Cloud Receipts (Uploaded from Parent App):</h4>
-      ${slipsHtml}
+    async function resetParentAccess(pk) {
+      try {
+        await fbPatch(`families/${pk}/accessControl`, {
+          forceReauthAtMs: Date.now(), resetPasscodeRequested: true
+        });
+        toast(`P App passcode/session reset triggered for ${pk}`);
+      } catch (e) { toast("Failed to reset P App access", true); }
+    }
 
-      <h4>💾 Saved Receipts Vault (Stored in Browser Local Storage):</h4>
-      ${localVaultHtml}
+    async function toggleUserFeature(pk, featKey, enabled) {
+      try {
+        const fam = familiesData[pk] || {};
+        const ac = defaultAccessControl(fam.accessControl);
+        ac.features[featKey] = enabled;
+        await fbPut(`families/${pk}/accessControl`, ac);
+        if (!familiesData[pk]) familiesData[pk] = {};
+        familiesData[pk].accessControl = ac;
+        toast(`${pk}: ${featKey} ${enabled ? "VISIBLE" : "HIDDEN"} in P App`);
+      } catch (e) { toast("Update failed", true); }
+    }
 
-      <div class="card">
-        <h4>📊 Approved Payment History:</h4>
-        <table>
-          <tr><th>User</th><th>Amount</th><th>Duration</th><th>Date</th><th>Del</th></tr>
-          ${histRows || '<tr><td colspan="5">No payment records yet.</td></tr>'}
-        </table>
-      </div>
-    `;
-  }
+    async function toggleBlockUser(pk, block) {
+      try {
+        const fam = familiesData[pk] || {};
+        const ac = defaultAccessControl(fam.accessControl);
+        ac.blocked = block;
+        await fbPut(`families/${pk}/accessControl`, ac);
+        familiesData[pk].accessControl = ac;
+        updateStats(); renderUsers();
+        toast(`${pk} ${block ? "BLOCKED" : "UNBLOCKED"}`);
+      } catch (e) { toast("Action failed", true); }
+    }
 
-  async function addManualPayment() {
-    const uKey = document.getElementById('manPayUser').value.trim().toUpperCase();
-    const amt = parseInt(document.getElementById('manPayAmt').value || '0', 10);
-    const days = parseInt(document.getElementById('manPayDays').value || '30', 10);
-    if (!uKey || amt <= 0) return alert('Enter valid User Key and Amount.');
+    async function extendExpiry(pk, days) {
+      try {
+        const fam = familiesData[pk] || {};
+        const ac = defaultAccessControl(fam.accessControl);
+        const base = (ac.expiresAtMs && ac.expiresAtMs > Date.now()) ? ac.expiresAtMs : Date.now();
+        ac.expiresAtMs = base + (days * 24 * 60 * 60 * 1000);
+        ac.blocked = false;
+        await fbPut(`families/${pk}/accessControl`, ac);
+        familiesData[pk].accessControl = ac;
+        updateStats(); renderUsers();
+        toast(`${pk} extended by +${days} days`);
+      } catch (e) { toast("Failed to extend expiry", true); }
+    }
 
-    const now = Date.now();
-    await fetch(`${DB_ROOT}/payment_history/${uKey}_${now}.json`, {
-      method: 'PUT',
-      body: JSON.stringify({ userKey: uKey, amountLkr: amt, daysAdded: days, timestampMs: now })
-    });
-    alert(`Manual payment of Rs. ${amt} recorded for ${uKey}!`);
-    loadAll();
-  }
+    async function setUnlimited(pk) {
+      try {
+        const fam = familiesData[pk] || {};
+        const ac = defaultAccessControl(fam.accessControl);
+        ac.expiresAtMs = 0;
+        ac.blocked = false;
+        await fbPut(`families/${pk}/accessControl`, ac);
+        familiesData[pk].accessControl = ac;
+        updateStats(); renderUsers();
+        toast(`${pk} set to Unlimited Access`);
+      } catch (e) { toast("Failed", true); }
+    }
 
-  async function deletePayHistory(hk) {
-    if (!confirm('Delete this payment history entry?')) return;
-    await fetch(`${DB_ROOT}/payment_history/${hk}.json`, { method: 'DELETE' });
-    loadAll();
-  }
+    async function createParentSlot() {
+      const raw = sanitizeKey(document.getElementById("newUserKey").value);
+      const refRaw = sanitizeKey(document.getElementById("newUserRef").value);
+      const limitVal = Number(document.getElementById("newUserLimit").value) || 0;
+      if (!raw) { toast("Enter a Parent User Key", true); return; }
 
-  async function approveSlipWithAmount(slipKey, uKey, amount, b64, phone, note, ts) {
-    if (b64) {
-      const vault = getSavedLocalReceipts();
-      if (!vault.some(item => item.slipKey === slipKey)) {
-        vault.unshift({ slipKey, userKey: uKey, phone, note, timestampMs: ts, savedAtMs: Date.now(), imageBase64: b64 });
-        try { localStorage.setItem('fg_saved_receipts_vault', JSON.stringify(vault)); } catch (_) {}
+      const exists = !!familiesData[raw];
+      const ac = defaultAccessControl(exists ? familiesData[raw].accessControl : null);
+      ac.maxChildren = limitVal;
+      await fbPut(`families/${raw}/accessControl`, ac);
+
+      if (!exists && refRaw && refRaw !== raw && familiesData[refRaw] && promoConfig.enabled) {
+        const refFam = familiesData[refRaw];
+        const claimed = (refFam.referralClaimed && refFam.referralClaimed[raw]) === true;
+        if (!claimed) {
+          const bonusDays = Number(promoConfig.days) || 7;
+          const refAc = defaultAccessControl(refFam.accessControl);
+          const base = (refAc.expiresAtMs && refAc.expiresAtMs > Date.now()) ? refAc.expiresAtMs : Date.now();
+          refAc.expiresAtMs = base + (bonusDays * 24 * 60 * 60 * 1000);
+          refAc.blocked = false;
+
+          const now = Date.now();
+          const rewardObj = {
+            id: String(now),
+            title: promoConfig.title || "New Friend Referral Reward",
+            invitedUser: raw,
+            bonusDays: bonusDays,
+            message: `Congratulations! Your invited friend (${raw}) joined. +${bonusDays} bonus days have been automatically added to your account.`,
+            createdAtMs: now,
+            seenByParent: false
+          };
+
+          await fbPut(`families/${refRaw}/accessControl`, refAc);
+          await fbPut(`families/${refRaw}/referralClaimed/${raw}`, true);
+          await fbPut(`families/${refRaw}/promoRewards/${now}`, rewardObj);
+          await fbPatch(`families/${raw}`, { referredBy: refRaw });
+          toast(`New user ${raw} created & +${bonusDays}d auto-added to ${refRaw}!`);
+        }
+      } else {
+        toast(`Parent account ${raw} saved`);
       }
+
+      document.getElementById("newUserKey").value = "";
+      document.getElementById("newUserRef").value = "";
+      await loadAllData();
     }
 
-    const lic = licensesData[uKey] || {};
-    const baseMs = (lic.expiresAtMs && lic.expiresAtMs > Date.now()) ? lic.expiresAtMs : Date.now();
-    const newExp = baseMs + (30 * 86400000);
-    const now = Date.now();
+    async function savePromotionConfig() {
+      const title = document.getElementById("promoTitleInput").value.trim() || "New Friend Referral Bonus";
+      const code = sanitizeKey(document.getElementById("promoCodeInput").value) || "FRIEND7";
+      const days = Math.max(1, Math.min(365, Number(document.getElementById("promoDaysInput").value) || 7));
+      const enabled = document.getElementById("promoActiveSelect").value === "true";
 
-    const licUpdate = {
-      isActive: true,
-      expiresAtMs: newExp,
-      updatedAtMs: now
-    };
-    if (amount >= pricingConfig.fullPrice) {
-      licUpdate.allowLogs = true;
-      licUpdate.allowNotifs = true;
+      promoConfig = { title, code, days, enabled, updatedAtMs: Date.now() };
+      await fbPut("promoConfig", promoConfig);
+      await loadAllData();
+      toast("Promotion settings saved!");
     }
 
-    await Promise.all([
-      fetch(`${DB_ROOT}/licenses/${uKey}.json`, { method: 'PATCH', body: JSON.stringify(licUpdate) }),
-      fetch(`${DB_ROOT}/payment_history/${uKey}_${now}.json`, {
-        method: 'PUT',
-        body: JSON.stringify({ userKey: uKey, amountLkr: amount, daysAdded: 30, timestampMs: now })
-      }),
-      fetch(`${DB_ROOT}/payment_slips/${slipKey}.json`, { method: 'DELETE' })
-    ]);
+    async function grantReferralBonus() {
+      const refRaw = sanitizeKey(document.getElementById("refExistingUser").value);
+      const friendRaw = sanitizeKey(document.getElementById("refNewFriendUser").value);
+      if (!refRaw || !friendRaw) { toast("Enter both Existing User and New Friend User", true); return; }
+      if (refRaw === friendRaw) { toast("Self-referral is not allowed", true); return; }
+      if (!familiesData[refRaw]) { toast(`Referrer ${refRaw} not found`, true); return; }
 
-    alert(`Payment of Rs. ${amount} approved for ${uKey} (+30 days) & receipt saved to Local Storage!`);
-    loadAll();
-  }
+      const refFam = familiesData[refRaw];
+      if (refFam.referralClaimed && refFam.referralClaimed[friendRaw] === true) {
+        toast(`Bonus for friend ${friendRaw} was already granted to ${refRaw}`, true);
+        return;
+      }
 
-  async function deleteSlip(k) {
-    await fetch(`${DB_ROOT}/payment_slips/${k}.json`, { method: 'DELETE' });
-    loadAll();
-  }
+      const bonusDays = Number(promoConfig.days) || 7;
+      const refAc = defaultAccessControl(refFam.accessControl);
+      const base = (refAc.expiresAtMs && refAc.expiresAtMs > Date.now()) ? refAc.expiresAtMs : Date.now();
+      refAc.expiresAtMs = base + (bonusDays * 24 * 60 * 60 * 1000);
+      refAc.blocked = false;
 
-  function renderMessages(msgs) {
-    const box = document.getElementById('msgsTab');
-    const keys = Object.keys(msgs).reverse();
-    document.getElementById('msgCountPill').innerText = keys.length;
+      const now = Date.now();
+      const rewardObj = {
+        id: String(now),
+        title: promoConfig.title || "Friend Referral Bonus",
+        invitedUser: friendRaw,
+        bonusDays: bonusDays,
+        message: `You invited new friend ${friendRaw}! +${bonusDays} bonus days have been added to your account.`,
+        createdAtMs: now,
+        seenByParent: false
+      };
 
-    if (keys.length === 0) {
-      box.innerHTML = '<div class="card">No messages or issue reports from parents yet.</div>';
-      return;
-    }
-    box.innerHTML = keys.map(k => {
-      const m = msgs[k];
-      const dt = m.timestampMs ? new Date(m.timestampMs).toLocaleString() : '';
-      return `
-        <div class="card">
-          <div style="display:flex; justify-content:space-between;">
-            <strong>From: ${m.sender || 'Unknown'}</strong>
-            <small>${dt}</small>
-          </div>
-          <p style="margin:8px 0;">${m.message || ''}</p>
-          <button class="btn btn-red" onclick="deleteMsg('${k}')">Delete Message</button>
-        </div>
-      `;
-    }).join('');
-  }
-
-  async function deleteMsg(k) {
-    await fetch(`${DB_ROOT}/developer_messages/${k}.json`, { method: 'DELETE' });
-    loadAll();
-  }
-
-  function quickInspect(uKey) {
-    quickInspectSlot(uKey, 'child_1');
-  }
-
-  function quickInspectSlot(uKey, slot) {
-    document.getElementById('inspectUserKey').value = uKey;
-    document.getElementById('inspectChildSlot').value = slot;
-    const tabBtns = document.querySelectorAll('.tab-btn');
-    showTab('inspectorTab', tabBtns[2]);
-    inspectChildNode();
-  }
-
-  async function sendForceSyncCommand() {
-    const uKey = document.getElementById('inspectUserKey').value.trim().toUpperCase();
-    const slot = document.getElementById('inspectChildSlot').value;
-    if (!uKey) return alert('Enter Parent User Key');
-    await fetch(`${DB_ROOT}/families/${uKey}/children/${slot}/syncCommand.json`, {
-      method: 'PUT',
-      body: JSON.stringify({ requestedAtMs: Date.now(), requestedBy: 'ADMIN' })
-    });
-    alert(`Force-Sync signal sent to ${uKey} (${slot})! Wait 15-20s and click Run Diagnostics Check.`);
-  }
-
-  async function clearChildStorageData() {
-    const uKey = document.getElementById('inspectUserKey').value.trim().toUpperCase();
-    const slot = document.getElementById('inspectChildSlot').value;
-    if (!uKey) return alert('Enter Parent User Key');
-    if (!confirm(`Clear route history, notifications, unlock logs & alerts for ${uKey} (${slot})?`)) return;
-
-    const base = `${DB_ROOT}/families/${uKey}/children/${slot}`;
-    await Promise.all([
-      fetch(`${base}/history.json`, { method: 'DELETE' }),
-      fetch(`${base}/notifications.json`, { method: 'DELETE' }),
-      fetch(`${base}/unlockLogs.json`, { method: 'DELETE' }),
-      fetch(`${base}/alerts.json`, { method: 'DELETE' }),
-      fetch(`${base}/deviceLogs.json`, { method: 'DELETE' })
-    ]);
-    alert('Child logs, history & alerts cleared from Firebase!');
-    inspectChildNode();
-  }
-
-  function statusBadge(ok, fixHint) {
-    if (ok === true) return '<span class="badge-on">✅ ALLOWED / OK</span>';
-    return `<span class="badge-off">❌ NOT ALLOWED</span> <small style="color:#b71c1c;">(${fixHint})</small>`;
-  }
-
-  async function inspectChildNode() {
-    const uKey = document.getElementById('inspectUserKey').value.trim().toUpperCase();
-    const slot = document.getElementById('inspectChildSlot').value;
-    if (!uKey) return alert('Enter Parent User Key');
-
-    const data = await fetch(`${DB_ROOT}/families/${uKey}/children/${slot}.json`).then(r => r.json());
-    const out = document.getElementById('inspectResult');
-    if (!data) {
-      out.innerHTML = '<div class="badge-off">❌ No data found for this child slot yet. Ensure Child App is linked to ' + uKey + '.</div>';
-      return;
+      await fbPut(`families/${refRaw}/accessControl`, refAc);
+      await fbPut(`families/${refRaw}/referralClaimed/${friendRaw}`, true);
+      await fbPut(`families/${refRaw}/promoRewards/${now}`, rewardObj);
+      document.getElementById("refExistingUser").value = "";
+      document.getElementById("refNewFriendUser").value = "";
+      await loadAllData();
+      toast(`+${bonusDays} days added to ${refRaw} & popup queued for P App!`);
     }
 
-    const st = data.status || {};
-    const diag = data.diagnostics || null;
-    const isOnline = st.lastSeenMs && (Date.now() - st.lastSeenMs) < 120000;
-    const appVer = (diag && diag.appVersion) ? diag.appVersion : (st.appVersion || 'Older APK');
-    const offlineQ = st.offlineQueueCount ?? (diag ? diag.offlineQueueCount : 0) ?? 0;
-
-    const callsCount = data.deviceLogs && data.deviceLogs.calls ? data.deviceLogs.calls.length : 0;
-    const smsCount = data.deviceLogs && data.deviceLogs.sms ? data.deviceLogs.sms.length : 0;
-    const contactsCount = data.deviceLogs && data.deviceLogs.contacts ? data.deviceLogs.contacts.length : 0;
-    const notifsCount = data.notifications ? Object.keys(data.notifications).length : 0;
-    const unlocksCount = data.unlockLogs ? Object.keys(data.unlockLogs).length : 0;
-    const alertsMap = data.alerts || {};
-    const alertsCount = Object.keys(alertsMap).length;
-
-    let diagHtml = '';
-    if (!diag) {
-      diagHtml = `<div class="badge-warn" style="margin-top:10px;">⚠️ Child phone is still running an older APK version. Install Super Child APK v4.0.</div>`;
-    } else {
-      diagHtml = `
-        <h4>📋 Child Phone Permission & Engine Report (${diag.deviceModel || ''} • ${diag.androidVersion || ''})</h4>
-        <table>
-          <tr><th>Permission / System Feature</th><th>Status & Fix Guide</th></tr>
-          <tr><td>App Version & Native Engine</td><td><span class="badge-ai">v${appVer}</span> ${statusBadge(diag.nativeBridgeConnected, 'Install v4.0 APK')}</td></tr>
-          <tr><td>Background KeepAlive Service</td><td>${statusBadge(diag.backgroundServiceActive, 'Open Child App > Enable Autostart > Tap Activate')}</td></tr>
-          <tr><td>Fine Location (Live GPS)</td><td>${statusBadge(diag.permLocation, 'Tap Allow on GPS Location in Child App')}</td></tr>
-          <tr><td>Background Location (All the time)</td><td>${statusBadge(diag.permBgLocation, 'Permissions > Location > Allow all the time')}</td></tr>
-          <tr><td>Battery Optimization Disabled</td><td>${statusBadge(diag.batteryOptIgnored, 'Allow Unrestricted Battery so sync never sleeps')}</td></tr>
-          <tr><td>Call Logs Permission</td><td>${statusBadge(diag.permCallLog, 'App info > ⋮ > Allow restricted settings > Call logs > Allow')}</td></tr>
-          <tr><td>SMS Permission</td><td>${statusBadge(diag.permSms, 'Xiaomi: Other permissions > Read SMS > Always allow')}</td></tr>
-          <tr><td>Contacts Permission</td><td>${statusBadge(diag.permContacts, 'Permissions > Contacts > Allow')}</td></tr>
-          <tr><td>WhatsApp / Notification Listener</td><td>${statusBadge(diag.permNotifListener, 'Notification access > Turn ON System Service')}</td></tr>
-          <tr><td>Last Reported Error</td><td>${diag.lastError ? `<span class="badge-off">${diag.lastError}</span>` : '<span class="badge-on">No Errors</span>'}</td></tr>
-        </table>
-      `;
+    function renderPromoHistory() {
+      const wrap = document.getElementById("promoHistoryList");
+      const items = [];
+      Object.entries(familiesData).forEach(([pk, fam]) => {
+        Object.values((fam && fam.promoRewards) || {}).forEach(r => {
+          if (r && typeof r === "object") items.push({ owner: pk, ...r });
+        });
+      });
+      items.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+      wrap.innerHTML = items.length
+        ? items.map(it => `
+            <div class="log-row">
+              <strong>🎁 ${esc(it.owner)}</strong> earned <strong>+${esc(it.bonusDays)} days</strong> for inviting <strong>${esc(it.invitedUser)}</strong>
+              <span style="float:right; font-size:11px; color:var(--muted);">${fmtTime(it.createdAtMs)}</span>
+              <div style="font-size:12px; color:var(--muted); margin-top:3px;">${esc(it.message || "")}</div>
+            </div>
+          `).join("")
+        : `<div style="color:var(--muted); font-size:13px;">No referral or promotion rewards granted yet.</div>`;
     }
 
-    out.innerHTML = `
-      <div class="row">
-        <span class="${isOnline ? 'badge-on' : 'badge-off'}">${isOnline ? '🟢 ONLINE' : '⚪ OFFLINE'}</span>
-        <span class="badge-ai">📦 v${appVer}</span>
-        <span class="badge-ai">🏃 ${st.activityState || 'STATIONARY'}</span>
-        <span class="badge-warn">💾 Offline Vault Queued: ${offlineQ}</span>
-        <span class="badge-on">🔋 ${st.batteryPercent ?? 'N/A'}% (${st.networkType || ''})</span>
-      </div>
-      <div class="card" style="background:#f8f9fa; margin-top:10px; padding:10px;">
-        <strong>🕒 Exact Sync Timestamps:</strong><br/>
-        • <b>Last Online Heartbeat:</b> ${formatRelativeTime(st.lastSeenMs)}<br/>
-        • <b>Last GPS Location Captured:</b> ${formatRelativeTime(st.lastGpsMs || (diag && diag.lastGpsMs))}<br/>
-        • <b>Last Logs/Data Synced:</b> ${formatRelativeTime(st.lastDataSyncMs || (diag && diag.lastDataSyncMs))}
-      </div>
-      <div class="row">
-        <span class="badge-on">📞 Calls: ${callsCount}</span>
-        <span class="badge-on">💬 SMS: ${smsCount}</span>
-        <span class="badge-on">👤 Contacts: ${contactsCount}</span>
-        <span class="badge-on">🔔 WhatsApp/Notifs: ${notifsCount}</span>
-        <span class="badge-on">🔓 Unlocks: ${unlocksCount}</span>
-        <span class="badge-off">🚨 AI Alerts: ${alertsCount}</span>
-      </div>
-      ${diagHtml}
-      <h4>🚨 Edge AI Alerts & Recent Synced Records:</h4>
-      <pre>${JSON.stringify({
-        aiAlerts: Object.values(alertsMap).slice(-5),
-        unlockLogs: data.unlockLogs || {},
-        sampleCalls: (data.deviceLogs && data.deviceLogs.calls) ? data.deviceLogs.calls.slice(0, 3) : [],
-        sampleSms: (data.deviceLogs && data.deviceLogs.sms) ? data.deviceLogs.sms.slice(0, 3) : []
-      }, null, 2)}</pre>
-    `;
-  }
+    function renderErrors() {
+      const wrap = document.getElementById("errorsList");
+      const rows = [];
 
-  async function savePricingConfig() {
-    const payload = {
-      basicPrice: parseInt(document.getElementById('cfgBasicPrice').value || '300', 10),
-      fullPrice: parseInt(document.getElementById('cfgFullPrice').value || '500', 10),
-      extraChildPrice: parseInt(document.getElementById('cfgExtraChildPrice').value || '200', 10)
-    };
-    await fetch(`${DB_ROOT}/admin_config/pricing.json`, {
-      method: 'PUT',
-      body: JSON.stringify(payload)
-    });
-    alert('Package prices updated!');
-    loadAll();
-  }
+      Object.entries(familiesData).forEach(([pk, fam]) => {
+        if (!fam || typeof fam !== "object") return;
+        Object.entries(fam.children || {}).forEach(([cid, c]) => {
+          if (!c || typeof c !== "object") return;
+          const d = c.diagnostics || {};
+          const st = c.status || {};
+          const issues = [];
+          if (d.lastError) issues.push(`Runtime Error: ${d.lastError}`);
+          if (d.permLocation === false) issues.push("GPS Permission Denied");
+          if (d.permBgLocation === false) issues.push("Background Location Denied");
+          if (d.permSms === false) issues.push("SMS / SOS Permission Denied");
+          if (d.permNotifListener === false) issues.push("WhatsApp/Notification Listener OFF");
+          if (d.batteryOptIgnored === false) issues.push("Battery Optimization NOT Unrestricted");
+          if (d.gpsServiceEnabled === false) issues.push("GPS Hardware Turned OFF");
 
-  async function saveBanner() {
-    const txt = document.getElementById('bannerInput').value.trim();
-    await fetch(`${DB_ROOT}/admin_config/globalBannerNotice.json`, {
-      method: 'PUT',
-      body: JSON.stringify(txt)
-    });
-    alert('Global Banner Updated!');
-  }
+          if (issues.length > 0) {
+            rows.push(`
+              <div class="log-row log-err">
+                <strong>[CHILD APP] ${esc(pk)} → ${esc(st.deviceLabel || cid)}</strong>
+                <span style="float:right; font-size:11px; color:var(--muted);">${fmtTime(d.checkedAtMs)}</span>
+                <div style="margin-top:4px; color:#FFCDD2;">• ${issues.map(esc).join("<br>• ")}</div>
+                <div style="font-size:11px; color:var(--muted); margin-top:4px;">Device: ${esc(d.deviceModel || "Unknown")} (${esc(d.androidVersion || "")})</div>
+              </div>
+            `);
+          }
+        });
 
-  async function savePayConfig() {
-    const phone = document.getElementById('cfgPhone').value.trim();
-    const payload = {
-      bankName: document.getElementById('cfgBank').value.trim(),
-      accountName: document.getElementById('cfgAccName').value.trim(),
-      accountNumber: document.getElementById('cfgAccNo').value.trim(),
-      branch: document.getElementById('cfgBranch').value.trim(),
-      callPhone: phone,
-      whatsappPhone: phone,
-      email: document.getElementById('cfgEmail').value.trim(),
-      whatsappChannelUrl: document.getElementById('cfgChannel').value.trim(),
-      paymentNote: document.getElementById('cfgNote').value.trim()
-    };
-    await fetch(`${DB_ROOT}/admin_config/paymentAndContact.json`, {
-      method: 'PATCH',
-      body: JSON.stringify(payload)
-    });
-    alert('Bank & Contact Info Saved!');
-  }
-</script>
+        Object.entries(fam.parentErrors || {}).forEach(([ts, err]) => {
+          if (!err || typeof err !== "object") return;
+          rows.push(`
+            <div class="log-row log-err">
+              <strong>[PARENT APP] ${esc(pk)}</strong>
+              <span style="float:right; font-size:11px; color:var(--muted);">${fmtTime(err.timestampMs || Number(ts))}</span>
+              <div style="margin-top:4px; color:#FFCDD2;">${esc(err.message || JSON.stringify(err))}</div>
+              <div class="row-flex" style="justify-content:space-between; margin-top:6px;">
+                <span style="font-size:11px; color:var(--muted);">Version: ${esc(err.appVersion || "Unknown")}</span>
+                <button class="btn btn-sm btn-outline" onclick="clearParentError('${esc(pk)}','${esc(ts)}')">Clear</button>
+              </div>
+            </div>
+          `);
+        });
+      });
+
+      wrap.innerHTML = rows.length
+        ? rows.join("")
+        : `<div class="log-row" style="border-left-color:var(--green);">All Clear! No active errors reported by Child App or Parent App.</div>`;
+    }
+
+    async function clearParentError(pk, ts) {
+      await fbDelete(`families/${pk}/parentErrors/${ts}`);
+      await loadAllData();
+      toast("Error log cleared");
+    }
+
+    function renderDeletions() {
+      const wrap = document.getElementById("deletionsList");
+      const items = [];
+      Object.entries(deletionData).forEach(([pk, childReqs]) => {
+        Object.entries(childReqs || {}).forEach(([cid, req]) => {
+          if (!req || typeof req !== "object") return;
+          const st = (req.status || "PENDING").toUpperCase();
+          items.push(`
+            <div class="log-row">
+              <div class="row-flex" style="justify-content:space-between;">
+                <div>
+                  <strong>${esc(pk)} → ${esc(req.childLabel || cid)} (${esc(cid)})</strong>
+                  <div style="font-size:12px; color:var(--muted); margin-top:3px;">
+                    Reason: ${esc(req.reason || "No reason")} • Requested: ${fmtTime(req.requestedAtMs)}
+                  </div>
+                </div>
+                <div class="row-flex">
+                  <span class="badge ${st === "APPROVED" ? "b-green" : (st === "REJECTED" ? "b-red" : "b-amber")}">${st}</span>
+                  ${st !== "APPROVED" ? `<button class="btn btn-sm btn-green" onclick="setDeletionStatus('${esc(pk)}','${esc(cid)}','APPROVED')">Approve</button>` : ""}
+                  <button class="btn btn-sm btn-red" onclick="setDeletionStatus('${esc(pk)}','${esc(cid)}','REJECTED')">Reject / Clear</button>
+                </div>
+              </div>
+            </div>
+          `);
+        });
+      });
+      wrap.innerHTML = items.length ? items.join("") : `<div style="color:var(--muted); font-size:13px;">No deletion requests pending.</div>`;
+    }
+
+    async function setDeletionStatus(pk, cid, status) {
+      if (status === "REJECTED") {
+        await fbDelete(`deletionRequests/${pk}/${cid}`);
+      } else {
+        await fbPatch(`deletionRequests/${pk}/${cid}`, { status, reviewedAtMs: Date.now() });
+      }
+      await loadAllData();
+      toast(`Request ${status}`);
+    }
+
+    async function saveSupportPhone() {
+      const phone = document.getElementById("supportPhoneInput").value.trim();
+      await fbPatch("adminConfig", { supportPhone: phone });
+      toast("Admin Support Phone saved!");
+    }
+
+    async function updateSecuritySettings() {
+      const pw = document.getElementById("newAdminPass").value.trim();
+      const rc = document.getElementById("newRecoveryCode").value.trim();
+      const rh = document.getElementById("newRecoveryHint").value.trim();
+      const payload = { updatedAtMs: Date.now() };
+
+      if (pw) {
+        if (pw.length < 4) { toast("Password must be at least 4 characters", true); return; }
+        payload.passwordHash = sha256Hex(pw);
+      }
+      if (rc) {
+        if (rc.length < 4) { toast("Recovery Code must be at least 4 characters", true); return; }
+        payload.recoveryHash = sha256Hex(rc);
+      }
+      if (rh) payload.recoveryHint = rh;
+
+      if (!payload.passwordHash && !payload.recoveryHash && !payload.recoveryHint) {
+        toast("Enter a new Password or Recovery Code to update", true);
+        return;
+      }
+      await fbPatch("adminConfig", payload);
+      document.getElementById("newAdminPass").value = "";
+      document.getElementById("newRecoveryCode").value = "";
+      toast("Admin Password & Recovery settings updated!");
+    }
+
+    function downloadRecoveryBackup() {
+      const hint = document.getElementById("newRecoveryHint").value.trim() || adminConfig.recoveryHint || "Not set";
+      const text = [
+        "=== Family Guard Master Admin Recovery Info ===",
+        "Saved At: " + new Date().toLocaleString(),
+        "Recovery Hint: " + hint,
+        "Database Root: " + DB,
+        "Note: Keep your personal Recovery Code safe. Use 'Forgot Password?' on the Admin login screen to reset anytime."
+      ].join("\n");
+      const blob = new Blob([text], { type: "text/plain" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "FamilyGuard_Admin_Recovery_Info.txt";
+      a.click();
+      toast("Backup file downloaded!");
+    }
+
+    checkInitialSetup();
+  </script>
 </body>
 </html>
