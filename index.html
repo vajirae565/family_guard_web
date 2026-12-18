@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#071B44" />
-  <title>Family Guard — Master Admin Panel v5.4</title>
+  <title>Family Guard — Master Admin Panel v5.5 Ultimate</title>
   <style>
     :root {
       --bg-dark: #061638;
       --bg-mid: #0D3578;
       --bg-light: #1565C0;
-      --card-bg: rgba(16, 48, 108, 0.76);
+      --card-bg: rgba(16, 48, 108, 0.78);
       --border: rgba(255, 255, 255, 0.18);
       --accent: #29B6F6;
       --green: #00E676;
@@ -28,9 +28,7 @@
     .hidden { display: none !important; }
 
     /* Login & Recovery Gate */
-    .login-wrap {
-      min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px;
-    }
+    .login-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
     .login-card {
       width: 100%; max-width: 430px;
       background: linear-gradient(145deg, rgba(255,255,255,0.98), rgba(232,243,255,0.98));
@@ -57,6 +55,7 @@
     }
     .input-dark option { background: #0D2B63; color: #fff; }
     .input-dark::placeholder { color: var(--muted); }
+    textarea.input-dark { width: 100%; resize: vertical; min-height: 70px; }
     .link-btn {
       background: none; border: none; color: #1565C0; font-weight: 700;
       font-size: 13px; cursor: pointer; margin-top: 12px; text-decoration: underline;
@@ -66,7 +65,7 @@
       padding: 8px 10px; font-size: 12px; font-weight: 600; margin-bottom: 12px; text-align: left;
     }
 
-    /* Glossy 3D Buttons */
+    /* Buttons */
     .btn {
       border: none; border-radius: 12px; padding: 10px 15px;
       font-weight: 700; font-size: 12.5px; cursor: pointer; color: #fff;
@@ -93,32 +92,32 @@
     .brand-title { font-size: 17px; font-weight: 800; }
     .brand-sub { font-size: 11px; color: var(--muted); }
 
-    .container { max-width: 1240px; margin: 0 auto; padding: 18px 16px 60px; }
+    .container { max-width: 1260px; margin: 0 auto; padding: 18px 16px 70px; }
     .stats-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 14px; margin-bottom: 18px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 12px; margin-bottom: 16px;
     }
     .stat-tile {
-      position: relative; overflow: hidden; border-radius: 20px; padding: 16px;
+      position: relative; overflow: hidden; border-radius: 18px; padding: 14px;
       box-shadow: 0 10px 22px rgba(0,0,0,0.32); border: 1px solid rgba(255,255,255,0.28);
     }
     .stat-tile::before {
-      content: ''; position: absolute; top: -20px; left: -20px; right: 20px; height: 48px;
-      background: rgba(255,255,255,0.18); border-radius: 30px;
+      content: ''; position: absolute; top: -20px; left: -20px; right: 20px; height: 44px;
+      background: rgba(255,255,255,0.16); border-radius: 30px;
     }
-    .stat-val { font-size: 26px; font-weight: 800; margin-top: 6px; }
-    .stat-lbl { font-size: 12px; opacity: 0.92; font-weight: 600; }
+    .stat-val { font-size: 24px; font-weight: 800; margin-top: 4px; }
+    .stat-lbl { font-size: 11.5px; opacity: 0.92; font-weight: 600; }
     .g-blue { background: linear-gradient(135deg, #00B4DB, #0083B0); }
     .g-green { background: linear-gradient(135deg, #11998E, #2E7D32); }
     .g-purple { background: linear-gradient(135deg, #8E2DE2, #4A00E0); }
     .g-orange { background: linear-gradient(135deg, #FF8008, #D84315); }
     .g-red { background: linear-gradient(135deg, #E53935, #8E0000); }
 
-    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
     .tab-btn {
-      padding: 10px 15px; border-radius: 14px; border: 1px solid var(--border);
+      padding: 9px 14px; border-radius: 12px; border: 1px solid var(--border);
       background: rgba(255,255,255,0.08); color: var(--muted);
-      font-weight: 700; font-size: 12.5px; cursor: pointer;
+      font-weight: 700; font-size: 12px; cursor: pointer;
     }
     .tab-btn.active {
       background: linear-gradient(135deg, #29B6F6, #0288D1);
@@ -128,8 +127,8 @@
 
     .card {
       background: var(--card-bg); backdrop-filter: blur(12px);
-      border: 1px solid var(--border); border-radius: 20px;
-      padding: 18px; margin-bottom: 16px; box-shadow: 0 12px 26px rgba(0,0,0,0.28);
+      border: 1px solid var(--border); border-radius: 18px;
+      padding: 16px; margin-bottom: 14px; box-shadow: 0 12px 26px rgba(0,0,0,0.28);
     }
     .card-head {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
@@ -137,8 +136,8 @@
       border-bottom: 1px solid rgba(255,255,255,0.12);
     }
     .badge {
-      display: inline-block; padding: 4px 10px; border-radius: 20px;
-      font-size: 11px; font-weight: 800;
+      display: inline-block; padding: 3px 9px; border-radius: 20px;
+      font-size: 10.5px; font-weight: 800;
     }
     .b-green { background: #00C853; color: #052611; }
     .b-amber { background: #FFD740; color: #3E2723; }
@@ -146,24 +145,50 @@
     .b-blue { background: #29B6F6; color: #061638; }
 
     .feat-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
-      gap: 8px; margin: 12px 0;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 7px; margin: 10px 0;
     }
     .feat-item {
-      display: flex; align-items: center; gap: 8px;
+      display: flex; align-items: center; gap: 7px;
       background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 12px; padding: 8px 10px; font-size: 12px; font-weight: 600; cursor: pointer;
+      border-radius: 10px; padding: 7px 9px; font-size: 11.5px; font-weight: 600; cursor: pointer;
     }
-    .feat-item input { width: 17px; height: 17px; accent-color: #00E676; cursor: pointer; }
+    .feat-item input { width: 16px; height: 16px; accent-color: #00E676; cursor: pointer; }
 
     .row-flex { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .sub-box { background: rgba(0,0,0,0.24); border-radius: 14px; padding: 12px; margin-top: 10px; }
+    .sub-box { background: rgba(0,0,0,0.24); border-radius: 12px; padding: 11px; margin-top: 10px; }
+    .child-row {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,0.05);
+      margin-bottom: 6px; font-size: 12px; border: 1px solid rgba(255,255,255,0.08);
+    }
+    .child-click { cursor: pointer; color: #81D4FA; text-decoration: underline; font-weight: 800; }
     .log-row {
       padding: 10px 12px; border-radius: 12px;
       background: rgba(255,255,255,0.07); margin-bottom: 8px;
-      font-size: 13px; border-left: 4px solid var(--accent);
+      font-size: 12.5px; border-left: 4px solid var(--accent);
     }
     .log-err { border-left-color: var(--red); background: rgba(255,82,82,0.14); }
+    .log-warn { border-left-color: var(--amber); background: rgba(255,215,64,0.12); }
+
+    /* Modal */
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.72); z-index: 200;
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-card {
+      width: 100%; max-width: 640px; max-height: 90vh; overflow-y: auto;
+      background: #0D2558; border: 1px solid var(--accent); border-radius: 20px;
+      padding: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+    }
+    .diag-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px; margin: 12px 0;
+    }
+    .diag-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,0.07); font-size: 12px;
+    }
     .toast {
       position: fixed; bottom: 20px; right: 20px; z-index: 999;
       background: #00E676; color: #042411; font-weight: 800;
@@ -178,31 +203,24 @@
     <div class="login-card">
       <div class="shield-icon">🛡️</div>
       <h1>Family Guard Admin</h1>
-      <p id="loginSubtitle">Master Control Panel v5.4 • Local & Web Ready</p>
+      <p id="loginSubtitle">Master Control Panel v5.5 Ultimate • AI Diagnostics</p>
 
-      <!-- Normal Login View -->
       <div id="loginBox">
         <input id="adminPassInput" type="password" class="input" placeholder="Enter Admin Password"
                onkeydown="if(event.key==='Enter') handleAdminLogin()" />
         <button class="btn" style="width:100%; padding:13px;" onclick="handleAdminLogin()">UNLOCK ADMIN PANEL</button>
-        <div>
-          <button class="link-btn" onclick="openRecoveryView()">Forgot Password? / Reset Now</button>
-        </div>
+        <div><button class="link-btn" onclick="openRecoveryView()">Forgot Password? / Reset Now</button></div>
       </div>
 
-      <!-- Password Recovery / Reset View -->
       <div id="recoveryBox" class="hidden">
         <div id="recoveryHintBox" class="hint-box"></div>
         <input id="recCodeInput" type="text" class="input" placeholder="Enter Recovery Code" />
         <input id="recNewPassInput" type="password" class="input" placeholder="New Admin Password (min 4 chars)" />
         <input id="recNewCodeInput" type="text" class="input" placeholder="Set Personal Recovery Code (for future)" />
-        <input id="recNewHintInput" type="text" class="input" placeholder="Recovery Hint (e.g. My favorite number)" />
+        <input id="recNewHintInput" type="text" class="input" placeholder="Recovery Hint" />
         <button class="btn btn-green" style="width:100%; padding:13px;" onclick="handlePasswordRecovery()">RESET PASSWORD & UNLOCK</button>
-        <div>
-          <button class="link-btn" onclick="closeRecoveryView()">← Back to Login</button>
-        </div>
+        <div><button class="link-btn" onclick="closeRecoveryView()">← Back to Login</button></div>
       </div>
-
       <p id="loginMsg" style="color:#D32F2F; font-weight:600; margin-top:12px; margin-bottom:0;"></p>
     </div>
   </div>
@@ -213,8 +231,8 @@
       <div class="brand">
         <div style="font-size:26px;">🛡️</div>
         <div>
-          <div class="brand-title">Family Guard — Master Admin v5.4</div>
-          <div class="brand-sub">Feature Toggles • User Limits • Expiry Block • Password Resets • +7d Referrals</div>
+          <div class="brand-title">Family Guard — Master Admin v5.5 Ultimate</div>
+          <div class="brand-sub">Child Inspector • AI Troubleshooter • Billing • Banner & Messaging • Safe Remove</div>
         </div>
       </div>
       <div class="row-flex">
@@ -225,102 +243,148 @@
 
     <div class="container">
       <div class="stats-grid">
-        <div class="stat-tile g-blue">
-          <div class="stat-lbl">Parent Users</div>
-          <div class="stat-val" id="statParents">0</div>
+        <div class="stat-tile g-blue"><div class="stat-lbl">Parent Users</div><div class="stat-val" id="statParents">0</div></div>
+        <div class="stat-tile g-green"><div class="stat-lbl">Online Child Devices</div><div class="stat-val" id="statOnline">0 / 0</div></div>
+        <div class="stat-tile g-purple"><div class="stat-lbl">Pending Deletions</div><div class="stat-val" id="statDelReqs">0</div></div>
+        <div class="stat-tile g-orange"><div class="stat-lbl">Expired / Blocked</div><div class="stat-val" id="statBlocked">0</div></div>
+        <div class="stat-tile g-red"><div class="stat-lbl">Active Error Reports</div><div class="stat-val" id="statErrors">0</div></div>
+      </div>
+
+      <!-- AI CHURN & HEALTH RADAR -->
+      <div id="aiRadarBox" class="card hidden" style="border-color: var(--amber);">
+        <div class="card-head" style="margin-bottom:8px; padding-bottom:6px;">
+          <strong>🤖 AI Health & Expiry Radar (Action Needed)</strong>
+          <span class="badge b-amber">Auto-Detected</span>
         </div>
-        <div class="stat-tile g-green">
-          <div class="stat-lbl">Online Child Devices</div>
-          <div class="stat-val" id="statOnline">0 / 0</div>
-        </div>
-        <div class="stat-tile g-purple">
-          <div class="stat-lbl">Pending Deletions</div>
-          <div class="stat-val" id="statDelReqs">0</div>
-        </div>
-        <div class="stat-tile g-orange">
-          <div class="stat-lbl">Expired / Blocked</div>
-          <div class="stat-val" id="statBlocked">0</div>
-        </div>
-        <div class="stat-tile g-red">
-          <div class="stat-lbl">Active Error Reports</div>
-          <div class="stat-val" id="statErrors">0</div>
-        </div>
+        <div id="aiRadarContent"></div>
       </div>
 
       <div class="tabs">
         <button class="tab-btn active" id="tabBtnUsers" onclick="switchTab('users')">👥 Users, Limits & Resets</button>
+        <button class="tab-btn" id="tabBtnComms" onclick="switchTab('comms')">📢 Banner, Messages & Billing</button>
         <button class="tab-btn" id="tabBtnPromos" onclick="switchTab('promos')">🎁 Promotions & +7d Referrals</button>
-        <button class="tab-btn" id="tabBtnErrors" onclick="switchTab('errors')">🛠️ Child & Parent Error Logs</button>
+        <button class="tab-btn" id="tabBtnErrors" onclick="switchTab('errors')">🛠️ Error Monitor & Export</button>
         <button class="tab-btn" id="tabBtnDeletions" onclick="switchTab('deletions')">🗑️ Deletion Approvals</button>
-        <button class="tab-btn" id="tabBtnSettings" onclick="switchTab('settings')">⚙️ Admin & Recovery Settings</button>
+        <button class="tab-btn" id="tabBtnSettings" onclick="switchTab('settings')">⚙️ Admin & Recovery</button>
       </div>
 
-      <!-- TAB 1: USERS, FEATURES, LIMITS & PASSWORD RESETS -->
+      <!-- TAB 1: USERS, FEATURES, LIMITS, CHILD INSPECTOR & SAFE REMOVE -->
       <div id="tabUsers">
         <div class="row-flex" style="margin-bottom:14px;">
-          <input id="userSearch" class="input-dark" style="flex:1; min-width:200px;" placeholder="Search Parent User Name..." oninput="renderUsers()" />
-          <input id="newUserKey" class="input-dark" style="width:180px;" placeholder="New Parent Key (e.g. ASIRI)" />
-          <input id="newUserRef" class="input-dark" style="width:180px;" placeholder="Referrer User (Optional)" />
-          <select id="newUserLimit" class="input-dark" style="width:155px;">
-            <option value="0">Limit: Unlimited</option>
-            <option value="1">Limit: 1 Child</option>
-            <option value="2">Limit: 2 Children</option>
-            <option value="3">Limit: 3 Children</option>
-            <option value="5">Limit: 5 Children</option>
-          </select>
+          <input id="userSearch" class="input-dark" style="flex:1; min-width:180px;" placeholder="Search Parent User Name..." oninput="renderUsers()" />
+          <input id="newUserKey" class="input-dark" style="width:165px;" placeholder="New Parent Key" />
+          <input id="newUserRef" class="input-dark" style="width:165px;" placeholder="Referrer (Optional)" />
+          <input id="newUserLimit" type="number" min="0" max="50" value="0" class="input-dark" style="width:120px;" title="0 = Unlimited" placeholder="Limit (0=∞)" />
           <button class="btn btn-green btn-sm" onclick="createParentSlot()">+ Add User</button>
         </div>
         <div id="usersList"></div>
       </div>
 
-      <!-- TAB 2: PROMOTIONS & AUTO +7 DAYS REFERRAL -->
+      <!-- TAB 2: BANNER, MESSAGING & BILLING -->
+      <div id="tabComms" class="hidden">
+        <div class="card">
+          <div class="card-head">
+            <strong>💳 Payment Gateway & Billing Plans</strong>
+            <span class="badge" id="payGatewayBadge">DISABLED</span>
+          </div>
+          <div class="row-flex" style="margin-bottom:12px;">
+            <label style="font-size:13px; font-weight:700;">Online Payment Gateway (Parent App):</label>
+            <select id="payStatusSelect" class="input-dark" style="width:170px;">
+              <option value="DISABLED">DISABLED (Locked)</option>
+              <option value="ENABLED">ENABLED (Active)</option>
+            </select>
+            <input id="planMonthlyInput" class="input-dark" style="width:160px;" placeholder="Monthly Fee (e.g. Rs. 500)" />
+            <input id="planYearlyInput" class="input-dark" style="width:160px;" placeholder="Yearly Fee (e.g. Rs. 5000)" />
+          </div>
+          <textarea id="bankDetailsInput" class="input-dark" placeholder="Bank Transfer / Card / Payment Instructions shown to Parents..."></textarea>
+          <div style="margin-top:10px;">
+            <button class="btn btn-green" onclick="saveBillingConfig()">Save Billing & Payment Settings</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><strong>🎯 App Announcement Banner</strong></div>
+          <div class="row-flex" style="margin-bottom:10px;">
+            <select id="bannerEnabledSelect" class="input-dark" style="width:150px;">
+              <option value="false">Banner OFF</option>
+              <option value="true">Banner ON</option>
+            </select>
+            <input id="bannerTextInput" class="input-dark" style="flex:1; min-width:220px;" placeholder="Banner text shown in Parent App..." />
+            <button class="btn btn-amber" onclick="saveBannerConfig()">Save Banner</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><strong>📢 All-User Broadcast Message</strong></div>
+          <div class="row-flex" style="margin-bottom:8px;">
+            <input id="broadcastTitle" class="input-dark" style="flex:1; min-width:200px;" placeholder="Broadcast Title" />
+          </div>
+          <textarea id="broadcastBody" class="input-dark" placeholder="Message to send to ALL Parent users..."></textarea>
+          <div style="margin-top:10px;">
+            <button class="btn btn-purple" onclick="sendBroadcastMessage()">Send to All Users</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><strong>✉️ Single-User Direct Message</strong></div>
+          <div class="row-flex" style="margin-bottom:8px;">
+            <input id="singleUserKey" class="input-dark" style="width:200px;" placeholder="Parent User Key (e.g. ASIRI)" />
+            <input id="singleMsgTitle" class="input-dark" style="flex:1; min-width:180px;" placeholder="Message Title" />
+          </div>
+          <textarea id="singleMsgBody" class="input-dark" placeholder="Direct message for this specific Parent..."></textarea>
+          <div style="margin-top:10px;">
+            <button class="btn" onclick="sendSingleUserMessage()">Send Direct Message</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: PROMOTIONS & +7D REFERRALS -->
       <div id="tabPromos" class="hidden">
         <div class="card">
           <div class="card-head">
-            <strong>Auto +7 Days Referral & Promotion Campaign Settings</strong>
+            <strong>Auto +7 Days Referral & Promotion Campaign</strong>
             <span class="badge b-green" id="promoStatusBadge">ACTIVE</span>
           </div>
-          <p style="font-size:12.5px; color:var(--muted); margin-top:0;">
-            When a new unique friend connects under a referrer's name, the system automatically adds bonus days to the referrer and sends a popup/log notification to the Parent App.
-          </p>
           <div class="row-flex" style="margin-bottom:12px;">
-            <input id="promoTitleInput" class="input-dark" style="flex:1; min-width:200px;" placeholder="Campaign Title (e.g. Friend Invite +7 Days)" />
-            <input id="promoCodeInput" class="input-dark" style="width:150px;" placeholder="Code (e.g. FRIEND7)" />
-            <input id="promoDaysInput" type="number" min="1" max="365" class="input-dark" style="width:120px;" placeholder="Days (7)" />
-            <select id="promoActiveSelect" class="input-dark" style="width:140px;">
+            <input id="promoTitleInput" class="input-dark" style="flex:1; min-width:180px;" placeholder="Campaign Title" />
+            <input id="promoCodeInput" class="input-dark" style="width:140px;" placeholder="Code (FRIEND7)" />
+            <input id="promoDaysInput" type="number" min="1" max="365" class="input-dark" style="width:110px;" placeholder="Days (7)" />
+            <select id="promoActiveSelect" class="input-dark" style="width:130px;">
               <option value="true">ENABLED</option>
               <option value="false">PAUSED</option>
             </select>
             <button class="btn btn-green" onclick="savePromotionConfig()">Save Promotion</button>
           </div>
           <div class="sub-box">
-            <strong style="font-size:13px;">Manual Referral Reward Trigger (When a New Friend Joins):</strong>
+            <strong style="font-size:12.5px;">Manual Referral Reward Trigger:</strong>
             <div class="row-flex" style="margin-top:8px;">
-              <input id="refExistingUser" class="input-dark" style="width:190px;" placeholder="Existing Parent User" />
-              <input id="refNewFriendUser" class="input-dark" style="width:190px;" placeholder="New Friend User Name" />
-              <button class="btn btn-purple" onclick="grantReferralBonus()">Grant Auto Bonus + Popup</button>
+              <input id="refExistingUser" class="input-dark" style="width:185px;" placeholder="Existing Parent User" />
+              <input id="refNewFriendUser" class="input-dark" style="width:185px;" placeholder="New Friend User" />
+              <button class="btn btn-purple" onclick="grantReferralBonus()">Grant Bonus + Popup</button>
             </div>
           </div>
         </div>
-
         <div class="card">
           <div class="card-head"><strong>Recent Referral & Promotion Rewards Log</strong></div>
           <div id="promoHistoryList"></div>
         </div>
       </div>
 
-      <!-- TAB 3: CHILD & PARENT ERROR LOGS -->
+      <!-- TAB 4: ERROR MONITOR & EXPORT -->
       <div id="tabErrors" class="hidden">
         <div class="card">
           <div class="card-head">
-            <strong>Child App & Parent App Diagnostics / Error Log Report</strong>
-            <button class="btn btn-sm btn-outline" onclick="loadAllData()">↻ Scan Now</button>
+            <strong>Child & Parent Error Monitor Log</strong>
+            <div class="row-flex">
+              <button class="btn btn-sm btn-green" onclick="downloadErrorLogFile()">⬇ Download Monitor File (.txt)</button>
+              <button class="btn btn-sm btn-outline" onclick="loadAllData()">↻ Scan Now</button>
+            </div>
           </div>
           <div id="errorsList"></div>
         </div>
       </div>
 
-      <!-- TAB 4: DELETION APPROVALS -->
+      <!-- TAB 5: DELETION APPROVALS -->
       <div id="tabDeletions" class="hidden">
         <div class="card">
           <div class="card-head">
@@ -331,25 +395,25 @@
         </div>
       </div>
 
-      <!-- TAB 5: ADMIN & RECOVERY SETTINGS -->
+      <!-- TAB 6: ADMIN CONTACT & RECOVERY SETTINGS -->
       <div id="tabSettings" class="hidden">
         <div class="card">
-          <div class="card-head"><strong>Admin Support Phone (Shown in Parent App)</strong></div>
-          <div class="row-flex">
-            <input id="supportPhoneInput" class="input-dark" style="width:260px;" placeholder="+94771234567" />
-            <button class="btn btn-green" onclick="saveSupportPhone()">Save Support Phone</button>
+          <div class="card-head"><strong>Admin Contact Details (Shown in Parent App)</strong></div>
+          <div class="row-flex" style="margin-bottom:10px;">
+            <input id="adminNameInput" class="input-dark" style="width:220px;" placeholder="Admin / Business Name" />
+            <input id="supportPhoneInput" class="input-dark" style="width:200px;" placeholder="Phone (+9477...)" />
+            <input id="supportWhatsappInput" class="input-dark" style="width:200px;" placeholder="WhatsApp Number" />
+            <input id="supportEmailInput" class="input-dark" style="width:240px;" placeholder="Support Email" />
           </div>
+          <button class="btn btn-green" onclick="saveAdminContactDetails()">Save Contact Details</button>
         </div>
 
         <div class="card">
           <div class="card-head"><strong>Change Admin Password & Recovery Code</strong></div>
-          <p style="font-size:12px; color:var(--muted); margin-top:0;">
-            Keep a memorable Recovery Code and Hint so you can always reset your password in 5 seconds if forgotten.
-          </p>
           <div class="row-flex" style="margin-bottom:10px;">
-            <input id="newAdminPass" type="password" class="input-dark" style="width:230px;" placeholder="New Admin Password (min 4)" />
-            <input id="newRecoveryCode" type="text" class="input-dark" style="width:230px;" placeholder="Personal Recovery Code (min 4)" />
-            <input id="newRecoveryHint" type="text" class="input-dark" style="width:230px;" placeholder="Recovery Hint (Visible on Reset)" />
+            <input id="newAdminPass" type="password" class="input-dark" style="width:220px;" placeholder="New Admin Password (min 4)" />
+            <input id="newRecoveryCode" type="text" class="input-dark" style="width:220px;" placeholder="Personal Recovery Code" />
+            <input id="newRecoveryHint" type="text" class="input-dark" style="width:220px;" placeholder="Recovery Hint" />
           </div>
           <div class="row-flex">
             <button class="btn btn-amber" onclick="updateSecuritySettings()">Save New Password & Recovery</button>
@@ -357,6 +421,17 @@
           </div>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- CHILD INSPECTOR MODAL (Live Options & AI Troubleshooter) -->
+  <div id="childModal" class="modal-bg hidden" onclick="if(event.target===this) closeChildModal()">
+    <div class="modal-card">
+      <div class="card-head">
+        <strong id="cmTitle" style="font-size:17px;">Child Device Inspector</strong>
+        <button class="btn btn-sm btn-red" onclick="closeChildModal()">✕ Close</button>
+      </div>
+      <div id="cmBody"></div>
     </div>
   </div>
 
@@ -374,31 +449,25 @@
       { key: "sms", label: "SMS Logs" },
       { key: "whatsappNotif", label: "WhatsApp / Notif" },
       { key: "contacts", label: "Contacts Backup" },
-      { key: "nightWatch", label: "Night Watch" },
-      { key: "deviceHealth", label: "Device Health" },
-      { key: "sosWake", label: "Emergency SOS Button" }
+      { key: "nightWatch", label: "Night Watch & Apps" },
+      { key: "deviceHealth", label: "Device Health" }
     ];
 
     let familiesData = {};
     let deletionData = {};
     let adminConfig = {};
+    let billingConfig = {};
+    let bannerConfig = {};
     let promoConfig = { title: "Friend Referral Bonus", code: "FRIEND7", days: 7, enabled: true };
+    let lastErrorTextExport = [];
 
-    // Pure-JS SHA-256 (works 100% identically on file:// local HTML and https:// web links)
     function sha256Hex(str) {
       let ascii = unescape(encodeURIComponent(String(str)));
-      function rightRotate(value, amount) {
-        return (value >>> amount) | (value << (32 - amount));
-      }
-      const mathPow = Math.pow;
-      const maxWord = mathPow(2, 32);
-      let result = '';
-      const words = [];
-      const asciiBitLength = ascii.length * 8;
-      const initH = sha256Hex.h = sha256Hex.h || [];
-      const k = sha256Hex.k = sha256Hex.k || [];
-      let primeCounter = k.length;
-      const isComposite = {};
+      function rightRotate(value, amount) { return (value >>> amount) | (value << (32 - amount)); }
+      const mathPow = Math.pow, maxWord = mathPow(2, 32);
+      let result = '', words = [], asciiBitLength = ascii.length * 8;
+      const initH = sha256Hex.h = sha256Hex.h || [], k = sha256Hex.k = sha256Hex.k || [];
+      let primeCounter = k.length, isComposite = {};
       for (let candidate = 2; primeCounter < 64; candidate++) {
         if (!isComposite[candidate]) {
           for (let i = 0; i < 313; i += candidate) isComposite[i] = candidate;
@@ -409,93 +478,45 @@
       const H = initH.slice(0, 8);
       ascii += '\x80';
       while ((ascii.length % 64) - 56) ascii += '\x00';
-      for (let i = 0; i < ascii.length; i++) {
-        const j = ascii.charCodeAt(i);
-        words[i >> 2] |= j << ((3 - i) % 4) * 8;
-      }
+      for (let i = 0; i < ascii.length; i++) words[i >> 2] |= ascii.charCodeAt(i) << ((3 - i) % 4) * 8;
       words[words.length] = (asciiBitLength / maxWord) | 0;
       words[words.length] = asciiBitLength;
       for (let j = 0; j < words.length;) {
-        const w = words.slice(j, (j += 16));
-        const oldHash = H.slice(0);
+        const w = words.slice(j, (j += 16)), oldHash = H.slice(0);
         for (let i = 0; i < 64; i++) {
-          const w15 = w[i - 15], w2 = w[i - 2];
-          const a = H[0], e = H[4];
+          const w15 = w[i - 15], w2 = w[i - 2], a = H[0], e = H[4];
           const temp1 = H[7] + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) +
             ((e & H[5]) ^ ((~e) & H[6])) + k[i] +
-            (w[i] = (i < 16) ? w[i] : (
-              w[i - 16] + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) +
-              w[i - 7] + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))
-            ) | 0);
-          const temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) +
-            ((a & H[1]) ^ (a & H[2]) ^ (H[1] & H[2]));
-          H.unshift((temp1 + temp2) | 0);
-          H[4] = (H[4] + temp1) | 0;
-          H.pop();
+            (w[i] = (i < 16) ? w[i] : (w[i - 16] + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) + w[i - 7] + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))) | 0);
+          const temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) + ((a & H[1]) ^ (a & H[2]) ^ (H[1] & H[2]));
+          H.unshift((temp1 + temp2) | 0); H[4] = (H[4] + temp1) | 0; H.pop();
         }
         for (let i = 0; i < 8; i++) H[i] = (H[i] + oldHash[i]) | 0;
       }
-      for (let i = 0; i < 8; i++) {
-        for (let j = 3; j + 1; j--) {
-          const b = (H[i] >> (j * 8)) & 255;
-          result += ((b < 16) ? '0' : '') + b.toString(16);
-        }
-      }
+      for (let i = 0; i < 8; i++) for (let j = 3; j + 1; j--) { const b = (H[i] >> (j * 8)) & 255; result += ((b < 16) ? '0' : '') + b.toString(16); }
       return result;
     }
 
-    function esc(s) {
-      return String(s ?? "").replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-    }
-    function sanitizeKey(raw) {
-      return String(raw ?? "").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "_");
-    }
-    function fmtTime(ms) {
-      if (!ms || ms <= 0) return "Never";
-      return new Date(ms).toLocaleString();
-    }
+    function esc(s) { return String(s ?? "").replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+    function sanitizeKey(raw) { return String(raw ?? "").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "_"); }
+    function fmtTime(ms) { return (!ms || ms <= 0) ? "Never" : new Date(ms).toLocaleString(); }
     function toast(msg, isErr = false) {
       const t = document.getElementById("toast");
-      t.textContent = msg;
-      t.style.background = isErr ? "#FF5252" : "#00E676";
-      t.style.color = isErr ? "#fff" : "#042411";
-      t.classList.remove("hidden");
-      setTimeout(() => t.classList.add("hidden"), 3200);
+      t.textContent = msg; t.style.background = isErr ? "#FF5252" : "#00E676"; t.style.color = isErr ? "#fff" : "#042411";
+      t.classList.remove("hidden"); setTimeout(() => t.classList.add("hidden"), 3200);
     }
 
-    async function fbGet(path) {
-      const r = await fetch(`${DB}/${path}.json`);
-      if (!r.ok) throw new Error("HTTP " + r.status);
-      return await r.json();
-    }
-    async function fbPut(path, data) {
-      const r = await fetch(`${DB}/${path}.json`, {
-        method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data)
-      });
-      if (!r.ok) throw new Error("HTTP " + r.status);
-    }
-    async function fbPatch(path, data) {
-      const r = await fetch(`${DB}/${path}.json`, {
-        method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data)
-      });
-      if (!r.ok) throw new Error("HTTP " + r.status);
-    }
-    async function fbDelete(path) {
-      await fetch(`${DB}/${path}.json`, { method: "DELETE" });
-    }
+    async function fbGet(path) { const r = await fetch(`${DB}/${path}.json`); if (!r.ok) throw new Error("HTTP " + r.status); return await r.json(); }
+    async function fbPut(path, data) { const r = await fetch(`${DB}/${path}.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) }); if (!r.ok) throw new Error("HTTP " + r.status); }
+    async function fbPatch(path, data) { const r = await fetch(`${DB}/${path}.json`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) }); if (!r.ok) throw new Error("HTTP " + r.status); }
+    async function fbDelete(path) { await fetch(`${DB}/${path}.json`, { method: "DELETE" }); }
 
     async function checkInitialSetup() {
       try {
         adminConfig = (await fbGet("adminConfig")) || {};
-        if (!adminConfig.passwordHash) {
-          document.getElementById("loginSubtitle").textContent = "First-Time Setup: Enter a new Admin Password to lock this panel.";
-        }
-        if (sessionStorage.getItem("fg_admin_ok") === "1") {
-          showApp();
-        }
-      } catch (e) {
-        document.getElementById("loginMsg").textContent = "Cloud connection error. Check internet.";
-      }
+        if (!adminConfig.passwordHash) document.getElementById("loginSubtitle").textContent = "First-Time Setup: Enter a new Admin Password.";
+        if (sessionStorage.getItem("fg_admin_ok") === "1") showApp();
+      } catch (e) { document.getElementById("loginMsg").textContent = "Cloud connection error."; }
     }
 
     async function handleAdminLogin() {
@@ -507,38 +528,24 @@
         adminConfig = (await fbGet("adminConfig")) || {};
         if (!adminConfig.passwordHash) {
           await fbPatch("adminConfig", { passwordHash: hashed, createdAtMs: Date.now() });
-          sessionStorage.setItem("fg_admin_ok", "1");
-          showApp();
-          toast("Admin Password configured! Set a Recovery Code in Settings.");
-          return;
+          sessionStorage.setItem("fg_admin_ok", "1"); showApp(); toast("Admin Password configured!"); return;
         }
         if (hashed === adminConfig.passwordHash) {
-          sessionStorage.setItem("fg_admin_ok", "1");
-          msg.textContent = "";
-          showApp();
-        } else {
-          msg.textContent = "Incorrect Admin Password. Use 'Forgot Password?' below to reset.";
-        }
-      } catch (e) {
-        msg.textContent = "Login failed: " + e.message;
-      }
+          sessionStorage.setItem("fg_admin_ok", "1"); msg.textContent = ""; showApp();
+        } else { msg.textContent = "Incorrect Admin Password."; }
+      } catch (e) { msg.textContent = "Login failed: " + e.message; }
     }
 
     async function openRecoveryView() {
       document.getElementById("loginMsg").textContent = "";
       document.getElementById("loginBox").classList.add("hidden");
       document.getElementById("recoveryBox").classList.remove("hidden");
-      try {
-        adminConfig = (await fbGet("adminConfig")) || {};
-      } catch (_) {}
+      try { adminConfig = (await fbGet("adminConfig")) || {}; } catch (_) {}
       const hintBox = document.getElementById("recoveryHintBox");
-      if (adminConfig.recoveryHash) {
-        hintBox.innerHTML = `<strong>Recovery Hint:</strong> ${esc(adminConfig.recoveryHint || "Enter your saved Personal Recovery Code")}`;
-      } else {
-        hintBox.innerHTML = `<strong>First-Time Reset:</strong> Enter default code <code>${DEFAULT_RECOVERY_MASTER}</code> below, then choose a new Password & Personal Recovery Code.`;
-      }
+      hintBox.innerHTML = adminConfig.recoveryHash
+        ? `<strong>Recovery Hint:</strong> ${esc(adminConfig.recoveryHint || "Enter Personal Recovery Code")}`
+        : `<strong>First-Time Reset:</strong> Enter default code <code>${DEFAULT_RECOVERY_MASTER}</code>.`;
     }
-
     function closeRecoveryView() {
       document.getElementById("loginMsg").textContent = "";
       document.getElementById("recoveryBox").classList.add("hidden");
@@ -551,51 +558,19 @@
       const newRecCode = document.getElementById("recNewCodeInput").value.trim();
       const newHint = document.getElementById("recNewHintInput").value.trim();
       const msg = document.getElementById("loginMsg");
-
-      if (!enteredCode) { msg.textContent = "Please enter the Recovery Code."; return; }
-      if (newPass.length < 4) { msg.textContent = "New Password must be at least 4 characters."; return; }
-
+      if (!enteredCode || newPass.length < 4) { msg.textContent = "Fill Recovery Code and New Password (min 4)."; return; }
       try {
         adminConfig = (await fbGet("adminConfig")) || {};
-        let verified = false;
-        if (adminConfig.recoveryHash) {
-          verified = (sha256Hex(enteredCode) === adminConfig.recoveryHash);
-        } else {
-          verified = (enteredCode.toLowerCase() === DEFAULT_RECOVERY_MASTER.toLowerCase());
-        }
-
-        if (!verified) {
-          msg.textContent = "Invalid Recovery Code. Please try again.";
-          return;
-        }
-
-        const updatePayload = {
-          passwordHash: sha256Hex(newPass),
-          updatedAtMs: Date.now()
-        };
-        if (newRecCode.length >= 4) {
-          updatePayload.recoveryHash = sha256Hex(newRecCode);
-          updatePayload.recoveryHint = newHint || "Personal Recovery Code";
-        } else if (!adminConfig.recoveryHash) {
-          msg.textContent = "Please set a Personal Recovery Code (min 4 chars) for future recovery.";
-          return;
-        }
-
-        await fbPatch("adminConfig", updatePayload);
-        sessionStorage.setItem("fg_admin_ok", "1");
-        msg.textContent = "";
-        showApp();
-        toast("Password reset successful! Panel unlocked.");
-      } catch (e) {
-        msg.textContent = "Reset failed: " + e.message;
-      }
+        const verified = adminConfig.recoveryHash ? (sha256Hex(enteredCode) === adminConfig.recoveryHash) : (enteredCode.toLowerCase() === DEFAULT_RECOVERY_MASTER.toLowerCase());
+        if (!verified) { msg.textContent = "Invalid Recovery Code."; return; }
+        const payload = { passwordHash: sha256Hex(newPass), updatedAtMs: Date.now() };
+        if (newRecCode.length >= 4) { payload.recoveryHash = sha256Hex(newRecCode); payload.recoveryHint = newHint || "Personal Recovery Code"; }
+        await fbPatch("adminConfig", payload);
+        sessionStorage.setItem("fg_admin_ok", "1"); showApp(); toast("Password reset successful!");
+      } catch (e) { msg.textContent = "Reset failed: " + e.message; }
     }
 
-    function logoutAdmin() {
-      sessionStorage.removeItem("fg_admin_ok");
-      location.reload();
-    }
-
+    function logoutAdmin() { sessionStorage.removeItem("fg_admin_ok"); location.reload(); }
     function showApp() {
       document.getElementById("loginScreen").classList.add("hidden");
       document.getElementById("appScreen").classList.remove("hidden");
@@ -603,7 +578,7 @@
     }
 
     function switchTab(name) {
-      ["Users","Promos","Errors","Deletions","Settings"].forEach(t => {
+      ["Users","Comms","Promos","Errors","Deletions","Settings"].forEach(t => {
         document.getElementById("tab" + t).classList.toggle("hidden", t.toLowerCase() !== name);
         document.getElementById("tabBtn" + t).classList.toggle("active", t.toLowerCase() === name);
       });
@@ -611,64 +586,61 @@
 
     function defaultAccessControl(existing) {
       const feats = {};
-      FEATURES.forEach(f => {
-        feats[f.key] = (existing && existing.features && existing.features[f.key] !== undefined)
-          ? !!existing.features[f.key]
-          : true;
-      });
+      FEATURES.forEach(f => { feats[f.key] = (existing && existing.features && existing.features[f.key] !== undefined) ? !!existing.features[f.key] : true; });
       return {
         blocked: !!(existing && existing.blocked),
         expiresAtMs: (existing && typeof existing.expiresAtMs === "number") ? existing.expiresAtMs : 0,
         maxChildren: (existing && typeof existing.maxChildren === "number") ? existing.maxChildren : 0,
-        blockReason: (existing && existing.blockReason) ? existing.blockReason : "",
         features: feats
       };
     }
 
     async function loadAllData() {
       try {
-        const [fams, dels, cfg, promo] = await Promise.all([
-          fbGet("families"),
-          fbGet("deletionRequests"),
-          fbGet("adminConfig"),
-          fbGet("promoConfig")
+        const [fams, dels, cfg, promo, payStatus, billing, banner] = await Promise.all([
+          fbGet("families"), fbGet("deletionRequests"), fbGet("adminConfig"),
+          fbGet("promoConfig"), fbGet("admin_configs/payment_status"), fbGet("admin_configs/billing"), fbGet("admin_configs/banner")
         ]);
-        familiesData = fams || {};
-        deletionData = dels || {};
-        adminConfig = cfg || {};
-        if (promo && typeof promo === "object") {
-          promoConfig = {
-            title: promo.title || "Friend Referral Bonus",
-            code: promo.code || "FRIEND7",
-            days: Number(promo.days) || 7,
-            enabled: promo.enabled !== false
-          };
-        }
+        familiesData = fams || {}; deletionData = dels || {}; adminConfig = cfg || {};
+        billingConfig = billing || {}; bannerConfig = banner || {};
+        if (promo && typeof promo === "object") promoConfig = { title: promo.title || "Friend Referral Bonus", code: promo.code || "FRIEND7", days: Number(promo.days) || 7, enabled: promo.enabled !== false };
 
+        // Populate Settings & Billing UI
+        document.getElementById("adminNameInput").value = adminConfig.adminName || "";
         document.getElementById("supportPhoneInput").value = adminConfig.supportPhone || "";
+        document.getElementById("supportWhatsappInput").value = adminConfig.supportWhatsapp || "";
+        document.getElementById("supportEmailInput").value = adminConfig.supportEmail || "";
         document.getElementById("newRecoveryHint").value = adminConfig.recoveryHint || "";
+
+        const pStat = (payStatus || "DISABLED").toString().toUpperCase();
+        document.getElementById("payStatusSelect").value = pStat;
+        const pB = document.getElementById("payGatewayBadge");
+        pB.textContent = pStat; pB.className = `badge ${pStat === "ENABLED" ? "b-green" : "b-red"}`;
+        document.getElementById("planMonthlyInput").value = billingConfig.monthlyFee || "";
+        document.getElementById("planYearlyInput").value = billingConfig.yearlyFee || "";
+        document.getElementById("bankDetailsInput").value = billingConfig.bankDetails || "";
+
+        document.getElementById("bannerEnabledSelect").value = String(!!bannerConfig.enabled);
+        document.getElementById("bannerTextInput").value = bannerConfig.text || "";
+
         document.getElementById("promoTitleInput").value = promoConfig.title;
         document.getElementById("promoCodeInput").value = promoConfig.code;
         document.getElementById("promoDaysInput").value = promoConfig.days;
         document.getElementById("promoActiveSelect").value = String(promoConfig.enabled);
-        const pBadge = document.getElementById("promoStatusBadge");
-        pBadge.textContent = promoConfig.enabled ? `ACTIVE (+${promoConfig.days}d)` : "PAUSED";
-        pBadge.className = `badge ${promoConfig.enabled ? "b-green" : "b-amber"}`;
 
-        updateStats();
+        updateStatsAndAiRadar();
         renderUsers();
         renderPromoHistory();
         renderErrors();
         renderDeletions();
-      } catch (e) {
-        toast("Failed to load cloud data: " + e.message, true);
-      }
+      } catch (e) { toast("Failed to load cloud data: " + e.message, true); }
     }
 
-    function updateStats() {
+    function updateStatsAndAiRadar() {
       const pKeys = Object.keys(familiesData);
       let totalChildren = 0, onlineChildren = 0, blockedParents = 0, errorCount = 0;
       const now = Date.now();
+      const radarAlerts = [];
 
       pKeys.forEach(pk => {
         const fam = familiesData[pk] || {};
@@ -676,56 +648,57 @@
         const isExpired = ac.expiresAtMs > 0 && now > ac.expiresAtMs;
         if (ac.blocked || isExpired) blockedParents++;
 
-        const children = fam.children || {};
-        Object.values(children).forEach(c => {
+        // AI Churn Radar: Expiring within 3 days
+        if (!ac.blocked && ac.expiresAtMs > now && (ac.expiresAtMs - now) <= 3 * 86400000) {
+          const hrsLeft = Math.round((ac.expiresAtMs - now) / 3600000);
+          radarAlerts.push(`<div class="log-row log-warn">⏰ <strong>${esc(pk)}</strong> expires in ~${hrsLeft} hours. Consider sending a renewal reminder.</div>`);
+        }
+
+        Object.entries(fam.children || {}).forEach(([cid, c]) => {
           if (!c || typeof c !== "object") return;
           totalChildren++;
           const st = c.status || {};
-          if (st.lastSeenMs && (now - st.lastSeenMs) <= 5 * 60 * 1000) onlineChildren++;
-          const diag = c.diagnostics || {};
-          if (diag.lastError || diag.permLocation === false || diag.permSms === false || diag.batteryOptIgnored === false) {
-            errorCount++;
+          const d = c.diagnostics || {};
+          if (st.lastSeenMs && (now - st.lastSeenMs) <= 5 * 60000) onlineChildren++;
+          if (st.lastSeenMs && (now - st.lastSeenMs) > 24 * 3600000) {
+            radarAlerts.push(`<div class="log-row log-err">📡 <strong>${esc(pk)} → ${esc(st.deviceLabel || cid)}</strong> has been OFFLINE for over 24 hours. Click child to inspect.</div>`);
           }
+          if (d.lastError || d.permLocation === false || d.permNotifListener === false || d.batteryOptIgnored === false) errorCount++;
         });
-        if (fam.parentErrors && typeof fam.parentErrors === "object") {
-          errorCount += Object.keys(fam.parentErrors).length;
-        }
+        if (fam.parentErrors && typeof fam.parentErrors === "object") errorCount += Object.keys(fam.parentErrors).length;
       });
 
       let pendingDel = 0;
-      Object.values(deletionData).forEach(pObj => {
-        Object.values(pObj || {}).forEach(req => {
-          if (req && (req.status || "").toUpperCase() === "PENDING") pendingDel++;
-        });
-      });
+      Object.values(deletionData).forEach(pObj => Object.values(pObj || {}).forEach(req => { if (req && (req.status || "").toUpperCase() === "PENDING") pendingDel++; }));
 
       document.getElementById("statParents").textContent = pKeys.length;
       document.getElementById("statOnline").textContent = `${onlineChildren} / ${totalChildren}`;
       document.getElementById("statDelReqs").textContent = pendingDel;
       document.getElementById("statBlocked").textContent = blockedParents;
       document.getElementById("statErrors").textContent = errorCount;
+
+      const rBox = document.getElementById("aiRadarBox");
+      if (radarAlerts.length > 0) {
+        rBox.classList.remove("hidden");
+        document.getElementById("aiRadarContent").innerHTML = radarAlerts.slice(0, 6).join("");
+      } else {
+        rBox.classList.add("hidden");
+      }
     }
 
     function renderUsers() {
       const q = sanitizeKey(document.getElementById("userSearch").value || "");
       const wrap = document.getElementById("usersList");
       const keys = Object.keys(familiesData).sort().filter(k => !q || k.includes(q));
-      if (!keys.length) {
-        wrap.innerHTML = `<div class="card">No parent users found.</div>`;
-        return;
-      }
+      if (!keys.length) { wrap.innerHTML = `<div class="card">No parent users found.</div>`; return; }
       const now = Date.now();
+
       wrap.innerHTML = keys.map(pk => {
         const fam = familiesData[pk] || {};
         const ac = defaultAccessControl(fam.accessControl);
         const isExpired = ac.expiresAtMs > 0 && now > ac.expiresAtMs;
-        const badge = ac.blocked
-          ? `<span class="badge b-red">BLOCKED BY ADMIN</span>`
-          : (isExpired ? `<span class="badge b-amber">EXPIRED (AUTO-BLOCKED)</span>` : `<span class="badge b-green">ACTIVE</span>`);
-
+        const badge = ac.blocked ? `<span class="badge b-red">BLOCKED</span>` : (isExpired ? `<span class="badge b-amber">EXPIRED</span>` : `<span class="badge b-green">ACTIVE</span>`);
         const expText = ac.expiresAtMs === 0 ? "Unlimited Time" : `Expires: ${fmtTime(ac.expiresAtMs)}`;
-        const refBy = fam.referredBy ? ` • Referred by: <strong>${esc(fam.referredBy)}</strong>` : "";
-
         const children = fam.children || {};
         const childCount = Object.keys(children).length;
         const limitLabel = ac.maxChildren > 0 ? `${childCount} / ${ac.maxChildren} Max` : `${childCount} / Unlimited`;
@@ -733,25 +706,24 @@
         const childRows = Object.entries(children).map(([cid, c]) => {
           if (!c || typeof c !== "object") return "";
           const st = c.status || {};
-          const live = c.live || {};
-          const online = st.lastSeenMs && (now - st.lastSeenMs) <= 5 * 60 * 1000;
-          const mapBtn = (live.lat && live.lng)
-            ? `<a class="btn btn-sm btn-outline" style="text-decoration:none;" target="_blank" href="https://maps.google.com/?q=${live.lat},${live.lng}">📍 Map</a>`
-            : "";
-          return `<div class="row-flex" style="justify-content:space-between; padding:7px 0; border-bottom:1px solid rgba(255,255,255,0.08); font-size:12px;">
-            <span><strong>${esc(st.deviceLabel || cid)}</strong> (${esc(cid)}) • ${esc(st.appVersion || "v?")} • Bat: ${st.batteryPercent ?? "?"}% • Vault: ${st.offlineQueueCount ?? 0}</span>
-            <span class="row-flex">
+          const online = st.lastSeenMs && (now - st.lastSeenMs) <= 5 * 60000;
+          return `<div class="child-row">
+            <div>
+              <span class="child-click" onclick="openChildInspector('${esc(pk)}','${esc(cid)}')">🔍 ${esc(st.deviceLabel || cid)} (${esc(cid)})</span>
+              <span style="color:var(--muted); margin-left:6px;">${esc(st.appVersion || "")} • Bat: ${st.batteryPercent ?? "?"}% • Vault: ${st.offlineQueueCount ?? 0}</span>
+            </div>
+            <div class="row-flex">
               <span class="badge ${online ? "b-green" : "b-red"}">${online ? "ONLINE" : "OFFLINE"}</span>
-              ${mapBtn}
-              <button class="btn btn-sm btn-amber" onclick="resetChildPin('${esc(pk)}','${esc(cid)}','5050')">Reset C PIN</button>
-            </span>
+              <button class="btn btn-sm btn-outline" onclick="openChildInspector('${esc(pk)}','${esc(cid)}')">Inspect Options</button>
+              <button class="btn btn-sm btn-amber" onclick="resetChildPin('${esc(pk)}','${esc(cid)}','5050')">Reset PIN</button>
+              <button class="btn btn-sm btn-red" onclick="safeRemoveChild('${esc(pk)}','${esc(cid)}')">Remove</button>
+            </div>
           </div>`;
         }).join("") || `<div style="font-size:12px; color:var(--muted);">No child devices linked yet.</div>`;
 
         const featCheckboxes = FEATURES.map(f => `
           <label class="feat-item">
-            <input type="checkbox" ${ac.features[f.key] ? "checked" : ""}
-              onchange="toggleUserFeature('${esc(pk)}', '${f.key}', this.checked)" />
+            <input type="checkbox" ${ac.features[f.key] ? "checked" : ""} onchange="toggleUserFeature('${esc(pk)}','${f.key}',this.checked)" />
             <span>${esc(f.label)}</span>
           </label>
         `).join("");
@@ -760,35 +732,22 @@
           <div class="card">
             <div class="card-head">
               <div>
-                <strong style="font-size:18px;">👤 ${esc(pk)}</strong>
-                <span style="margin-left:8px;">${badge}</span>
-                <div style="font-size:12px; color:var(--muted); margin-top:3px;">${expText} • Child Limit: <strong>${limitLabel}</strong>${refBy}</div>
+                <strong style="font-size:17px;">👤 ${esc(pk)}</strong> <span style="margin-left:6px;">${badge}</span>
+                <div style="font-size:12px; color:var(--muted); margin-top:3px;">${expText} • Child Limit: <strong>${limitLabel}</strong></div>
               </div>
               <div class="row-flex">
-                <select class="input-dark" style="padding:5px 8px; font-size:12px;" onchange="setChildLimit('${esc(pk)}', Number(this.value))">
-                  <option value="0" ${ac.maxChildren===0?"selected":""}>Limit: Unlimited</option>
-                  <option value="1" ${ac.maxChildren===1?"selected":""}>Limit: 1 Child</option>
-                  <option value="2" ${ac.maxChildren===2?"selected":""}>Limit: 2 Children</option>
-                  <option value="3" ${ac.maxChildren===3?"selected":""}>Limit: 3 Children</option>
-                  <option value="5" ${ac.maxChildren===5?"selected":""}>Limit: 5 Children</option>
-                  <option value="10" ${ac.maxChildren===10?"selected":""}>Limit: 10 Children</option>
-                </select>
-                <button class="btn btn-sm btn-outline" onclick="extendExpiry('${esc(pk)}', 7)">+7d</button>
+                <input type="number" min="0" max="50" value="${ac.maxChildren}" id="limit_${esc(pk)}" class="input-dark" style="width:72px; padding:5px 8px;" title="0 = Unlimited" />
+                <button class="btn btn-sm btn-outline" onclick="setChildLimit('${esc(pk)}')">Set Limit</button>
                 <button class="btn btn-sm btn-outline" onclick="extendExpiry('${esc(pk)}', 30)">+30d</button>
-                <button class="btn btn-sm btn-outline" onclick="extendExpiry('${esc(pk)}', 90)">+90d</button>
                 <button class="btn btn-sm btn-outline" onclick="setUnlimited('${esc(pk)}')">∞</button>
                 <button class="btn btn-sm btn-purple" onclick="resetParentAccess('${esc(pk)}')">Reset P Pass</button>
-                <button class="btn btn-sm ${ac.blocked ? "btn-green" : "btn-red"}" onclick="toggleBlockUser('${esc(pk)}', ${!ac.blocked})">
-                  ${ac.blocked ? "Unblock" : "Block"}
-                </button>
+                <button class="btn btn-sm ${ac.blocked ? "btn-green" : "btn-amber"}" onclick="toggleBlockUser('${esc(pk)}', ${!ac.blocked})">${ac.blocked ? "Unblock" : "Block"}</button>
+                <button class="btn btn-sm btn-red" onclick="safeRemoveParent('${esc(pk)}')">Remove Parent</button>
               </div>
             </div>
-
-            <div style="font-size:12px; font-weight:700; color:var(--accent);">FEATURE ACCESS CONTROL (Unticked buttons disappear in Parent App):</div>
             <div class="feat-grid">${featCheckboxes}</div>
-
             <div class="sub-box">
-              <div style="font-size:12px; font-weight:700; margin-bottom:6px; color:var(--muted);">Linked Child Devices (${limitLabel})</div>
+              <div style="font-size:12px; font-weight:700; margin-bottom:6px; color:var(--muted);">Linked Child Devices (Click child name to view all permissions & options)</div>
               ${childRows}
             </div>
           </div>
@@ -796,309 +755,313 @@
       }).join("");
     }
 
-    async function setChildLimit(pk, maxCount) {
-      try {
-        const fam = familiesData[pk] || {};
-        const ac = defaultAccessControl(fam.accessControl);
-        ac.maxChildren = maxCount;
-        await fbPut(`families/${pk}/accessControl`, ac);
-        familiesData[pk].accessControl = ac;
-        renderUsers();
-        toast(`${pk}: Child Limit set to ${maxCount === 0 ? "Unlimited" : maxCount}`);
-      } catch (e) { toast("Failed to update limit", true); }
+    // CHILD INSPECTOR MODAL + AI AUTO-TROUBLESHOOTER
+    function openChildInspector(pk, cid) {
+      const c = (familiesData[pk] && familiesData[pk].children && familiesData[pk].children[cid]) || {};
+      const st = c.status || {};
+      const d = c.diagnostics || {};
+      const live = c.live || {};
+      const nightApps = (c.nightUsage && Array.isArray(c.nightUsage.apps)) ? c.nightUsage.apps : [];
+
+      document.getElementById("cmTitle").textContent = `🔍 ${st.deviceLabel || cid} (${pk} → ${cid})`;
+
+      const check = (ok) => ok ? `<span class="badge b-green">OK</span>` : `<span class="badge b-red">OFF / MISSING</span>`;
+
+      // AI Auto-Troubleshooter Logic
+      const fixes = [];
+      if (!d.fcmReady) fixes.push("FCM Push Token not registered yet. Open Child App once with internet ON.");
+      if (d.permLocation === false || d.permBgLocation === false) fixes.push("Background Location is OFF. Set Location Permission to 'Allow all the time'.");
+      if (d.batteryOptIgnored === false) fixes.push("Battery Optimization is restricting background sync. Set Battery to 'Unrestricted'.");
+      if (d.permNotifListener === false) fixes.push("Notification Access is OFF. Parent cannot see WhatsApp/SMS notifications.");
+      if (d.permUsageStats === false) fixes.push("Usage Access is OFF. Night-Time App Usage (10 PM - 5 AM) won't be recorded.");
+      if (d.gpsServiceEnabled === false) fixes.push("Child turned OFF phone GPS toggle.");
+      if (d.lastError) fixes.push("Last Runtime Error: " + d.lastError);
+
+      const aiBox = fixes.length
+        ? `<div class="log-row log-err"><strong>🤖 AI Troubleshooter Found ${fixes.length} Issue(s):</strong><br>• ${fixes.map(esc).join("<br>• ")}</div>`
+        : `<div class="log-row" style="border-left-color:var(--green);"><strong>🤖 AI Troubleshooter:</strong> All permissions and background engines are working properly!</div>`;
+
+      const mapLink = (live.lat && live.lng)
+        ? `<a class="btn btn-sm btn-green" style="text-decoration:none;" target="_blank" href="https://maps.google.com/?q=${live.lat},${live.lng}">📍 Open Live Map</a>`
+        : "";
+
+      document.getElementById("cmBody").innerHTML = `
+        ${aiBox}
+        <div style="font-size:12px; color:var(--muted); margin-bottom:8px;">
+          Device: <strong>${esc(d.deviceModel || "Unknown")}</strong> (${esc(d.androidVersion || "")}) • App: <strong>${esc(st.appVersion || "")}</strong><br>
+          Last Seen: <strong>${fmtTime(st.lastSeenMs)}</strong> • Network: <strong>${esc(st.networkType || "Unknown")}</strong> • Offline Vault: <strong>${st.offlineQueueCount ?? 0}</strong>
+        </div>
+        <div class="diag-grid">
+          <div class="diag-item"><span>FCM Push Ready</span>${check(d.fcmReady === true)}</div>
+          <div class="diag-item"><span>GPS Permission</span>${check(d.permLocation === true)}</div>
+          <div class="diag-item"><span>Background Location</span>${check(d.permBgLocation === true)}</div>
+          <div class="diag-item"><span>Unrestricted Battery</span>${check(d.batteryOptIgnored === true)}</div>
+          <div class="diag-item"><span>Call Log Access</span>${check(d.permCallLog === true)}</div>
+          <div class="diag-item"><span>SMS Permission</span>${check(d.permSms === true)}</div>
+          <div class="diag-item"><span>Contacts Access</span>${check(d.permContacts === true)}</div>
+          <div class="diag-item"><span>Notification Listener</span>${check(d.permNotifListener === true)}</div>
+          <div class="diag-item"><span>Night App Usage Access</span>${check(d.permUsageStats === true)}</div>
+          <div class="diag-item"><span>GPS Hardware ON</span>${check(d.gpsServiceEnabled === true)}</div>
+        </div>
+        <div class="sub-box" style="margin-bottom:12px;">
+          <strong style="font-size:12px;">🌙 Night-Time Apps (10 PM - 5 AM):</strong>
+          <div style="font-size:12px; color:var(--muted); margin-top:4px;">
+            ${nightApps.length ? nightApps.map(a => `${esc(a.appName)} (${a.minutes}m)`).join(", ") : "No night usage data yet."}
+          </div>
+        </div>
+        <div class="row-flex">
+          <button class="btn btn-sm" onclick="sendAdminTestSync('${esc(pk)}','${esc(cid)}')">⚡ Send Test Sync Now</button>
+          <button class="btn btn-sm btn-amber" onclick="resetChildPin('${esc(pk)}','${esc(cid)}','5050')">🔑 Reset Child PIN</button>
+          ${mapLink}
+        </div>
+      `;
+      document.getElementById("childModal").classList.remove("hidden");
+    }
+
+    function closeChildModal() { document.getElementById("childModal").classList.add("hidden"); }
+
+    async function sendAdminTestSync(pk, cid) {
+      await fbPut(`families/${pk}/children/${cid}/syncCommand`, { requestedAtMs: Date.now(), source: "admin_test_sync" });
+      toast(`Test Sync command sent to ${cid}! Refresh in 10 seconds.`);
+    }
+
+    // SAFE REMOVE PARENT & CHILD
+    async function safeRemoveChild(pk, cid) {
+      const confirmTxt = prompt(`SAFETY CHECK: Type "${cid}" to permanently remove this child device from ${pk}:`);
+      if (confirmTxt !== cid) { toast("Removal cancelled (ID did not match).", true); return; }
+      await fbDelete(`families/${pk}/children/${cid}`);
+      await fbDelete(`deletionRequests/${pk}/${cid}`);
+      await loadAllData();
+      toast(`Child ${cid} safely removed from ${pk}`);
+    }
+
+    async function safeRemoveParent(pk) {
+      const confirmTxt = prompt(`DANGER ZONE: Type "${pk}" to permanently remove this Parent and ALL linked children:`);
+      if (confirmTxt !== pk) { toast("Removal cancelled (Parent Key did not match).", true); return; }
+      await fbDelete(`families/${pk}`);
+      await fbDelete(`deletionRequests/${pk}`);
+      await loadAllData();
+      toast(`Parent ${pk} safely removed.`);
+    }
+
+    async function setChildLimit(pk) {
+      const el = document.getElementById(`limit_${pk}`);
+      const maxCount = Math.max(0, Number(el ? el.value : 0) || 0);
+      const ac = defaultAccessControl((familiesData[pk] || {}).accessControl);
+      ac.maxChildren = maxCount;
+      await fbPut(`families/${pk}/accessControl`, ac);
+      familiesData[pk].accessControl = ac;
+      renderUsers();
+      toast(`${pk}: Child Limit set to ${maxCount === 0 ? "Unlimited" : maxCount}`);
     }
 
     async function resetChildPin(pk, cid, defaultPin) {
       const customPin = prompt(`Enter new PIN for ${pk} -> ${cid} (default ${defaultPin}):`, defaultPin);
       if (customPin === null) return;
-      const cleanPin = customPin.trim() || defaultPin;
-      try {
-        await fbPatch(`families/${pk}/children/${cid}/adminCommand`, {
-          resetPinTo: cleanPin, requestedAtMs: Date.now()
-        });
-        toast(`C App PIN reset (${cleanPin}) sent to ${cid}`);
-      } catch (e) { toast("Failed to send C App PIN reset", true); }
+      await fbPatch(`families/${pk}/children/${cid}/adminCommand`, { resetPinTo: customPin.trim() || defaultPin, requestedAtMs: Date.now() });
+      toast(`Child PIN reset (${customPin.trim() || defaultPin}) sent to ${cid}`);
     }
 
     async function resetParentAccess(pk) {
-      try {
-        await fbPatch(`families/${pk}/accessControl`, {
-          forceReauthAtMs: Date.now(), resetPasscodeRequested: true
-        });
-        toast(`P App passcode/session reset triggered for ${pk}`);
-      } catch (e) { toast("Failed to reset P App access", true); }
+      await fbPatch(`families/${pk}/accessControl`, { forceReauthAtMs: Date.now(), resetPasscodeRequested: true });
+      toast(`Parent password/session reset triggered for ${pk}`);
     }
 
     async function toggleUserFeature(pk, featKey, enabled) {
-      try {
-        const fam = familiesData[pk] || {};
-        const ac = defaultAccessControl(fam.accessControl);
-        ac.features[featKey] = enabled;
-        await fbPut(`families/${pk}/accessControl`, ac);
-        if (!familiesData[pk]) familiesData[pk] = {};
-        familiesData[pk].accessControl = ac;
-        toast(`${pk}: ${featKey} ${enabled ? "VISIBLE" : "HIDDEN"} in P App`);
-      } catch (e) { toast("Update failed", true); }
+      const ac = defaultAccessControl((familiesData[pk] || {}).accessControl);
+      ac.features[featKey] = enabled;
+      await fbPut(`families/${pk}/accessControl`, ac);
+      familiesData[pk].accessControl = ac;
+      toast(`${pk}: ${featKey} ${enabled ? "ENABLED" : "DISABLED"}`);
     }
 
     async function toggleBlockUser(pk, block) {
-      try {
-        const fam = familiesData[pk] || {};
-        const ac = defaultAccessControl(fam.accessControl);
-        ac.blocked = block;
-        await fbPut(`families/${pk}/accessControl`, ac);
-        familiesData[pk].accessControl = ac;
-        updateStats(); renderUsers();
-        toast(`${pk} ${block ? "BLOCKED" : "UNBLOCKED"}`);
-      } catch (e) { toast("Action failed", true); }
+      const ac = defaultAccessControl((familiesData[pk] || {}).accessControl);
+      ac.blocked = block;
+      await fbPut(`families/${pk}/accessControl`, ac);
+      familiesData[pk].accessControl = ac;
+      updateStatsAndAiRadar(); renderUsers();
+      toast(`${pk} ${block ? "BLOCKED" : "UNBLOCKED"}`);
     }
 
     async function extendExpiry(pk, days) {
-      try {
-        const fam = familiesData[pk] || {};
-        const ac = defaultAccessControl(fam.accessControl);
-        const base = (ac.expiresAtMs && ac.expiresAtMs > Date.now()) ? ac.expiresAtMs : Date.now();
-        ac.expiresAtMs = base + (days * 24 * 60 * 60 * 1000);
-        ac.blocked = false;
-        await fbPut(`families/${pk}/accessControl`, ac);
-        familiesData[pk].accessControl = ac;
-        updateStats(); renderUsers();
-        toast(`${pk} extended by +${days} days`);
-      } catch (e) { toast("Failed to extend expiry", true); }
+      const ac = defaultAccessControl((familiesData[pk] || {}).accessControl);
+      const base = (ac.expiresAtMs && ac.expiresAtMs > Date.now()) ? ac.expiresAtMs : Date.now();
+      ac.expiresAtMs = base + (days * 86400000); ac.blocked = false;
+      await fbPut(`families/${pk}/accessControl`, ac);
+      familiesData[pk].accessControl = ac;
+      updateStatsAndAiRadar(); renderUsers();
+      toast(`${pk} extended by +${days} days`);
     }
 
     async function setUnlimited(pk) {
-      try {
-        const fam = familiesData[pk] || {};
-        const ac = defaultAccessControl(fam.accessControl);
-        ac.expiresAtMs = 0;
-        ac.blocked = false;
-        await fbPut(`families/${pk}/accessControl`, ac);
-        familiesData[pk].accessControl = ac;
-        updateStats(); renderUsers();
-        toast(`${pk} set to Unlimited Access`);
-      } catch (e) { toast("Failed", true); }
+      const ac = defaultAccessControl((familiesData[pk] || {}).accessControl);
+      ac.expiresAtMs = 0; ac.blocked = false;
+      await fbPut(`families/${pk}/accessControl`, ac);
+      familiesData[pk].accessControl = ac;
+      updateStatsAndAiRadar(); renderUsers();
+      toast(`${pk} set to Unlimited Access`);
     }
 
     async function createParentSlot() {
       const raw = sanitizeKey(document.getElementById("newUserKey").value);
       const refRaw = sanitizeKey(document.getElementById("newUserRef").value);
-      const limitVal = Number(document.getElementById("newUserLimit").value) || 0;
+      const limitVal = Math.max(0, Number(document.getElementById("newUserLimit").value) || 0);
       if (!raw) { toast("Enter a Parent User Key", true); return; }
-
-      const exists = !!familiesData[raw];
-      const ac = defaultAccessControl(exists ? familiesData[raw].accessControl : null);
+      const ac = defaultAccessControl((familiesData[raw] || {}).accessControl);
       ac.maxChildren = limitVal;
       await fbPut(`families/${raw}/accessControl`, ac);
-
-      if (!exists && refRaw && refRaw !== raw && familiesData[refRaw] && promoConfig.enabled) {
-        const refFam = familiesData[refRaw];
-        const claimed = (refFam.referralClaimed && refFam.referralClaimed[raw]) === true;
-        if (!claimed) {
-          const bonusDays = Number(promoConfig.days) || 7;
-          const refAc = defaultAccessControl(refFam.accessControl);
-          const base = (refAc.expiresAtMs && refAc.expiresAtMs > Date.now()) ? refAc.expiresAtMs : Date.now();
-          refAc.expiresAtMs = base + (bonusDays * 24 * 60 * 60 * 1000);
-          refAc.blocked = false;
-
-          const now = Date.now();
-          const rewardObj = {
-            id: String(now),
-            title: promoConfig.title || "New Friend Referral Reward",
-            invitedUser: raw,
-            bonusDays: bonusDays,
-            message: `Congratulations! Your invited friend (${raw}) joined. +${bonusDays} bonus days have been automatically added to your account.`,
-            createdAtMs: now,
-            seenByParent: false
-          };
-
-          await fbPut(`families/${refRaw}/accessControl`, refAc);
-          await fbPut(`families/${refRaw}/referralClaimed/${raw}`, true);
-          await fbPut(`families/${refRaw}/promoRewards/${now}`, rewardObj);
-          await fbPatch(`families/${raw}`, { referredBy: refRaw });
-          toast(`New user ${raw} created & +${bonusDays}d auto-added to ${refRaw}!`);
-        }
-      } else {
-        toast(`Parent account ${raw} saved`);
+      if (refRaw && refRaw !== raw && familiesData[refRaw] && promoConfig.enabled) {
+        await fbPatch(`families/${raw}`, { referredBy: refRaw });
       }
-
       document.getElementById("newUserKey").value = "";
       document.getElementById("newUserRef").value = "";
       await loadAllData();
+      toast(`Parent account ${raw} saved!`);
     }
 
-    async function savePromotionConfig() {
-      const title = document.getElementById("promoTitleInput").value.trim() || "New Friend Referral Bonus";
-      const code = sanitizeKey(document.getElementById("promoCodeInput").value) || "FRIEND7";
-      const days = Math.max(1, Math.min(365, Number(document.getElementById("promoDaysInput").value) || 7));
-      const enabled = document.getElementById("promoActiveSelect").value === "true";
-
-      promoConfig = { title, code, days, enabled, updatedAtMs: Date.now() };
-      await fbPut("promoConfig", promoConfig);
+    // BILLING, BANNER & MESSAGING
+    async function saveBillingConfig() {
+      const status = document.getElementById("payStatusSelect").value;
+      const monthlyFee = document.getElementById("planMonthlyInput").value.trim();
+      const yearlyFee = document.getElementById("planYearlyInput").value.trim();
+      const bankDetails = document.getElementById("bankDetailsInput").value.trim();
+      await fbPut("admin_configs/payment_status", status);
+      await fbPut("admin_configs/billing", { monthlyFee, yearlyFee, bankDetails, updatedAtMs: Date.now() });
       await loadAllData();
-      toast("Promotion settings saved!");
+      toast("Billing & Payment Gateway settings saved!");
+    }
+
+    async function saveBannerConfig() {
+      const enabled = document.getElementById("bannerEnabledSelect").value === "true";
+      const text = document.getElementById("bannerTextInput").value.trim();
+      await fbPut("admin_configs/banner", { enabled, text, updatedAtMs: Date.now() });
+      toast("App Banner updated!");
+    }
+
+    async function sendBroadcastMessage() {
+      const title = document.getElementById("broadcastTitle").value.trim() || "Admin Announcement";
+      const body = document.getElementById("broadcastBody").value.trim();
+      if (!body) { toast("Enter broadcast message text", true); return; }
+      const now = Date.now();
+      await fbPut("admin_configs/broadcast", { id: String(now), title, message: body, createdAtMs: now });
+      document.getElementById("broadcastTitle").value = "";
+      document.getElementById("broadcastBody").value = "";
+      toast("Broadcast message sent to ALL users!");
+    }
+
+    async function sendSingleUserMessage() {
+      const pk = sanitizeKey(document.getElementById("singleUserKey").value);
+      const title = document.getElementById("singleMsgTitle").value.trim() || "Message from Admin";
+      const body = document.getElementById("singleMsgBody").value.trim();
+      if (!pk || !body) { toast("Enter Parent Key and Message", true); return; }
+      const now = Date.now();
+      await fbPut(`families/${pk}/adminMessages/${now}`, { id: String(now), title, message: body, createdAtMs: now, seen: false });
+      document.getElementById("singleMsgTitle").value = "";
+      document.getElementById("singleMsgBody").value = "";
+      toast(`Direct message sent to ${pk}!`);
+    }
+
+    // PROMOTIONS
+    async function savePromotionConfig() {
+      promoConfig = {
+        title: document.getElementById("promoTitleInput").value.trim() || "Friend Referral Bonus",
+        code: sanitizeKey(document.getElementById("promoCodeInput").value) || "FRIEND7",
+        days: Math.max(1, Math.min(365, Number(document.getElementById("promoDaysInput").value) || 7)),
+        enabled: document.getElementById("promoActiveSelect").value === "true",
+        updatedAtMs: Date.now()
+      };
+      await fbPut("promoConfig", promoConfig);
+      await loadAllData(); toast("Promotion settings saved!");
     }
 
     async function grantReferralBonus() {
       const refRaw = sanitizeKey(document.getElementById("refExistingUser").value);
       const friendRaw = sanitizeKey(document.getElementById("refNewFriendUser").value);
-      if (!refRaw || !friendRaw) { toast("Enter both Existing User and New Friend User", true); return; }
-      if (refRaw === friendRaw) { toast("Self-referral is not allowed", true); return; }
-      if (!familiesData[refRaw]) { toast(`Referrer ${refRaw} not found`, true); return; }
-
-      const refFam = familiesData[refRaw];
-      if (refFam.referralClaimed && refFam.referralClaimed[friendRaw] === true) {
-        toast(`Bonus for friend ${friendRaw} was already granted to ${refRaw}`, true);
-        return;
-      }
-
+      if (!refRaw || !friendRaw || refRaw === friendRaw || !familiesData[refRaw]) { toast("Invalid Referrer or Friend Key", true); return; }
       const bonusDays = Number(promoConfig.days) || 7;
-      const refAc = defaultAccessControl(refFam.accessControl);
+      const refAc = defaultAccessControl(familiesData[refRaw].accessControl);
       const base = (refAc.expiresAtMs && refAc.expiresAtMs > Date.now()) ? refAc.expiresAtMs : Date.now();
-      refAc.expiresAtMs = base + (bonusDays * 24 * 60 * 60 * 1000);
-      refAc.blocked = false;
-
+      refAc.expiresAtMs = base + (bonusDays * 86400000); refAc.blocked = false;
       const now = Date.now();
-      const rewardObj = {
-        id: String(now),
-        title: promoConfig.title || "Friend Referral Bonus",
-        invitedUser: friendRaw,
-        bonusDays: bonusDays,
-        message: `You invited new friend ${friendRaw}! +${bonusDays} bonus days have been added to your account.`,
-        createdAtMs: now,
-        seenByParent: false
-      };
-
       await fbPut(`families/${refRaw}/accessControl`, refAc);
-      await fbPut(`families/${refRaw}/referralClaimed/${friendRaw}`, true);
-      await fbPut(`families/${refRaw}/promoRewards/${now}`, rewardObj);
-      document.getElementById("refExistingUser").value = "";
-      document.getElementById("refNewFriendUser").value = "";
-      await loadAllData();
-      toast(`+${bonusDays} days added to ${refRaw} & popup queued for P App!`);
+      await fbPut(`families/${refRaw}/promoRewards/${now}`, { id: String(now), title: promoConfig.title, invitedUser: friendRaw, bonusDays, message: `+${bonusDays} bonus days added for inviting ${friendRaw}!`, createdAtMs: now, seenByParent: false });
+      await loadAllData(); toast(`+${bonusDays} days added to ${refRaw}!`);
     }
 
     function renderPromoHistory() {
       const wrap = document.getElementById("promoHistoryList");
       const items = [];
-      Object.entries(familiesData).forEach(([pk, fam]) => {
-        Object.values((fam && fam.promoRewards) || {}).forEach(r => {
-          if (r && typeof r === "object") items.push({ owner: pk, ...r });
-        });
-      });
+      Object.entries(familiesData).forEach(([pk, fam]) => Object.values((fam && fam.promoRewards) || {}).forEach(r => { if (r && typeof r === "object") items.push({ owner: pk, ...r }); }));
       items.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
-      wrap.innerHTML = items.length
-        ? items.map(it => `
-            <div class="log-row">
-              <strong>🎁 ${esc(it.owner)}</strong> earned <strong>+${esc(it.bonusDays)} days</strong> for inviting <strong>${esc(it.invitedUser)}</strong>
-              <span style="float:right; font-size:11px; color:var(--muted);">${fmtTime(it.createdAtMs)}</span>
-              <div style="font-size:12px; color:var(--muted); margin-top:3px;">${esc(it.message || "")}</div>
-            </div>
-          `).join("")
-        : `<div style="color:var(--muted); font-size:13px;">No referral or promotion rewards granted yet.</div>`;
+      wrap.innerHTML = items.length ? items.map(it => `<div class="log-row"><strong>🎁 ${esc(it.owner)}</strong> +${esc(it.bonusDays)}d (${esc(it.invitedUser)}) <span style="float:right;font-size:11px;color:var(--muted);">${fmtTime(it.createdAtMs)}</span></div>`).join("") : `<div style="color:var(--muted);font-size:13px;">No rewards yet.</div>`;
     }
 
+    // ERROR MONITOR & FILE EXPORT
     function renderErrors() {
       const wrap = document.getElementById("errorsList");
       const rows = [];
+      lastErrorTextExport = ["=== FAMILY GUARD ERROR MONITOR REPORT ===", "Generated: " + new Date().toLocaleString(), ""];
 
       Object.entries(familiesData).forEach(([pk, fam]) => {
         if (!fam || typeof fam !== "object") return;
         Object.entries(fam.children || {}).forEach(([cid, c]) => {
           if (!c || typeof c !== "object") return;
-          const d = c.diagnostics || {};
-          const st = c.status || {};
-          const issues = [];
+          const d = c.diagnostics || {}, st = c.status || {}, issues = [];
           if (d.lastError) issues.push(`Runtime Error: ${d.lastError}`);
           if (d.permLocation === false) issues.push("GPS Permission Denied");
           if (d.permBgLocation === false) issues.push("Background Location Denied");
-          if (d.permSms === false) issues.push("SMS / SOS Permission Denied");
-          if (d.permNotifListener === false) issues.push("WhatsApp/Notification Listener OFF");
-          if (d.batteryOptIgnored === false) issues.push("Battery Optimization NOT Unrestricted");
-          if (d.gpsServiceEnabled === false) issues.push("GPS Hardware Turned OFF");
-
-          if (issues.length > 0) {
-            rows.push(`
-              <div class="log-row log-err">
-                <strong>[CHILD APP] ${esc(pk)} → ${esc(st.deviceLabel || cid)}</strong>
-                <span style="float:right; font-size:11px; color:var(--muted);">${fmtTime(d.checkedAtMs)}</span>
-                <div style="margin-top:4px; color:#FFCDD2;">• ${issues.map(esc).join("<br>• ")}</div>
-                <div style="font-size:11px; color:var(--muted); margin-top:4px;">Device: ${esc(d.deviceModel || "Unknown")} (${esc(d.androidVersion || "")})</div>
-              </div>
-            `);
+          if (d.permNotifListener === false) issues.push("Notification Listener OFF");
+          if (d.permUsageStats === false) issues.push("Night Usage Access OFF");
+          if (d.batteryOptIgnored === false) issues.push("Battery Optimization Restricted");
+          if (d.gpsServiceEnabled === false) issues.push("GPS Hardware OFF");
+          if (issues.length) {
+            lastErrorTextExport.push(`[CHILD] ${pk} -> ${st.deviceLabel || cid} (${d.deviceModel || ""}): ${issues.join(" | ")}`);
+            rows.push(`<div class="log-row log-err"><strong>[CHILD] ${esc(pk)} → ${esc(st.deviceLabel || cid)}</strong><div style="margin-top:4px;color:#FFCDD2;">• ${issues.map(esc).join("<br>• ")}</div></div>`);
           }
         });
-
         Object.entries(fam.parentErrors || {}).forEach(([ts, err]) => {
           if (!err || typeof err !== "object") return;
-          rows.push(`
-            <div class="log-row log-err">
-              <strong>[PARENT APP] ${esc(pk)}</strong>
-              <span style="float:right; font-size:11px; color:var(--muted);">${fmtTime(err.timestampMs || Number(ts))}</span>
-              <div style="margin-top:4px; color:#FFCDD2;">${esc(err.message || JSON.stringify(err))}</div>
-              <div class="row-flex" style="justify-content:space-between; margin-top:6px;">
-                <span style="font-size:11px; color:var(--muted);">Version: ${esc(err.appVersion || "Unknown")}</span>
-                <button class="btn btn-sm btn-outline" onclick="clearParentError('${esc(pk)}','${esc(ts)}')">Clear</button>
-              </div>
-            </div>
-          `);
+          lastErrorTextExport.push(`[PARENT] ${pk} (${fmtTime(err.timestampMs || Number(ts))}): ${err.message || ""}`);
+          rows.push(`<div class="log-row log-err"><strong>[PARENT] ${esc(pk)}</strong> <button class="btn btn-sm btn-outline" style="float:right;" onclick="clearParentError('${esc(pk)}','${esc(ts)}')">Clear</button><div style="margin-top:4px;color:#FFCDD2;">${esc(err.message || "")}</div></div>`);
         });
       });
-
-      wrap.innerHTML = rows.length
-        ? rows.join("")
-        : `<div class="log-row" style="border-left-color:var(--green);">All Clear! No active errors reported by Child App or Parent App.</div>`;
+      wrap.innerHTML = rows.length ? rows.join("") : `<div class="log-row" style="border-left-color:var(--green);">All Clear! No active errors reported.</div>`;
     }
 
-    async function clearParentError(pk, ts) {
-      await fbDelete(`families/${pk}/parentErrors/${ts}`);
-      await loadAllData();
-      toast("Error log cleared");
+    function downloadErrorLogFile() {
+      const blob = new Blob([lastErrorTextExport.join("\n")], { type: "text/plain" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `FamilyGuard_Error_Monitor_${Date.now()}.txt`; a.click();
+      toast("Error Monitor file downloaded!");
     }
+
+    async function clearParentError(pk, ts) { await fbDelete(`families/${pk}/parentErrors/${ts}`); await loadAllData(); toast("Error cleared"); }
 
     function renderDeletions() {
       const wrap = document.getElementById("deletionsList");
       const items = [];
-      Object.entries(deletionData).forEach(([pk, childReqs]) => {
-        Object.entries(childReqs || {}).forEach(([cid, req]) => {
-          if (!req || typeof req !== "object") return;
-          const st = (req.status || "PENDING").toUpperCase();
-          items.push(`
-            <div class="log-row">
-              <div class="row-flex" style="justify-content:space-between;">
-                <div>
-                  <strong>${esc(pk)} → ${esc(req.childLabel || cid)} (${esc(cid)})</strong>
-                  <div style="font-size:12px; color:var(--muted); margin-top:3px;">
-                    Reason: ${esc(req.reason || "No reason")} • Requested: ${fmtTime(req.requestedAtMs)}
-                  </div>
-                </div>
-                <div class="row-flex">
-                  <span class="badge ${st === "APPROVED" ? "b-green" : (st === "REJECTED" ? "b-red" : "b-amber")}">${st}</span>
-                  ${st !== "APPROVED" ? `<button class="btn btn-sm btn-green" onclick="setDeletionStatus('${esc(pk)}','${esc(cid)}','APPROVED')">Approve</button>` : ""}
-                  <button class="btn btn-sm btn-red" onclick="setDeletionStatus('${esc(pk)}','${esc(cid)}','REJECTED')">Reject / Clear</button>
-                </div>
-              </div>
-            </div>
-          `);
-        });
-      });
-      wrap.innerHTML = items.length ? items.join("") : `<div style="color:var(--muted); font-size:13px;">No deletion requests pending.</div>`;
+      Object.entries(deletionData).forEach(([pk, childReqs]) => Object.entries(childReqs || {}).forEach(([cid, req]) => {
+        if (!req || typeof req !== "object") return;
+        const st = (req.status || "PENDING").toUpperCase();
+        items.push(`<div class="log-row"><div class="row-flex" style="justify-content:space-between;"><div><strong>${esc(pk)} → ${esc(req.childLabel || cid)}</strong><div style="font-size:12px;color:var(--muted);">Reason: ${esc(req.reason || "")}</div></div><div class="row-flex"><span class="badge ${st==="APPROVED"?"b-green":"b-amber"}">${st}</span>${st!=="APPROVED"?`<button class="btn btn-sm btn-green" onclick="setDeletionStatus('${esc(pk)}','${esc(cid)}','APPROVED')">Approve</button>`:""}<button class="btn btn-sm btn-red" onclick="setDeletionStatus('${esc(pk)}','${esc(cid)}','REJECTED')">Reject</button></div></div></div>`);
+      }));
+      wrap.innerHTML = items.length ? items.join("") : `<div style="color:var(--muted);font-size:13px;">No deletion requests pending.</div>`;
     }
 
     async function setDeletionStatus(pk, cid, status) {
-      if (status === "REJECTED") {
-        await fbDelete(`deletionRequests/${pk}/${cid}`);
-      } else {
-        await fbPatch(`deletionRequests/${pk}/${cid}`, { status, reviewedAtMs: Date.now() });
-      }
-      await loadAllData();
-      toast(`Request ${status}`);
+      if (status === "REJECTED") await fbDelete(`deletionRequests/${pk}/${cid}`);
+      else await fbPatch(`deletionRequests/${pk}/${cid}`, { status, reviewedAtMs: Date.now() });
+      await loadAllData(); toast(`Request ${status}`);
     }
 
-    async function saveSupportPhone() {
-      const phone = document.getElementById("supportPhoneInput").value.trim();
-      await fbPatch("adminConfig", { supportPhone: phone });
-      toast("Admin Support Phone saved!");
+    async function saveAdminContactDetails() {
+      await fbPatch("adminConfig", {
+        adminName: document.getElementById("adminNameInput").value.trim(),
+        supportPhone: document.getElementById("supportPhoneInput").value.trim(),
+        supportWhatsapp: document.getElementById("supportWhatsappInput").value.trim(),
+        supportEmail: document.getElementById("supportEmailInput").value.trim()
+      });
+      toast("Admin Contact Details saved!");
     }
 
     async function updateSecuritySettings() {
@@ -1106,42 +1069,18 @@
       const rc = document.getElementById("newRecoveryCode").value.trim();
       const rh = document.getElementById("newRecoveryHint").value.trim();
       const payload = { updatedAtMs: Date.now() };
-
-      if (pw) {
-        if (pw.length < 4) { toast("Password must be at least 4 characters", true); return; }
-        payload.passwordHash = sha256Hex(pw);
-      }
-      if (rc) {
-        if (rc.length < 4) { toast("Recovery Code must be at least 4 characters", true); return; }
-        payload.recoveryHash = sha256Hex(rc);
-      }
+      if (pw.length >= 4) payload.passwordHash = sha256Hex(pw);
+      if (rc.length >= 4) payload.recoveryHash = sha256Hex(rc);
       if (rh) payload.recoveryHint = rh;
-
-      if (!payload.passwordHash && !payload.recoveryHash && !payload.recoveryHint) {
-        toast("Enter a new Password or Recovery Code to update", true);
-        return;
-      }
       await fbPatch("adminConfig", payload);
-      document.getElementById("newAdminPass").value = "";
-      document.getElementById("newRecoveryCode").value = "";
-      toast("Admin Password & Recovery settings updated!");
+      document.getElementById("newAdminPass").value = ""; document.getElementById("newRecoveryCode").value = "";
+      toast("Admin Security settings updated!");
     }
 
     function downloadRecoveryBackup() {
-      const hint = document.getElementById("newRecoveryHint").value.trim() || adminConfig.recoveryHint || "Not set";
-      const text = [
-        "=== Family Guard Master Admin Recovery Info ===",
-        "Saved At: " + new Date().toLocaleString(),
-        "Recovery Hint: " + hint,
-        "Database Root: " + DB,
-        "Note: Keep your personal Recovery Code safe. Use 'Forgot Password?' on the Admin login screen to reset anytime."
-      ].join("\n");
-      const blob = new Blob([text], { type: "text/plain" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "FamilyGuard_Admin_Recovery_Info.txt";
-      a.click();
-      toast("Backup file downloaded!");
+      const text = `=== Family Guard Admin Recovery ===\nSaved: ${new Date().toLocaleString()}\nHint: ${adminConfig.recoveryHint || "Not set"}\nDB: ${DB}`;
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type: "text/plain" })); a.download = "FamilyGuard_Admin_Recovery.txt"; a.click();
+      toast("Backup downloaded!");
     }
 
     checkInitialSetup();
