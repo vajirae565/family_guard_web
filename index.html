@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Family Guard Admin • v6.7.1 Pro</title>
+  <title>Family Guard Admin • v6.8 Pro</title>
   <style>
     :root {
       --bg: #07193c;
@@ -86,7 +86,7 @@
       position: fixed; inset: 0; background: var(--bg); z-index: 100;
       display: flex; justify-content: center; align-items: center; padding: 20px;
     }
-    .lock-box { background: var(--card); padding: 24px; border-radius: 20px; width: 100%; max-width: 360px; text-align: center; border: 1px solid rgba(255,255,255,0.15); }
+    .lock-box { background: var(--card); padding: 24px; border-radius: 20px; width: 100%; max-width: 400px; text-align: center; border: 1px solid rgba(255,255,255,0.15); max-height: 85vh; overflow-y: auto; }
     .toast {
       position: fixed; bottom: 18px; right: 18px; background: #1e88e5; color: #fff;
       padding: 10px 16px; border-radius: 12px; font-size: 13px; font-weight: 600;
@@ -96,12 +96,17 @@
       background: #091d42; border: 1px solid rgba(41,182,246,0.35);
       border-radius: 10px; padding: 10px; margin-top: 10px; font-size: 12.5px;
     }
+    .blk-row {
+      display: flex; justify-content: space-between; align-items: center;
+      background: var(--card2); padding: 8px 10px; border-radius: 10px; margin-bottom: 6px; font-size: 13px;
+    }
   </style>
 </head>
 <body>
 
+<!-- PIN Lock -->
 <div id="lockScreen" class="lock-screen">
-  <div class="lock-box">
+  <div class="lock-box" style="max-width:350px;">
     <h2 style="margin:0 0 6px;color:var(--accent);">🛡️ FG Admin Pro</h2>
     <p style="font-size:12px;color:var(--muted);margin:0 0 14px;">Ultra-Low Data • Default PIN: 1234</p>
     <input id="pinInput" type="password" inputmode="numeric" placeholder="Enter Admin PIN" onkeydown="if(event.key==='Enter') unlockAdmin()" />
@@ -110,8 +115,9 @@
   </div>
 </div>
 
+<!-- Custom Confirm Modal -->
 <div id="confirmModal" class="lock-screen" style="display:none;background:rgba(4,16,40,0.88);z-index:110;">
-  <div class="lock-box" style="text-align:left;">
+  <div class="lock-box" style="text-align:left;max-width:360px;">
     <h3 id="cmTitle" style="margin-bottom:8px;color:#ffab91;">⚠️ Confirm Action</h3>
     <p id="cmMsg" class="info-line" style="color:#fff;line-height:1.45;margin-bottom:16px;"></p>
     <div class="btn-row">
@@ -121,8 +127,24 @@
   </div>
 </div>
 
-<div id="addUserModal" class="lock-screen" style="display:none;background:rgba(4,16,40,0.85);">
+<!-- Blocked Parents & Children Modal -->
+<div id="blockedModal" class="lock-screen" style="display:none;background:rgba(4,16,40,0.88);z-index:105;">
   <div class="lock-box" style="text-align:left;">
+    <h3>
+      <span>🚫 Blocked Parents & Children</span>
+      <button type="button" class="ghost" style="padding:4px 8px;" onclick="loadBlockedLists()">🔄</button>
+    </h3>
+    <p class="info-line" style="margin-bottom:10px;">Blocked accounts cannot upload any data to Firebase. Click Unblock to reactivate anytime.</p>
+    <div id="blockedListOut" class="info-line">Loading...</div>
+    <div class="btn-row" style="margin-top:12px;">
+      <button type="button" class="ghost" style="width:100%;" onclick="closeBlockedModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add New User Modal -->
+<div id="addUserModal" class="lock-screen" style="display:none;background:rgba(4,16,40,0.85);">
+  <div class="lock-box" style="text-align:left;max-width:360px;">
     <h3 style="margin-bottom:12px;">➕ Add New User (Family)</h3>
     <input id="nuKey" placeholder="Parent User Name (e.g. ASIRI)" style="text-transform:uppercase;" />
     <input id="nuPass" placeholder="Login Password (min 4 chars)" value="1234" />
@@ -137,17 +159,20 @@
   </div>
 </div>
 
+<!-- Topbar -->
 <div class="topbar">
-  <div class="brand">🛡️ Family Guard Admin • v6.7.1 Pro</div>
+  <div class="brand">🛡️ Family Guard Admin • v6.8 Pro</div>
   <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
     <span class="pill" id="dataMeter">Session: 0.0 KB</span>
-    <button type="button" class="green" onclick="toggleGlobalConfig()">💳 Bank, Contact & Referral</button>
+    <button type="button" class="orange" onclick="openBlockedModal()">🚫 Blocked List</button>
+    <button type="button" class="green" onclick="toggleGlobalConfig()">💳 Bank & Referral</button>
     <button type="button" class="ghost" onclick="changeAdminPin()">🔑 PIN</button>
     <button type="button" class="ghost" onclick="clearLocalCache()">🧹 Cache</button>
     <button type="button" class="red" onclick="lockAdmin()">🔒 Lock</button>
   </div>
 </div>
 
+<!-- Daily Quota Bar -->
 <div class="quota-wrap">
   <div class="quota-card">
     <div class="quota-head">
@@ -170,6 +195,7 @@
   </div>
 </div>
 
+<!-- Global Config -->
 <div id="globalConfigWrap" style="max-width:1200px;margin:12px auto 0;padding:0 12px;display:none;">
   <div class="card">
     <h3>
@@ -245,27 +271,16 @@
     { key: "wake", label: "Wake SMS" }
   ];
 
-  // Safe localStorage wrappers (never crash on restricted/corrupted browsers)
   const memStore = {};
   function safeGet(k, fallback) {
-    try {
-      const v = localStorage.getItem(k);
-      return v !== null ? v : fallback;
-    } catch { return memStore[k] !== undefined ? memStore[k] : fallback; }
+    try { const v = localStorage.getItem(k); return v !== null ? v : fallback; }
+    catch { return memStore[k] !== undefined ? memStore[k] : fallback; }
   }
-  function safeSet(k, v) {
-    memStore[k] = v;
-    try { localStorage.setItem(k, v); } catch {}
-  }
-  function safeRemove(k) {
-    delete memStore[k];
-    try { localStorage.removeItem(k); } catch {}
-  }
+  function safeSet(k, v) { memStore[k] = v; try { localStorage.setItem(k, v); } catch {} }
+  function safeRemove(k) { delete memStore[k]; try { localStorage.removeItem(k); } catch {} }
   function safeJson(k, fallback) {
-    try {
-      const raw = safeGet(k, null);
-      return raw ? JSON.parse(raw) : fallback;
-    } catch { return fallback; }
+    try { const raw = safeGet(k, null); return raw ? JSON.parse(raw) : fallback; }
+    catch { return fallback; }
   }
 
   let sessionBytes = 0;
@@ -291,16 +306,64 @@
     if (fn) await fn();
   });
 
+  // --- Blocked List Modal (Unblock Parent or Child Anytime) ---
+  function openBlockedModal() {
+    document.getElementById("blockedModal").style.display = "flex";
+    loadBlockedLists();
+  }
+  function closeBlockedModal() { document.getElementById("blockedModal").style.display = "none"; }
+
+  async function loadBlockedLists() {
+    const out = document.getElementById("blockedListOut");
+    out.innerHTML = "Loading blocked list...";
+    const [bFams, bChildren] = await Promise.all([
+      fbGet("blockedFamilies.json"),
+      fbGet("blockedChildren.json")
+    ]);
+    let html = "";
+    const famKeys = bFams ? Object.keys(bFams) : [];
+    html += `<div style="font-weight:700;color:#ffab91;margin:6px 0;">Blocked Parents (${famKeys.length})</div>`;
+    if (!famKeys.length) html += `<div class="info-line">No blocked parents.</div>`;
+    famKeys.forEach(fk => {
+      html += `<div class="blk-row"><span>👤 ${fk}</span><button type="button" class="green" style="padding:4px 8px;" onclick="unblockFamily('${fk}')">🔓 Unblock</button></div>`;
+    });
+
+    const childPairs = [];
+    if (bChildren) {
+      Object.entries(bChildren).forEach(([fk, cObj]) => {
+        if (cObj && typeof cObj === "object") {
+          Object.keys(cObj).forEach(ck => childPairs.push([fk, ck]));
+        }
+      });
+    }
+    html += `<div style="font-weight:700;color:#ffab91;margin:12px 0 6px;">Blocked Children (${childPairs.length})</div>`;
+    if (!childPairs.length) html += `<div class="info-line">No blocked children.</div>`;
+    childPairs.forEach(([fk, ck]) => {
+      html += `<div class="blk-row"><span>📱 ${fk} / ${ck}</span><button type="button" class="green" style="padding:4px 8px;" onclick="unblockChild('${fk}','${ck}')">🔓 Unblock</button></div>`;
+    });
+    out.innerHTML = html;
+  }
+
+  async function unblockFamily(fk) {
+    await fbDelete(`blockedFamilies/${encodeURIComponent(fk)}.json`);
+    toast(`Parent "${fk}" unblocked! They can use the app again.`);
+    loadBlockedLists();
+  }
+
+  async function unblockChild(fk, ck) {
+    await fbDelete(`blockedChildren/${encodeURIComponent(fk)}/${encodeURIComponent(ck)}.json`);
+    toast(`Child "${ck}" unblocked! It can sync again.`);
+    loadBlockedLists();
+  }
+
+  // --- Quota Tracker ---
   function getPacificDateKey() {
     try {
       return new Intl.DateTimeFormat("en-CA", {
         timeZone: "America/Los_Angeles", year: "numeric", month: "2-digit", day: "2-digit"
       }).format(new Date());
-    } catch {
-      return new Date().toISOString().slice(0, 10);
-    }
+    } catch { return new Date().toISOString().slice(0, 10); }
   }
-
   function getQuotaState() {
     const todayPT = getPacificDateKey();
     let st = safeJson("fg_daily_quota_v1", null);
@@ -310,7 +373,6 @@
     }
     return st;
   }
-
   function updateQuotaUI() {
     try {
       const st = getQuotaState();
@@ -318,19 +380,16 @@
       const usedMB = totalBytes / (1024 * 1024);
       const remMB = Math.max(0, 360 - usedMB);
       const pct = Math.min(100, (totalBytes / DAILY_QUOTA_BYTES) * 100);
-
       document.getElementById("qUsed").textContent = `${usedMB.toFixed(2)} MB`;
       document.getElementById("qPanel").textContent =
         st.panelBytes > 1048576 ? `${(st.panelBytes / 1048576).toFixed(2)} MB` : `${(st.panelBytes / 1024).toFixed(1)} KB`;
       document.getElementById("qRem").textContent = `${remMB.toFixed(2)} MB`;
       document.getElementById("quotaPct").textContent = `${pct.toFixed(1)}%`;
-
       const bar = document.getElementById("quotaBarFill");
       bar.style.width = `${pct}%`;
       bar.style.background = pct >= 90 ? "#e53935" : (pct >= 70 ? "#fb8c00" : "#4caf50");
     } catch {}
   }
-
   function syncFirebaseQuotaManual() {
     const cur = getQuotaState();
     const curTotalMB = ((cur.baseOffsetBytes + cur.panelBytes) / (1024 * 1024)).toFixed(1);
@@ -343,7 +402,6 @@
     updateQuotaUI();
     toast("Daily quota synced!");
   }
-
   function updateResetCountdown() {
     try {
       const now = new Date();
@@ -367,25 +425,16 @@
 
   function hashPin(str) {
     let h = 2166136261;
-    for (let i = 0; i < str.length; i++) {
-      h ^= str.charCodeAt(i);
-      h = Math.imul(h, 16777619);
-    }
+    for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
     return "fg_" + (h >>> 0).toString(16);
   }
-
-  function sanitizeKey(raw) {
-    return (raw || "").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "_");
-  }
-
+  function sanitizeKey(raw) { return (raw || "").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "_"); }
   function toast(msg) {
     const t = document.getElementById("toast");
-    t.textContent = msg;
-    t.style.display = "block";
+    t.textContent = msg; t.style.display = "block";
     clearTimeout(window._tTimer);
     window._tTimer = setTimeout(() => t.style.display = "none", 3000);
   }
-
   function addBytes(str) {
     if (!str) return;
     const b = new Blob([str]).size;
@@ -393,7 +442,6 @@
     const kb = (sessionBytes / 1024).toFixed(1);
     document.getElementById("dataMeter").textContent =
       sessionBytes > 1048576 ? `Session: ${(sessionBytes / 1048576).toFixed(2)} MB` : `Session: ${kb} KB`;
-
     const st = getQuotaState();
     st.panelBytes += b;
     safeSet("fg_daily_quota_v1", JSON.stringify(st));
@@ -407,14 +455,12 @@
     if (!res.ok || txt === "null") return null;
     try { return JSON.parse(txt); } catch { return null; }
   }
-
   async function fbPut(path, data) {
     const res = await fetch(`${FB_ROOT}/${path}`, {
       method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data)
     });
     return res.ok;
   }
-
   async function fbDelete(path) {
     const res = await fetch(`${FB_ROOT}/${path}`, { method: "DELETE" });
     return res.ok;
@@ -424,10 +470,7 @@
     try {
       const savedHash = safeGet("fg_admin_pin_hash", hashPin("1234"));
       const val = (document.getElementById("pinInput").value || "").trim();
-      if (!val) {
-        document.getElementById("pinErr").textContent = "Please enter PIN (Default: 1234)";
-        return;
-      }
+      if (!val) { document.getElementById("pinErr").textContent = "Please enter PIN (Default: 1234)"; return; }
       if (hashPin(val) === savedHash) {
         document.getElementById("lockScreen").style.display = "none";
         document.getElementById("pinInput").value = "";
@@ -437,26 +480,18 @@
       } else {
         document.getElementById("pinErr").textContent = "Wrong PIN! (Default: 1234)";
       }
-    } catch (e) {
-      document.getElementById("pinErr").textContent = "Error: " + e.message;
-    }
+    } catch (e) { document.getElementById("pinErr").textContent = "Error: " + e.message; }
   }
   function lockAdmin() { document.getElementById("lockScreen").style.display = "flex"; }
   function changeAdminPin() {
     const np = prompt("Enter new Admin PIN (min 4 chars):");
-    if (np && np.trim().length >= 4) {
-      safeSet("fg_admin_pin_hash", hashPin(np.trim()));
-      toast("Admin PIN updated securely!");
-    }
+    if (np && np.trim().length >= 4) { safeSet("fg_admin_pin_hash", hashPin(np.trim())); toast("Admin PIN updated!"); }
   }
   function clearLocalCache() {
     openConfirmModal("🧹 Clear Local Cache", "Clear browser cache? (Does not delete Firebase data)", () => {
-      safeRemove("fg_admin_famkeys");
-      safeRemove("fg_admin_famcache");
-      safeRemove("fg_admin_globalcfg");
+      safeRemove("fg_admin_famkeys"); safeRemove("fg_admin_famcache"); safeRemove("fg_admin_globalcfg");
       familyKeys = []; famCache = {}; globalCfg = null; selectedFam = "";
-      renderFamilyList();
-      toast("Local cache cleared!");
+      renderFamilyList(); toast("Local cache cleared!");
     });
   }
 
@@ -470,72 +505,73 @@
     const email = document.getElementById("nuEmail").value.trim();
     const childPhone = document.getElementById("nuChildPhone").value.trim();
     const days = parseInt(document.getElementById("nuDays").value, 10) || 0;
-
     if (!key) { toast("Please enter a Parent User Name"); return; }
     if (pass.length < 4) { toast("Password must be at least 4 characters"); return; }
 
     openConfirmModal("➕ Add New User", `Create new family account "${key}"?`, async () => {
       const now = Date.now();
-      const profile = {
-        parentKey: key, parentPhone: phone, email, childPhone, password: pass,
-        agreedLegalTerms: true, createdAtMs: now, createdBy: "ADMIN"
-      };
+      await fbDelete(`blockedFamilies/${encodeURIComponent(key)}.json`);
+      const profile = { parentKey: key, parentPhone: phone, email, childPhone, password: pass, agreedLegalTerms: true, createdAtMs: now, createdBy: "ADMIN" };
       const ac = {
         blocked: false, maxChildren: 5,
         expiresAtMs: days > 0 ? (now + days * 86400000) : 0,
         features: { map: true, summary: true, deviceHealth: true, calls: true, sms: true, whatsapp: true, contacts: true, night: true, wake: true }
       };
-
       await fbPut(`families/${encodeURIComponent(key)}/profile.json`, profile);
       await fbPut(`families/${encodeURIComponent(key)}/accessControl.json`, ac);
       if (childPhone) await fbPut(`families/${encodeURIComponent(key)}/children/CHILD1/phone.json`, childPhone);
 
-      if (!familyKeys.includes(key)) {
-        familyKeys.push(key);
-        familyKeys.sort();
-        safeSet("fg_admin_famkeys", JSON.stringify(familyKeys));
-      }
+      if (!familyKeys.includes(key)) { familyKeys.push(key); familyKeys.sort(); safeSet("fg_admin_famkeys", JSON.stringify(familyKeys)); }
       famCache[key] = { profile, accessControl: ac, childIds: childPhone ? ["CHILD1"] : [], referredBy: "", referralCount: 0, fetchedAt: now };
       safeSet("fg_admin_famcache", JSON.stringify(famCache));
 
-      closeAddUserModal();
-      document.getElementById("nuKey").value = "";
-      renderFamilyList();
-      selectFamily(key, false);
-      toast(`User "${key}" added successfully!`);
+      closeAddUserModal(); document.getElementById("nuKey").value = "";
+      renderFamilyList(); selectFamily(key, false);
+      toast(`User "${key}" added!`);
     });
   }
 
+  // Delete & Block Parent (Prevents old Child/Parent apps from recreating data!)
   function deleteUser(key) {
-    openConfirmModal("🗑️ Delete User", `Permanently delete user "${key}" and ALL their children/data from Firebase?`, async () => {
-      const ok = await fbDelete(`families/${encodeURIComponent(key)}.json`);
-      if (!ok) { toast("❌ Delete failed! Check connection."); return; }
-      familyKeys = familyKeys.filter(k => k !== key);
-      delete famCache[key];
-      safeSet("fg_admin_famkeys", JSON.stringify(familyKeys));
-      safeSet("fg_admin_famcache", JSON.stringify(famCache));
-      selectedFam = "";
-      renderFamilyList();
-      document.getElementById("mainPanel").innerHTML = '<div class="card" style="text-align:center;padding:30px;"><h3>User Deleted</h3><p class="info-line">Select another family from the left.</p></div>';
-      toast(`User "${key}" deleted!`);
-    });
+    openConfirmModal(
+      "🗑️ Delete & Block Parent",
+      `Permanently delete "${key}" and BLOCK all their phones from uploading data? (You can Unblock anytime from Blocked List.)`,
+      async () => {
+        const ek = encodeURIComponent(key);
+        const ok = await fbDelete(`families/${ek}.json`);
+        await fbPut(`blockedFamilies/${ek}.json`, true);
+        if (!ok) { toast("❌ Delete failed! Check connection."); return; }
+        familyKeys = familyKeys.filter(k => k !== key);
+        delete famCache[key];
+        safeSet("fg_admin_famkeys", JSON.stringify(familyKeys));
+        safeSet("fg_admin_famcache", JSON.stringify(famCache));
+        selectedFam = "";
+        renderFamilyList();
+        document.getElementById("mainPanel").innerHTML = '<div class="card" style="text-align:center;padding:30px;"><h3>Parent Deleted & Blocked</h3><p class="info-line">Old apps for this account can no longer upload data. Use "🚫 Blocked List" to unblock anytime.</p></div>';
+        toast(`Parent "${key}" deleted & blocked!`);
+      }
+    );
   }
 
+  // Remove & Block Child (Prevents child app from recreating itself!)
   function removeChild(key) {
     const sel = document.getElementById("selChild");
     const cid = sel ? sel.value : "";
     if (!cid) { toast("No child selected to remove!"); return; }
 
     openConfirmModal(
-      "🗑️ Remove Child",
-      `Remove child "${cid}" from "${key}"? All cloud data for ${cid} will be deleted.`,
+      "🗑️ Remove & Block Child",
+      `Delete "${cid}" from "${key}" and BLOCK it from uploading data again? (You can Unblock anytime from Blocked List.)`,
       async () => {
-        const ok = await fbDelete(`families/${encodeURIComponent(key)}/children/${encodeURIComponent(cid)}.json`);
+        const ek = encodeURIComponent(key);
+        const ec = encodeURIComponent(cid);
+        const ok = await fbDelete(`families/${ek}/children/${ec}.json`);
+        await fbPut(`blockedChildren/${ek}/${ec}.json`, true);
         if (!ok) { toast("❌ Firebase Delete Failed! Check internet/rules."); return; }
         famCache[key].childIds = (famCache[key].childIds || []).filter(c => c !== cid);
         safeSet("fg_admin_famcache", JSON.stringify(famCache));
         renderFamilyPanel(key);
-        toast(`Child "${cid}" removed successfully!`);
+        toast(`Child "${cid}" removed & blocked!`);
       }
     );
   }
@@ -545,29 +581,24 @@
     if (!cid) { toast("No child selected"); return; }
     const out = document.getElementById("childLiveOut");
     out.innerHTML = "Checking usage (shallow=true)...";
-
+    const ek = encodeURIComponent(key), ec = encodeURIComponent(cid);
     const [calls, sms, notifs, hist] = await Promise.all([
-      fbGet(`families/${encodeURIComponent(key)}/children/${encodeURIComponent(cid)}/deviceLogs/calls.json?shallow=true`),
-      fbGet(`families/${encodeURIComponent(key)}/children/${encodeURIComponent(cid)}/deviceLogs/sms.json?shallow=true`),
-      fbGet(`families/${encodeURIComponent(key)}/children/${encodeURIComponent(cid)}/deviceLogs/notifications.json?shallow=true`),
-      fbGet(`families/${encodeURIComponent(key)}/children/${encodeURIComponent(cid)}/locationHistory.json?shallow=true`)
+      fbGet(`families/${ek}/children/${ec}/deviceLogs/calls.json?shallow=true`),
+      fbGet(`families/${ek}/children/${ec}/deviceLogs/sms.json?shallow=true`),
+      fbGet(`families/${ek}/children/${ec}/deviceLogs/notifications.json?shallow=true`),
+      fbGet(`families/${ek}/children/${ec}/locationHistory.json?shallow=true`)
     ]);
-
     const cCalls = calls ? Object.keys(calls).length : 0;
     const cSms = sms ? Object.keys(sms).length : 0;
     const cNotif = notifs ? Object.keys(notifs).length : 0;
     const cHistDays = hist ? Object.keys(hist).length : 0;
-    const totalLogs = cCalls + cSms + cNotif;
-    const warning = totalLogs > 300 ? '<span class="badge bad">HIGH LOGS - CLEAR RECOMMENDED</span>' : '<span class="badge ok">NORMAL</span>';
-
+    const warning = (cCalls + cSms + cNotif) > 300 ? '<span class="badge bad">HIGH LOGS</span>' : '<span class="badge ok">NORMAL</span>';
     out.innerHTML = `
       <div class="usage-box">
-        <div><strong>📊 Cloud Usage for ${cid} (Shallow Check)</strong> ${warning}</div>
+        <div><strong>📊 Cloud Usage for ${cid}</strong> ${warning}</div>
         <div class="info-line" style="margin-top:6px;">
-          📞 Calls: <strong>${cCalls}</strong> •
-          💬 SMS: <strong>${cSms}</strong> •
-          🟢 WhatsApp/Notifs: <strong>${cNotif}</strong> •
-          🗺️ History Days: <strong>${cHistDays}</strong>
+          📞 Calls: <strong>${cCalls}</strong> • 💬 SMS: <strong>${cSms}</strong> •
+          🟢 Notifs: <strong>${cNotif}</strong> • 🗺️ History Days: <strong>${cHistDays}</strong>
         </div>
       </div>
     `;
@@ -577,10 +608,7 @@
     const el = document.getElementById("globalConfigWrap");
     const opening = el.style.display === "none";
     el.style.display = opening ? "block" : "none";
-    if (opening) {
-      if (globalCfg) fillGlobalForm(globalCfg);
-      else loadGlobalConfig(true);
-    }
+    if (opening) { if (globalCfg) fillGlobalForm(globalCfg); else loadGlobalConfig(true); }
   }
   function fillGlobalForm(d) {
     document.getElementById("gBank").value = d.bankInfo || "";
@@ -594,9 +622,7 @@
   async function loadGlobalConfig(force) {
     if (!force && globalCfg) { fillGlobalForm(globalCfg); return; }
     const d = await fbGet("adminConfig/payment.json") || {};
-    globalCfg = d;
-    safeSet("fg_admin_globalcfg", JSON.stringify(d));
-    fillGlobalForm(d);
+    globalCfg = d; safeSet("fg_admin_globalcfg", JSON.stringify(d)); fillGlobalForm(d);
     toast("Global config loaded");
   }
   async function saveGlobalConfig() {
@@ -611,8 +637,7 @@
       updatedAtMs: Date.now()
     };
     await fbPut("adminConfig/payment.json", payload);
-    globalCfg = payload;
-    safeSet("fg_admin_globalcfg", JSON.stringify(payload));
+    globalCfg = payload; safeSet("fg_admin_globalcfg", JSON.stringify(payload));
     toast("Saved & published to Parent Apps!");
   }
 
@@ -621,8 +646,7 @@
     const d = await fbGet("families.json?shallow=true");
     familyKeys = d ? Object.keys(d).sort() : [];
     safeSet("fg_admin_famkeys", JSON.stringify(familyKeys));
-    renderFamilyList();
-    toast(`Loaded ${familyKeys.length} families (shallow)`);
+    renderFamilyList(); toast(`Loaded ${familyKeys.length} families`);
   }
 
   function renderFamilyList() {
@@ -640,8 +664,7 @@
   }
 
   async function selectFamily(key, forceRefresh) {
-    selectedFam = key;
-    renderFamilyList();
+    selectedFam = key; renderFamilyList();
     if (!forceRefresh && famCache[key]) { renderFamilyPanel(key); return; }
     toast(`Loading ${key} summary...`);
     const ek = encodeURIComponent(key);
@@ -661,14 +684,10 @@
       fetchedAt: Date.now()
     };
     safeSet("fg_admin_famcache", JSON.stringify(famCache));
-    renderFamilyList();
-    renderFamilyPanel(key);
+    renderFamilyList(); renderFamilyPanel(key);
   }
 
-  function fmtDate(ms) {
-    if (!ms || ms <= 0) return "Unlimited / Not Set";
-    return new Date(ms).toLocaleString();
-  }
+  function fmtDate(ms) { return (!ms || ms <= 0) ? "Unlimited / Not Set" : new Date(ms).toLocaleString(); }
 
   function renderFamilyPanel(key) {
     const data = famCache[key];
@@ -677,12 +696,10 @@
     const ac = data.accessControl || {};
     const feats = ac.features || {};
     const refDays = (globalCfg && globalCfg.referralBonusDays) ? globalCfg.referralBonusDays : 7;
-    const now = Date.now();
-    const isExpired = ac.expiresAtMs > 0 && now > ac.expiresAtMs;
+    const isExpired = ac.expiresAtMs > 0 && Date.now() > ac.expiresAtMs;
     const statusBadge = ac.blocked
       ? '<span class="badge bad">BLOCKED</span>'
       : (isExpired ? '<span class="badge bad">EXPIRED</span>' : '<span class="badge ok">ACTIVE</span>');
-
     const childOptions = (data.childIds || []).map(c => `<option value="${c}">${c}</option>`).join("");
 
     document.getElementById("mainPanel").innerHTML = `
@@ -691,7 +708,7 @@
           <span>👤 ${key} ${statusBadge}</span>
           <div style="display:flex;gap:6px;">
             <button type="button" class="ghost" onclick="selectFamily('${key}', true)">🔄 Refresh</button>
-            <button type="button" class="red" onclick="deleteUser('${key}')">🗑️ Delete User</button>
+            <button type="button" class="red" onclick="deleteUser('${key}')">🗑️ Delete & Block Parent</button>
           </div>
         </h3>
         <div class="grid2">
@@ -759,7 +776,7 @@
           <button type="button" class="purple" onclick="checkChildUsage('${key}')">📊 Check Usage (Low Data)</button>
           <button type="button" class="orange" onclick="sendChildWake('${key}')">⚡ Cloud Wake</button>
           <button type="button" class="ghost" onclick="clearChildCloudLogs('${key}')">🧹 Clear Logs</button>
-          <button type="button" class="red" onclick="removeChild('${key}')">🗑️ Remove Child</button>
+          <button type="button" class="red" onclick="removeChild('${key}')">🗑️ Remove & Block Child</button>
         </div>
         <div id="childLiveOut" class="info-line" style="margin-top:10px;">Select a child and click an action only when needed.</div>
       </div>
@@ -791,55 +808,45 @@
     await fbPut(`families/${encodeURIComponent(key)}/accessControl.json`, updated);
     famCache[key].accessControl = updated;
     safeSet("fg_admin_famcache", JSON.stringify(famCache));
-    renderFamilyPanel(key);
-    toast("Access & Features saved!");
+    renderFamilyPanel(key); toast("Access & Features saved!");
   }
-
   function setLocationOnly(key) {
     FEATURES_DEF.forEach(f => { document.getElementById(`ft_${f.key}`).checked = (f.key === "map" || f.key === "wake"); });
     saveAccessControl(key);
   }
-
   async function extendDays(key, days, isRef = false) {
     const ac = famCache[key].accessControl || {};
     const now = Date.now();
     const base = (ac.expiresAtMs && ac.expiresAtMs > now) ? ac.expiresAtMs : now;
-    ac.expiresAtMs = base + days * 86400000;
-    ac.blocked = false;
+    ac.expiresAtMs = base + days * 86400000; ac.blocked = false;
     famCache[key].accessControl = ac;
     await fbPut(`families/${encodeURIComponent(key)}/accessControl.json`, ac);
     safeSet("fg_admin_famcache", JSON.stringify(famCache));
     renderFamilyPanel(key);
-    toast(isRef ? `Referral Bonus (+${days} days) granted!` : `Extended +${days} days!`);
+    toast(isRef ? `Referral Bonus (+${days}d) granted!` : `Extended +${days} days!`);
   }
-
   async function setUnlimited(key) {
     const ac = famCache[key].accessControl || {};
     ac.expiresAtMs = 0; ac.blocked = false;
     famCache[key].accessControl = ac;
     await fbPut(`families/${encodeURIComponent(key)}/accessControl.json`, ac);
     safeSet("fg_admin_famcache", JSON.stringify(famCache));
-    renderFamilyPanel(key);
-    toast("Set to Unlimited!");
+    renderFamilyPanel(key); toast("Set to Unlimited!");
   }
-
   async function expireNow(key) {
     const ac = famCache[key].accessControl || {};
     ac.expiresAtMs = Date.now() - 60000;
     famCache[key].accessControl = ac;
     await fbPut(`families/${encodeURIComponent(key)}/accessControl.json`, ac);
     safeSet("fg_admin_famcache", JSON.stringify(famCache));
-    renderFamilyPanel(key);
-    toast("Account expired!");
+    renderFamilyPanel(key); toast("Account expired!");
   }
-
   async function resetParentPassword(key) {
     const np = prompt(`Enter new login password for ${key} (min 4 chars):`);
     if (!np || np.trim().length < 4) return;
     await fbPut(`families/${encodeURIComponent(key)}/profile/password.json`, np.trim());
     toast("Password updated!");
   }
-
   async function loadChildLocation(key) {
     const cid = document.getElementById("selChild").value;
     if (!cid) { toast("No child selected"); return; }
@@ -854,14 +861,12 @@
       <a href="${mapUrl}" target="_blank" style="color:var(--accent);font-weight:700;">🗺️ Open in Google Maps</a>
     `;
   }
-
   async function sendChildWake(key) {
     const cid = document.getElementById("selChild").value;
     if (!cid) { toast("No child selected"); return; }
     await fbPut(`families/${encodeURIComponent(key)}/children/${encodeURIComponent(cid)}/commands/fcmWake.json`, { trigger: true, timestampMs: Date.now(), by: "ADMIN" });
     toast(`Wake command sent to ${cid}`);
   }
-
   function clearChildCloudLogs(key) {
     const cid = document.getElementById("selChild").value;
     if (!cid) { toast("No child selected"); return; }
@@ -870,7 +875,6 @@
       toast(`Cleared cloud logs for ${cid}`);
     });
   }
-
   async function sendDirectMessage(key) {
     const input = document.getElementById("directMsgInput");
     const msg = input.value.trim();
@@ -879,11 +883,8 @@
     await fbPut(`families/${encodeURIComponent(key)}/adminMessages/${id}.json`, {
       type: "ADMIN_MESSAGE", message: msg, timestampMs: Date.now(), status: "SENT_BY_ADMIN"
     });
-    input.value = "";
-    toast("Message sent to Parent App!");
-    loadAdminMessages(key);
+    input.value = ""; toast("Message sent!"); loadAdminMessages(key);
   }
-
   async function loadAdminMessages(key) {
     const d = await fbGet(`families/${encodeURIComponent(key)}/adminMessages.json`);
     const box = document.getElementById("msgBox");
@@ -903,18 +904,14 @@
       `;
     }).join("");
   }
-
   async function markMsg(key, id, status) {
     await fbPut(`families/${encodeURIComponent(key)}/adminMessages/${id}/status.json`, status);
-    loadAdminMessages(key);
-    toast(`Marked ${status}`);
+    loadAdminMessages(key); toast(`Marked ${status}`);
   }
-
   function delMsg(key, id) {
     openConfirmModal("🗑️ Delete Message", "Delete this message permanently?", async () => {
       await fbDelete(`families/${encodeURIComponent(key)}/adminMessages/${id}.json`);
-      loadAdminMessages(key);
-      toast("Message deleted");
+      loadAdminMessages(key); toast("Message deleted");
     });
   }
 </script>
